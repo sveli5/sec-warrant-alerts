@@ -87,6 +87,16 @@ class Page(HTMLParser):
 def norm(s):
     return " ".join(html.unescape(s).split()).casefold()
 
+def safe_error(exc):
+    # Never expose arbitrary exception text, URLs, credentials or response contents.
+    if isinstance(exc, RuntimeError):
+        message=str(exc)
+        if re.fullmatch(r"(?:HTTP \d+ from|Network failure from) [A-Za-z0-9.-]+",message):
+            return message
+        if message=="Set SEC_USER_AGENT to your name and real contact email":
+            return message
+    return type(exc).__name__
+
 def timestamp(value):
     try:
         d = datetime.fromisoformat(value.replace("Z", "+00:00"))
@@ -425,7 +435,7 @@ def execute(live=False, max_events=24, min_score=70, hours=24):
                 if now - timedelta(hours=age_hours) <= event.published <= now + timedelta(minutes=5):
                     events[event.key] = event
         except Exception as exc:
-            print(f"Source unavailable: {name} ({type(exc).__name__})")
+            print(f"Source unavailable: {name} ({safe_error(exc)})")
             failures += 1
     state = {k:v for k,v in state.items() if v.get("seen","") >= (now-timedelta(days=30)).isoformat()}
     processed = 0
@@ -439,10 +449,13 @@ def execute(live=False, max_events=24, min_score=70, hours=24):
         if record.get("complete") or (processed >= max_events and event.source!="BLS calendar"):
             continue
         if event.source!="BLS calendar": processed += 1
+        stage="ticker"
         try:
             ticker = direct_ticker(event,mapping)
             if "alerts" not in record:
+                stage="document"
                 body = filing_documents(event.url) if event.source == "SEC" else event.text
+                stage="analysis"
                 raw=[calendar_alert(event)] if event.source=="BLS calendar" else classify(event,body,ticker,key)
                 alerts=validated(raw,body,now.date(),min_score)
                 if event.source in allowed:
@@ -456,6 +469,7 @@ def execute(live=False, max_events=24, min_score=70, hours=24):
                 if ch in record["sent"]:
                     continue
                 if live:
+                    stage="delivery"
                     post(ch, render(event,row,record["ticker"]))
                     record["sent"].append(ch)
                     persist(state)
@@ -467,7 +481,7 @@ def execute(live=False, max_events=24, min_score=70, hours=24):
                 persist(state)
         except Exception as exc:
             # Never print request objects or secrets.
-            print(f"Event processing failed: {event.source} {event.form} ({type(exc).__name__})")
+            print(f"Event processing failed: {event.source} {event.form} at {stage} ({safe_error(exc)})")
             failures += 1
     print(f"Collected {len(events)} unique fresh events; evaluated {processed}; source/event failures {failures}")
     if failures:
