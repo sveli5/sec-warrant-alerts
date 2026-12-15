@@ -1,0 +1,86 @@
+name: Catalyst Intelligence Scanner
+
+on:
+  push:
+    branches: [catalyst-intelligence]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run (no Discord), verify (one test per channel), or live"
+        type: choice
+        options: [dry-run, verify, live]
+        default: dry-run
+      max_events:
+        description: "Max Gemini evaluations per run"
+        type: number
+        default: 12
+  schedule:
+    - cron: '*/30 12-23 * * 1-5'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalyst-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest -v test_catalyst_scanner.py
+
+  scan:
+    needs: tests
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && vars.CATALYST_LIVE_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SCAN_MODE: ${{ github.event_name == 'schedule' && 'live' || inputs.mode }}
+      MAX_EVENTS: ${{ inputs.max_events || '12' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Restore deduplication history
+        if: env.SCAN_MODE == 'live'
+        uses: actions/cache/restore@v4
+        with:
+          path: .catalyst-state
+          key: catalyst-live-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: catalyst-live-v1-
+      - name: Run scanner
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          DISCORD_WEBHOOK_WARRANT_ALERTS: ${{ secrets.DISCORD_WEBHOOK_WARRANT_ALERTS }}
+          DISCORD_WEBHOOK_MATERIAL_EVENTS: ${{ secrets.DISCORD_WEBHOOK_MATERIAL_EVENTS }}
+          DISCORD_WEBHOOK_EARNINGS_GUIDANCE: ${{ secrets.DISCORD_WEBHOOK_EARNINGS_GUIDANCE }}
+          DISCORD_WEBHOOK_FINANCING_ALERTS: ${{ secrets.DISCORD_WEBHOOK_FINANCING_ALERTS }}
+          DISCORD_WEBHOOK_SYMPATHY_PLAYS: ${{ secrets.DISCORD_WEBHOOK_SYMPATHY_PLAYS }}
+          DISCORD_WEBHOOK_UPCOMING_CATALYSTS: ${{ secrets.DISCORD_WEBHOOK_UPCOMING_CATALYSTS }}
+          DISCORD_WEBHOOK_FDA_CATALYSTS: ${{ secrets.DISCORD_WEBHOOK_FDA_CATALYSTS }}
+          DISCORD_WEBHOOK_MACRO_ALERTS: ${{ secrets.DISCORD_WEBHOOK_MACRO_ALERTS }}
+          DISCORD_WEBHOOK_GOVERNMENT_CONTRACTS: ${{ secrets.DISCORD_WEBHOOK_GOVERNMENT_CONTRACTS }}
+          DISCORD_WEBHOOK_REGULATORY_ALERTS: ${{ secrets.DISCORD_WEBHOOK_REGULATORY_ALERTS }}
+        run: |
+          case "$SCAN_MODE" in
+            verify) python catalyst_scanner.py --verify-routes ;;
+            live) python catalyst_scanner.py --live ;;
+            dry-run) python catalyst_scanner.py ;;
+            *) echo 'Invalid scan mode'; exit 1 ;;
+          esac
+      - name: Save deduplication history
+        if: always() && env.SCAN_MODE == 'live'
+        uses: actions/cache/save@v4
+        with:
+          path: .catalyst-state
+          key: catalyst-live-v1-${{ github.run_id }}-${{ github.run_attempt }}
+
