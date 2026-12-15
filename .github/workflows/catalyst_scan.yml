@@ -44,7 +44,8 @@ jobs:
     timeout-minutes: 20
     env:
       SCAN_MODE: ${{ github.event_name == 'schedule' && 'live' || inputs.mode }}
-      MAX_EVENTS: ${{ inputs.max_events || vars.CATALYST_MAX_EVENTS || '12' }}
+      MAX_DAILY_EVALUATIONS: ${{ vars.CATALYST_DAILY_LIMIT || '60' }}
+      MAX_EVENTS: ${{ inputs.max_events || vars.CATALYST_MAX_EVENTS || '6' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
