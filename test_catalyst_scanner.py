@@ -5,6 +5,9 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
+from contextlib import ExitStack
+from io import BytesIO
+from urllib.error import HTTPError
 import catalyst_scanner as c
 
 NOW=datetime(2026,12,15,15,tzinfo=timezone.utc)
@@ -78,4 +81,102 @@ class Tests(unittest.TestCase):
         self.assertEqual(c.safe_error(RuntimeError("HTTP 404 from api.fda.gov")),"HTTP 404 from api.fda.gov")
         self.assertEqual(c.safe_error(RuntimeError("secret data")),"RuntimeError")
 
+    def test_prefilter_and_excerpt_budget(self):
+        event=c.Event("SEC","8-K - Example","https://www.sec.gov/Archives/edgar/data/123/a.htm",NOW,"8-K")
+        self.assertIsNone(c.prefilter(event,"Annual meeting voting results and routine exhibit index."))
+        body=("routine narrative "*2000)+" The company raised revenue guidance from $100 million to $150 million. "+("Appendix "*3000)
+        score,excerpt=c.prefilter(event,body)
+        self.assertLessEqual(len(excerpt),c.MAX_BODY_CHARS)
+        self.assertIn("raised revenue guidance",excerpt)
+        self.assertGreater(score,0)
+
+    def test_pacific_day_and_afternoon_reserve(self):
+        before=datetime(2026,12,15,6,0,tzinfo=c.CHICAGO)
+        midday=datetime(2026,12,15,11,0,tzinfo=c.CHICAGO)
+        after=datetime(2026,12,15,14,0,tzinfo=c.CHICAGO)
+        self.assertEqual([c.staged_limit(t,60) for t in (before,midday,after)],[24,42,60])
+        self.assertEqual(str(c.quota_day(datetime(2026,12,15,3,tzinfo=timezone.utc))),"2026-12-14")
+        self.assertEqual(c.next_quota_reset(before),datetime(2026,12,16,8,tzinfo=timezone.utc))
+
+    def test_batch_single_call_distinct_evidence_and_missing_ids(self):
+        a=c.Event("SEC","Example A","https://www.sec.gov/a",NOW,"8-K")
+        b=c.Event("SEC","Example B","https://www.sec.gov/b",NOW,"8-K")
+        quote="Example A announced a contract worth $50 million"
+        row={"channel":"material-events","headline":"Contract","score":85,"bias":"bullish","evidence":quote,"analysis":"Potential revenue","risk":"Unknown","event_date":""}
+        message={"results":[{"id":a.key,"alerts":[row]},{"id":b.key,"alerts":[row]}]}
+        response={"candidates":[{"finishReason":"STOP","content":{"parts":[{"text":json.dumps(message)}]}}]}
+        with patch.object(c,"fetch",return_value=json.dumps(response).encode()) as mock:
+            result=c.classify_batch([(a,quote,"A"),(b,"Example B filed routine paperwork","B")],"key",NOW)
+            self.assertEqual(mock.call_count,1)
+            self.assertEqual(mock.call_args.kwargs["attempts"],1)
+        self.assertTrue(c.validated(result[a.key],quote,NOW.date()))
+        self.assertFalse(c.validated(result[b.key],"Example B filed routine paperwork",NOW.date()))
+        message["results"].append({"id":a.key,"alerts":[]})
+        response["candidates"][0]["content"]["parts"][0]["text"]=json.dumps(message)
+        with patch.object(c,"fetch",return_value=json.dumps(response).encode()):
+            self.assertNotIn(a.key,c.classify_batch([(a,quote,"A"),(b,"Example B filed routine paperwork","B")],"key",NOW))
+
+    def test_rate_limit_no_retry(self):
+        data={"error":{"details":[{"violations":[{"quotaId":"GenerateRequestsPerDayPerProjectPerModel-FreeTier"}]}]}}
+        error=HTTPError("https://generativelanguage.googleapis.com/v1beta/models/example:generateContent",429,"Quota",{},BytesIO(json.dumps(data).encode()))
+        with patch.object(c.urllib.request,"urlopen",side_effect=error) as request:
+            with self.assertRaises(c.RateLimited) as caught:
+                c.fetch("https://generativelanguage.googleapis.com/v1beta/models/example:generateContent",data={},attempts=1)
+            self.assertTrue(caught.exception.daily)
+            self.assertEqual(request.call_count,1)
+
+    def test_slow_sources_reuse_cache(self):
+        event=c.Event("FDA","Example","https://api.fda.gov/example",NOW,text="Approval record")
+        state={}
+        with patch.object(c,"persist"),patch.object(c,"fda_events",return_value=[event]) as get:
+            self.assertFalse(c.source_records("FDA approvals",lambda:get(NOW),state,NOW,True)[1])
+            cached,from_cache=c.source_records("FDA approvals",lambda:get(NOW),state,NOW+c.timedelta(minutes=30),True)
+        self.assertTrue(from_cache)
+        self.assertEqual(cached,[event])
+        self.assertEqual(get.call_count,1)
+
+    def run_streamlined(self, state, batch_side_effect, limit=8):
+        now=datetime.now(timezone.utc)
+        events=[c.Event("SEC",f"8-K - Company {i}",f"https://www.sec.gov/Archives/edgar/data/{i}/a.htm",now,"8-K") for i in range(1,10)]
+        env={"GEMINI_API_KEY":"mock","MAX_EVENTS":"8","MAX_REQUESTS_PER_SCAN":"2","MAX_DAILY_EVALUATIONS":"60",
+             "MAX_DOC_INSPECTIONS":"18","BLS_CALENDAR_ENABLED":"false"}
+        env.update({c.secret_name(ch):"https://discord.com/api/webhooks/123/mock" for ch in c.CHANNELS})
+        with ExitStack() as stack:
+            stack.enter_context(patch.dict(os.environ,env))
+            for name,value in [("FORMS",("8-K",)),("RSS_FEEDS",())]:stack.enter_context(patch.object(c,name,value))
+            for name,value in held_sources().items():stack.enter_context(patch.object(c,name,return_value=value))
+            stack.enter_context(patch.object(c,"load_state",return_value=state))
+            def persist_mock(current):
+                copied=json.loads(json.dumps(current));state.clear();state.update(copied)
+            stack.enter_context(patch.object(c,"persist",side_effect=persist_mock))
+            stack.enter_context(patch.object(c,"sec_events",return_value=events))
+            stack.enter_context(patch.object(c,"filing_documents",side_effect=lambda url:"Routine meeting voting results" if "/9/" in url else "New material definitive agreement: contract awarded worth $50 million."))
+            batch=stack.enter_context(patch.object(c,"classify_batch",side_effect=batch_side_effect))
+            post=stack.enter_context(patch.object(c,"post"))
+            c.execute(live=True,max_events=limit)
+            return batch.call_count,post.call_count,events
+
+    def test_two_batches_filter_and_deduplicate(self):
+        state={}
+        def answer(candidates,key,now):
+            return {event.key:[{"channel":"material-events","headline":"New award","score":85,"bias":"bullish","evidence":"contract awarded worth $50 million","analysis":"Material agreement","risk":"Unknown pricing","event_date":""}] for event,body,ticker in candidates}
+        batches,sent,events=self.run_streamlined(state,answer)
+        self.assertEqual((batches,sent),(2,8))
+        self.assertTrue(state[events[-1].key]["filtered"])
+        self.assertEqual(state["gemini-budget:"+str(c.quota_day(datetime.now(timezone.utc)))]["count"],2)
+        batches,sent,_=self.run_streamlined(state,answer)
+        self.assertEqual((batches,sent),(0,0))
+
+    def test_cooldown_survives_next_scan(self):
+        state={}
+        batches,sent,_=self.run_streamlined(state,c.RateLimited(1800,False))
+        self.assertEqual((batches,sent),(1,0))
+        self.assertIn("gemini-cooldown",state)
+        batches,sent,_=self.run_streamlined(state,lambda *args:{})
+        self.assertEqual((batches,sent),(0,0))
+
+def held_sources():
+    return {"ticker_maps":({},{}),"contract_events":[],"regulatory_events":[],"fda_events":[],"bls_data_events":[]}
+
 if __name__ == "__main__": unittest.main()
+
