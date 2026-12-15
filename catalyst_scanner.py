@@ -25,8 +25,6 @@ CHANNELS = (
 FORMS = ("8-K", "6-K", "424B5", "424B3", "EFFECT", "S-1", "S-3")
 SEC_FEED = "https://www.sec.gov/cgi-bin/browse-edgar"
 RSS_FEEDS = (
-    ("FDA", "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml"),
-    ("BLS", "https://www.bls.gov/feed/bls_latest.rss"),
     ("Federal Reserve", "https://www.federalreserve.gov/feeds/press_monetary.xml"),
 )
 ATOM = "{http://www.w3.org/2005/Atom}"
@@ -86,6 +84,16 @@ class Page(HTMLParser):
 
 def norm(s):
     return " ".join(html.unescape(s).split()).casefold()
+
+def safe_error(exc):
+    # Never expose arbitrary exception text, URLs, credentials or response contents.
+    if isinstance(exc, RuntimeError):
+        message=str(exc)
+        if re.fullmatch(r"(?:HTTP \d+ from|Network failure from) [A-Za-z0-9.-]+",message):
+            return message
+        if message=="Set SEC_USER_AGENT to your name and real contact email":
+            return message
+    return type(exc).__name__
 
 def timestamp(value):
     try:
@@ -262,6 +270,63 @@ def regulatory_events(now):
             continue
         yield Event("Federal Register",title,link,timestamp(row["publication_date"]),text=body)
 
+def fda_events(now):
+    """Official Drugs@FDA data; submission status date is not a news release time."""
+    start=(now-timedelta(days=3)).strftime("%Y%m%d")
+    end=now.strftime("%Y%m%d")
+    base="https://api.fda.gov/drug/drugsfda.json"
+    params={"search":f"submissions.submission_status_date:[{start} TO {end}] AND submissions.submission_status:AP","limit":100}
+    try:
+        data=json.loads(fetch(base+"?"+urllib.parse.urlencode(params)))
+    except RuntimeError as exc:
+        if str(exc)=="HTTP 404 from api.fda.gov":
+            # openFDA uses 404 for a query with no matching results.
+            print("FDA approval query returned no matching records")
+            return
+        raise
+    for row in data.get("results",[]):
+        application=str(row.get("application_number") or "")
+        if not re.fullmatch(r"(?:NDA|BLA|ANDA)\d+",application): continue
+        sponsor=str(row.get("sponsor_name") or "Unknown sponsor")
+        products=", ".join(dict.fromkeys(str(p.get("brand_name","")) for p in row.get("products",[]) if p.get("brand_name")))
+        for sub in row.get("submissions",[]):
+            stamp=str(sub.get("submission_status_date") or "")
+            if not start<=stamp<=end or sub.get("submission_status")!="AP": continue
+            if sub.get("submission_type") not in ("ORIG","SUPPL"): continue
+            try: day=datetime.strptime(stamp,"%Y%m%d").replace(tzinfo=UTC)
+            except ValueError: continue
+            link=base+"?"+urllib.parse.urlencode({"search":f"application_number:{application}","limit":1})
+            text=f"Drugs@FDA application: {application}; sponsor: {sponsor}; product(s): {products}; submission: {sub.get('submission_type')} {sub.get('submission_number')}; status: AP (approved); status date: {day.date()}. Submission status date is not necessarily announcement time."
+            yield Event("FDA",f"FDA approval record: {products or application}",link,day,text=text,
+                        stable_id=f"FDA:{application}:{sub.get('submission_type')}:{sub.get('submission_number')}:{stamp}")
+
+BLS_SERIES={"CUSR0000SA0":("Headline CPI, seasonally adjusted","index"),
+            "CES0000000001":("Total nonfarm payroll employment, seasonally adjusted","thousands"),
+            "LNS14000000":("Unemployment rate, seasonally adjusted","percent")}
+
+def bls_data_events(now):
+    """Public BLS time-series API; compare observations, not invented release times."""
+    url="https://api.bls.gov/publicAPI/v2/timeseries/data/"
+    data=json.loads(fetch(url,data={"seriesid":list(BLS_SERIES),"startyear":str(now.year-1),"endyear":str(now.year)}))
+    if data.get("status")!="REQUEST_SUCCEEDED": raise ValueError("BLS public API request did not succeed")
+    for series in data.get("Results",{}).get("series",[]):
+        code=series.get("seriesID")
+        if code not in BLS_SERIES: continue
+        rows=[r for r in series.get("data",[]) if re.fullmatch(r"M(?:0[1-9]|1[0-2])",str(r.get("period"))) and r.get("value") not in (None,"-")]
+        rows.sort(key=lambda r:(r["year"],r["period"]),reverse=True)
+        if len(rows)<2: continue
+        cur,prev=rows[:2]; label,unit=BLS_SERIES[code]
+        try: delta=float(cur["value"])-float(prev["value"])
+        except ValueError: continue
+        body=f"{label}: {cur['year']} {cur['periodName']} = {cur['value']} {unit}; prior {prev['year']} {prev['periodName']} = {prev['value']} {unit}; change = {delta:+.3f} {unit}. Observation update; official release timestamp and consensus unavailable."
+        yield Event("BLS data",label,url+code,now,text=body,
+                    stable_id=f"BLS:{code}:{cur['year']}:{cur['period']}:{cur['value']}:{prev['value']}")
+
+def bls_alert(event):
+    return {"channel":"macro-alerts","headline":event.title+" — observation updated","bias":"uncertain","score":75,
+            "evidence":event.text,"analysis":"BLS latest monthly observation or revision changed versus prior scan.",
+            "risk":"This is a data observation, not a timestamped surprise; consensus and price reaction are unavailable.","event_date":""}
+
 SCHEMA = {"type":"object", "properties":{"alerts":{"type":"array","items":{
     "type":"object","properties":{
         "channel":{"type":"string","enum":list(CHANNELS)},
@@ -297,12 +362,12 @@ def classify(event, body, ticker, api_key):
         f"SEC ticker mapping: {ticker or 'unknown'}; published: {event.published.isoformat()}\n"
         f"Today (UTC): {datetime.now(UTC).date()}\n--- SOURCE CONTENT ---\n{body}"
     )
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
     if not re.fullmatch(r"[A-Za-z0-9._-]+", model):
         raise ValueError("Invalid Gemini model")
     endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     data = {"contents":[{"parts":[{"text":prompt}]}],
-            "generationConfig":{"temperature":0.1,"responseMimeType":"application/json",
+            "generationConfig":{"responseMimeType":"application/json",
                                 "responseJsonSchema":SCHEMA,"maxOutputTokens":4096}}
     result = json.loads(fetch(endpoint, data=data, headers={"x-goog-api-key":api_key}))
     parts = result["candidates"][0]["content"]["parts"]
@@ -414,36 +479,82 @@ def execute(live=False, max_events=24, min_score=70, hours=24):
         print("Ticker mapping unavailable; company-name-only alerts; skipping exact-match award feed")
     sources = [(f"SEC {form}", lambda f=form: sec_events(f)) for form in FORMS]
     sources += [(source, lambda s=source,u=url: rss_events(s,u)) for source,url in RSS_FEEDS]
-    sources += [("USAspending",lambda:contract_events(now,names)),
+    sources += [("FDA approvals",lambda:fda_events(now)),("BLS data",lambda:bls_data_events(now)),
+                ("USAspending",lambda:contract_events(now,names)),
                 ("Federal Register",lambda:regulatory_events(now)),
-                ("BLS calendar",lambda:calendar_events(fetch("https://www.bls.gov/schedule/news_release/bls.ics").decode("utf-8","replace"),now))]
+                ]
+    if os.environ.get("BLS_CALENDAR_ENABLED", "false").lower()=="true":
+        sources.append(("BLS calendar",lambda:calendar_events(fetch("https://www.bls.gov/schedule/news_release/bls.ics").decode("utf-8","replace"),now)))
     events, failures = {}, 0
     for name, get in sources:
         try:
+            count=0
             for event in get():
-                age_hours=72 if event.source in ("USAspending","Federal Register") else hours
+                age_hours=72 if event.source in ("USAspending","Federal Register","FDA") else hours
                 if now - timedelta(hours=age_hours) <= event.published <= now + timedelta(minutes=5):
                     events[event.key] = event
+                    count+=1
+            print(f"Source OK: {name} | {count} fresh records")
         except Exception as exc:
-            print(f"Source unavailable: {name} ({type(exc).__name__})")
+            print(f"Source unavailable: {name} ({safe_error(exc)})")
             failures += 1
     state = {k:v for k,v in state.items() if v.get("seen","") >= (now-timedelta(days=30)).isoformat()}
-    processed = 0
+    budget_key="gemini-budget:"+str(now.date())
+    daily_limit=int(os.environ.get("MAX_DAILY_EVALUATIONS","60"))
+    if not 1<=daily_limit<=1000: raise ValueError("Invalid daily Gemini evaluation limit")
+    call_count=int(state.get(budget_key,{}).get("count",0))
+    processed, analyzed = 0, 0
     # Process verified calendar entries separately and prioritize recent filings and new releases.
     allowed={"FDA":{"fda-catalysts","regulatory-alerts","sympathy-plays"},
-             "BLS":{"macro-alerts"},"Federal Reserve":{"macro-alerts","regulatory-alerts"},
+             "BLS":{"macro-alerts"},"BLS data":{"macro-alerts"},"Federal Reserve":{"macro-alerts","regulatory-alerts"},
              "USAspending":{"government-contracts","material-events","sympathy-plays"},
              "Federal Register":{"regulatory-alerts","fda-catalysts","sympathy-plays"}}
-    for event in sorted(events.values(), key=lambda e:(e.source=="BLS calendar",e.published),reverse=True):
+    ordered=sorted(events.values(), key=lambda e:(e.source in ("BLS calendar","BLS data"),e.published),reverse=True)
+    # Give distinct source groups one initial slot so abundant SEC filings do not starve other feeds.
+    priority, remaining, groups=[],[],set()
+    for event in ordered:
+        group=(event.source,event.form)
+        if group not in groups: priority.append(event); groups.add(group)
+        else: remaining.append(event)
+    for event in priority+remaining:
+        deterministic=event.source in ("BLS calendar","BLS data")
+        baseline_key=None
+        if event.source=="BLS data":
+            baseline_key="BLS-baseline:"+event.url.rsplit("/",1)[-1]
+            baseline=state.get(baseline_key,{})
+            if not baseline or baseline.get("fingerprint")==event.key:
+                state[baseline_key]={"seen":now.isoformat(),"fingerprint":event.key}
+                print("BLS observation baseline/unchanged: "+event.title)
+                if live:persist(state)
+                continue
         record = state.get(event.key, {})
-        if record.get("complete") or (processed >= max_events and event.source!="BLS calendar"):
+        if record.get("complete"):
+            if baseline_key:
+                state[baseline_key]={"seen":now.isoformat(),"fingerprint":event.key}
+                if live:persist(state)
             continue
-        if event.source!="BLS calendar": processed += 1
+        if not deterministic and processed>=max_events: continue
+        if not deterministic: processed += 1
+        stage="ticker"
         try:
             ticker = direct_ticker(event,mapping)
             if "alerts" not in record:
+                stage="document"
                 body = filing_documents(event.url) if event.source == "SEC" else event.text
-                raw=[calendar_alert(event)] if event.source=="BLS calendar" else classify(event,body,ticker,key)
+                stage="analysis"
+                if event.source=="BLS calendar": raw=[calendar_alert(event)]
+                elif event.source=="BLS data": raw=[bls_alert(event)]
+                else:
+                    if live and call_count>=daily_limit:
+                        print("Daily Gemini evaluation budget reached; deferring remaining new AI events")
+                        continue
+                    if live:
+                        call_count+=1
+                        state[budget_key]={"seen":now.isoformat(),"count":call_count}
+                        persist(state)
+                    raw=classify(event,body,ticker,key)
+                    analyzed+=1
+                    print(f"Gemini evaluation OK: {event.source} {event.form}")
                 alerts=validated(raw,body,now.date(),min_score)
                 if event.source in allowed:
                     alerts=[r for r in alerts if r["channel"] in allowed[event.source]]
@@ -456,6 +567,7 @@ def execute(live=False, max_events=24, min_score=70, hours=24):
                 if ch in record["sent"]:
                     continue
                 if live:
+                    stage="delivery"
                     post(ch, render(event,row,record["ticker"]))
                     record["sent"].append(ch)
                     persist(state)
@@ -463,13 +575,14 @@ def execute(live=False, max_events=24, min_score=70, hours=24):
                     print(f"DRY RUN: {ch} | {event.source} | {row['score']}/100 | "+" ".join(row["headline"].split()))
             record["complete"] = True
             state[event.key] = record
+            if baseline_key: state[baseline_key]={"seen":now.isoformat(),"fingerprint":event.key}
             if live:
                 persist(state)
         except Exception as exc:
             # Never print request objects or secrets.
-            print(f"Event processing failed: {event.source} {event.form} ({type(exc).__name__})")
+            print(f"Event processing failed: {event.source} {event.form} at {stage} ({safe_error(exc)})")
             failures += 1
-    print(f"Collected {len(events)} unique fresh events; evaluated {processed}; source/event failures {failures}")
+    print(f"Collected {len(events)} unique fresh events; attempted {processed}; successful Gemini evaluations {analyzed}; source/event failures {failures}")
     if failures:
         raise SystemExit(1)
 

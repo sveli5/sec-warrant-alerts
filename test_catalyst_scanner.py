@@ -56,8 +56,26 @@ class Tests(unittest.TestCase):
             self.assertEqual(events[0].ticker_hint,"XYZ")
             self.assertIn("not necessarily announcement date",events[0].text)
     def test_dry_run_no_network_delivery(self):
-        with patch.dict(os.environ,{"GEMINI_API_KEY":"mock"}), patch.object(c,"FORMS",()), patch.object(c,"RSS_FEEDS",()), patch.object(c,"ticker_maps",return_value=({},{})), patch.object(c,"contract_events",return_value=[]), patch.object(c,"regulatory_events",return_value=[]), patch.object(c,"fetch",return_value=b"BEGIN:VCALENDAR\nEND:VCALENDAR"), patch.object(c,"post") as post:
+        with patch.dict(os.environ,{"GEMINI_API_KEY":"mock","BLS_CALENDAR_ENABLED":"false"}), patch.object(c,"FORMS",()), patch.object(c,"RSS_FEEDS",()), patch.object(c,"ticker_maps",return_value=({},{})), patch.object(c,"contract_events",return_value=[]), patch.object(c,"regulatory_events",return_value=[]), patch.object(c,"fda_events",return_value=[]), patch.object(c,"bls_data_events",return_value=[]), patch.object(c,"post") as post:
             c.execute()
             post.assert_not_called()
+
+    def test_fda_filter_submission_status(self):
+        data={"results":[{"application_number":"NDA123456","sponsor_name":"Example", "products":[{"brand_name":"ABC"}],"submissions":[{"submission_status":"AP","submission_status_date":"20261215","submission_type":"ORIG","submission_number":"1"},{"submission_status":"AP","submission_status_date":"20250101","submission_type":"ORIG","submission_number":"2"},{"submission_status":"CR","submission_status_date":"20261215","submission_type":"ORIG","submission_number":"3"}]}]}
+        with patch.object(c,"fetch",return_value=json.dumps(data).encode()):
+            events=list(c.fda_events(NOW))
+        self.assertEqual(len(events),1)
+        self.assertIn("approved",events[0].text)
+
+    def test_bls_updates(self):
+        data={"status":"REQUEST_SUCCEEDED","Results":{"series":[{"seriesID":"LNS14000000","data":[{"year":"2026","period":"M11","periodName":"November","value":"4.2"},{"year":"2026","period":"M10","periodName":"October","value":"4.1"}]}]}}
+        with patch.object(c,"fetch",return_value=json.dumps(data).encode()):
+            event=list(c.bls_data_events(NOW))[0]
+        self.assertTrue(c.validated([c.bls_alert(event)], event.text, NOW.date()))
+        self.assertIn("+0.100",event.text)
+
+    def test_safe_error(self):
+        self.assertEqual(c.safe_error(RuntimeError("HTTP 404 from api.fda.gov")),"HTTP 404 from api.fda.gov")
+        self.assertEqual(c.safe_error(RuntimeError("secret data")),"RuntimeError")
 
 if __name__ == "__main__": unittest.main()
