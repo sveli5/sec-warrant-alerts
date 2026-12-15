@@ -28,6 +28,7 @@ concurrency:
 
 jobs:
   tests:
+    if: github.event_name != 'schedule' || vars.CATALYST_LIVE_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -43,7 +44,7 @@ jobs:
     timeout-minutes: 20
     env:
       SCAN_MODE: ${{ github.event_name == 'schedule' && 'live' || inputs.mode }}
-      MAX_EVENTS: ${{ inputs.max_events || '12' }}
+      MAX_EVENTS: ${{ inputs.max_events || vars.CATALYST_MAX_EVENTS || '12' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -83,4 +84,3 @@ jobs:
         with:
           path: .catalyst-state
           key: catalyst-live-v1-${{ github.run_id }}-${{ github.run_attempt }}
-
