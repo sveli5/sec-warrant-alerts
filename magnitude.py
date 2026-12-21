@@ -115,7 +115,7 @@ def select(prepared,state,limit):
         return p["priority"]+bonus,e.published,e.key
     ranked=sorted(prepared,key=weight,reverse=True)
     # Give non-SEC feeds and distinct forms a chance without filling all
-    # slots with boilerplate. Preserve a rotating unscored sample.
+    # slots with boilerplate. Reserve a deterministic lower-ranked sample.
     selected=[]
     seen=set()
     for pair in ranked:
@@ -138,7 +138,13 @@ def inspection_order(events,mapping):
     """Keep coverage across forms, then prefer mapped, distinct issuers."""
     first,unique,rest=[],[],[]
     forms,issuers=set(),set()
+    quarterly=0
     for e in sorted(events,key=lambda x:x.published,reverse=True):
+        if e.form=="10-Q":
+            quarterly+=1
+            if quarterly>2:
+                rest.append(e)
+                continue
         key=(e.source,e.form)
         cik=issuer(e)
         if key not in forms:
@@ -150,7 +156,7 @@ def inspection_order(events,mapping):
             rest.append(e)
         if cik:
             issuers.add(cik)
-    return first+unique+rest
+    return first+unique+[e for e in rest if e.form!='10-Q']
 
 
 def context(metrics):

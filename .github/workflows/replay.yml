@@ -1,8 +1,5 @@
 name: Historical catalyst replay
 on:
-  push:
-    branches: [sec-replay-v2]
-    paths: [replay.py, .github/workflows/replay.yml]
   workflow_dispatch:
     inputs:
       cik:

@@ -4,6 +4,8 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, date
 import json
 from pathlib import Path
+import os
+from statistics import mean,median
 import re
 
 import catalyst_scanner as c
@@ -81,6 +83,23 @@ def measure(ticker,days,side):
     return dict(daily=d,issues=issues)
 
 
+def summary(result):
+    lines=["## Historical 8-K / 10-Q paper replay",
+           f"{len(result)} filings, {sum(bool(r['side']) for r in result)} directional, "
+           f"{sum('daily' in r for r in result)} distinct completed entry windows.",
+           "Daily proxies only. Same-day financial facts excluded. Missing returns excluded.",
+           "", "| Series | Sessions | n | Positive | Mean | Median |",
+           "|---|---|---|---|---|---|"]
+    for label in ("stock","option"):
+        for n in ("1","3"):
+            k=label+n
+            v=[r["daily"][k] for r in result if k in r.get("daily",{})]
+            stats=f"{sum(x>0 for x in v)/len(v):.1%} | {mean(v):+.2%} | {median(v):+.2%}" if v else "— | — | —"
+            lines.append(f"| {label} | {n} | {len(v)} | {stats} |")
+    lines.append(f"\nMissing or failed quote requests: {sum(len(r.get('issues',[])) for r in result)}")
+    return "\n".join(lines)+"\n"
+
+
 def main():
     import exchange_calendars
     p=argparse.ArgumentParser()
@@ -110,6 +129,11 @@ def main():
         if side and days[-1]<str(date.today()) and not any(r.get("daily",{}).get("days")==days for r in result):
             row.update(measure(args.ticker,days,side))
             print("MARKS",row["daily"],row["issues"],flush=True)
+    report=summary(result)
+    print(report)
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+            f.write(report)
     Path("replay.json").write_text(json.dumps(result,indent=2,allow_nan=False))
 
 
