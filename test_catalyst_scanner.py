@@ -167,6 +167,41 @@ class Tests(unittest.TestCase):
         batches,sent,_=self.run_streamlined(state,answer)
         self.assertEqual((batches,sent),(0,0))
 
+    @patch.object(c.time,"sleep")
+    def test_retry_503_preserves_queue_and_budget(self,sleep):
+        state={}
+        batches=[]
+        def classify(candidates,key,now):
+            batches.append([e.key for e,_,_ in candidates])
+            if len(batches)==1:
+                raise RuntimeError("HTTP 503 from generativelanguage.googleapis.com")
+            return {k:[] for k in batches[-1]}
+        calls,sent,_=self.run_streamlined(state,classify)
+        self.assertEqual((calls,sent),(2,0))
+        self.assertEqual(batches[0],batches[1])
+        sleep.assert_called_once_with(15)
+        self.assertEqual(sum("prepared" in v for v in state.values()),4)
+        self.assertEqual(next(v["count"] for k,v in state.items() if k.startswith("gemini-budget:")),2)
+
+    @patch.object(c.time,"sleep")
+    def test_repeated_503_stops(self,sleep):
+        state={}
+        with self.assertRaises(SystemExit):
+            self.run_streamlined(state,RuntimeError("HTTP 503 from generativelanguage.googleapis.com"))
+        sleep.assert_called_once_with(15)
+        self.assertEqual(sum("prepared" in v for v in state.values()),8)
+        self.assertEqual(next(v["count"] for k,v in state.items() if k.startswith("gemini-budget:")),2)
+
+    @patch.object(c.time,"sleep")
+    def test_no_retry_at_cap(self,sleep):
+        key="gemini-budget:"+str(c.quota_day(datetime.now(timezone.utc)))
+        state={key:{"seen":datetime.now(timezone.utc).isoformat(),"count":c.staged_limit(datetime.now(timezone.utc),60)-1}}
+        before=state[key]["count"]
+        with self.assertRaises(SystemExit):
+            self.run_streamlined(state,RuntimeError("HTTP 503 from generativelanguage.googleapis.com"))
+        sleep.assert_not_called()
+        self.assertEqual(state[key]["count"],before+1)
+
     def test_cooldown_survives_next_scan(self):
         state={}
         batches,sent,_=self.run_streamlined(state,c.RateLimited(1800,False))

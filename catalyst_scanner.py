@@ -806,17 +806,33 @@ def execute(live=False, max_events=8, min_score=70, hours=24):
     selected=magnitude.select(prepared,state,target)
     print("Metrics:",sum(bool(r["prepared"].get("metrics")) for e,r in prepared),
           "quantified filings,",sum(bool(r["prepared"].get("metrics")) for e,r in selected),"selected")
-    for i in range(0,len(selected),BATCH_SIZE):
-        batch=selected[i:i+BATCH_SIZE]
-        candidates=[(event,record["prepared"]["body"],record["ticker"]) for event,record in batch]
+    def attempt(batch_inputs):
+        nonlocal attempts,call_count
+        if attempts>=remaining:
+            raise RuntimeError("No Gemini attempts remaining")
         # Reserve one actual API attempt before making it, including any failure.
         attempts+=1
         if live:
             call_count+=1
             state[budget_key]={"seen":now.isoformat(),"count":call_count}
             persist(state)
+        return classify_batch(batch_inputs,key,now)
+
+    for i in range(0,len(selected),BATCH_SIZE):
+        if attempts>=remaining:
+            print("Remaining candidates queued for next scan")
+            break
+        batch=selected[i:i+BATCH_SIZE]
+        candidates=[(event,record["prepared"]["body"],record["ticker"]) for event,record in batch]
         try:
-            answers=classify_batch(candidates,key,now)
+            try:
+                answers=attempt(candidates)
+            except RuntimeError as exc:
+                if attempts>=remaining or str(exc)!="HTTP 503 from generativelanguage.googleapis.com":
+                    raise
+                print("Gemini 503: retrying once in 15s within the existing request budget")
+                time.sleep(15)
+                answers=attempt(candidates)
         except RateLimited as exc:
             until=next_quota_reset(now) if exc.daily else now+timedelta(seconds=exc.retry_seconds)
             if live:
