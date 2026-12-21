@@ -1,0 +1,42 @@
+name: Historical catalyst replay
+on:
+  workflow_dispatch:
+    inputs:
+      cik:
+        type: string
+        default: '1326380'
+      ticker:
+        type: string
+        default: GME
+      start:
+        type: string
+        default: '2024-06-11'
+      end:
+        type: string
+        default: '2024-06-11'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --quiet exchange-calendars==4.11 'pandas<3'
+      - name: Replay historical filings
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          CIK: ${{ inputs.cik || '1326380' }}
+          TICKER: ${{ inputs.ticker || 'GME' }}
+          START: ${{ inputs.start || '2024-06-11' }}
+          END: ${{ inputs.end || '2024-06-11' }}
+        run: python replay.py --cik "$CIK" --ticker "$TICKER" --start "$START" --end "$END"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-replay
+          path: replay.json
