@@ -1,0 +1,343 @@
+{
+ "20adef57320e71e4517b68a93f42c8fe0dbdb9759571db9e16febe237b4b71f0": {
+  "delivered": {},
+  "observed": "2026-12-16T08:57:26.170343+00:00",
+  "rows": [
+   {
+    "analysis": "Discloses details on the completed acquisition of Silver47, establishing a U.S. silver and critical minerals portfolio.",
+    "bias": "bullish",
+    "channel": "material-events",
+    "event_date": "2026-11-06",
+    "evidence": "On November 6, 2026 (the \u201cClosing Date\u201d), the Company completed the acquisition of Silver47 Exploration Corp.",
+    "features": {
+     "evidence_score": 0,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": true
+    },
+    "headline": "Closing of Arrangement with Silver47 Exploration Corp.",
+    "risk": "Reported event is older than 14 days; freshness and market pricing unknown. Integration risks and realization of anticipated synergies.",
+    "score": 75,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [
+   "material-events"
+  ],
+  "source": "legacy",
+  "ticker": "BHLL",
+  "version": 1
+ },
+ "2760c9a2121918821387bac1c151b0957c1be86c39ac599b65376238621e5431": {
+  "delivered": {},
+  "observed": "2026-12-17T01:39:16.430739+00:00",
+  "rows": [
+   {
+    "analysis": "CytoSorbents confirmed it satisfied the alternative minimum stockholders equity requirement, alleviating immediate delisting risk.",
+    "bias": "bullish",
+    "channel": "regulatory-alerts",
+    "event_date": "2026-12-16",
+    "evidence": "satisfied the alternative minimum stockholders\u2019 equity requirement of $2.5 million under Nasdaq Listing Rule 5550(b)(1)",
+    "features": {
+     "evidence_score": 20,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": false
+    },
+    "headline": "CytoSorbents Regains Compliance with Nasdaq Stockholders' Equity Requirement",
+    "risk": "Nasdaq will continue to monitor ongoing compliance, and failure in future periodic reports could trigger renewed delisting proceedings.",
+    "score": 70,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [
+   "regulatory-alerts"
+  ],
+  "source": "legacy",
+  "ticker": "CTSO",
+  "version": 1
+ },
+ "4d59ec771d4f38c9b204f6d20c256275919ed26886c80226ef894a313154ebb9": {
+  "delivered": {},
+  "observed": "2026-12-15T19:13:38.385937+00:00",
+  "rows": [
+   {
+    "analysis": "BioScience Health Innovations filed an 8-K reporting the completion of two strategic acquisitions, including 100% of Vital Core, Inc. and a 40% interest in a customer relationship platform from Ageless Holdings, LLC. Both transactions have fully satisfied their consideration requirements with no remaining cash or stock liabilities from these specific steps noted as outstanding, expanding the company's product development and commercialization footprint.",
+    "bias": "bullish",
+    "channel": "material-events",
+    "event_date": "2026-11-10",
+    "evidence": "On November 10, 2026, the Company completed its acquisition of 100% of Vital Core, Inc.",
+    "features": {
+     "evidence_score": 15,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": true
+    },
+    "headline": "BioScience Health Innovations Completes Acquisitions of Vital Core and Customer Platform Interest",
+    "risk": "Integration risks associated with newly acquired subsidiaries and the realization of anticipated synergies remain unknown.",
+    "score": 75,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [
+   "material-events"
+  ],
+  "source": "legacy",
+  "ticker": "BHIC",
+  "version": 1
+ },
+ "551a8e3eaf3155ce49d98a2bc925682422f6d787ceea437b54ad8df6257f696f": {
+  "delivered": {},
+  "observed": "2026-12-17T01:39:16.430739+00:00",
+  "rows": [
+   {
+    "analysis": "8x8 Inc. filed an S-3 shelf registration statement following the establishment of a new term loan credit facility maturing in December 2031.",
+    "bias": "neutral",
+    "channel": "financing-alerts",
+    "event_date": "2026-12-16",
+    "evidence": "borrowings under our 2026 Credit Agreement, dated as of December 14, 2026",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "8x8 Inc. Files Form S-3 Registration Statement and Credit Agreement",
+    "risk": "Debt servicing obligations and potential future dilution from shelf takedowns.",
+    "score": 75,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [
+   "financing-alerts"
+  ],
+  "source": "legacy",
+  "ticker": "EGHT",
+  "version": 1
+ },
+ "a8bbbdddf8eb3dbd0878ce908bdb6473f93b0960d9b336a1e86eb8c5f59a387e": {
+  "delivered": {},
+  "observed": "2026-12-17T21:24:06.984272+00:00",
+  "rows": [
+   {
+    "analysis": "File covers equity line and convertible notes potentially causing massive dilution and severe going concern doubts.",
+    "bias": "bearish",
+    "channel": "financing-alerts",
+    "event_date": "2026-12-17",
+    "evidence": "Up to 3,032,000,000 Shares of Common Stock Offered by the Selling Stockholder",
+    "features": {
+     "evidence_score": 20,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": false
+    },
+    "headline": "MineralRite Files S-1 for Up to 3.03B Shares and Equity Line",
+    "risk": "Extreme dilution from convertible notes with toxic reset terms and negative operating cash flows.",
+    "score": 85,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [
+   "financing-alerts"
+  ],
+  "source": "legacy",
+  "ticker": "RITE",
+  "version": 1
+ },
+ "aeac17cd34610a23169fe065b70df779121d558635a05af41c285b228e218aec": {
+  "delivered": {},
+  "observed": "2026-12-18T00:51:11.703506+00:00",
+  "rows": [
+   {
+    "analysis": "BlackBerry updated its fiscal year 2027 financial guidance upward, anticipating higher revenue and adjusted EBITDA following robust year-to-date operating performance.",
+    "bias": "bullish",
+    "channel": "earnings-guidance",
+    "event_date": "2026-12-17",
+    "evidence": "Raised fiscal year 2027 outlook for revenue and adjusted EBITDA following strong year-to-date execution",
+    "features": {
+     "evidence_score": 30,
+     "freshness": 30,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "BlackBerry Raises FY27 Revenue and Adjusted EBITDA Outlook",
+    "risk": "Macroeconomic headwinds, execution delays in automotive software deployments, and potential currency volatility.",
+    "score": 85,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [
+   "earnings-guidance"
+  ],
+  "source": "legacy",
+  "ticker": "BB",
+  "version": 1
+ },
+ "c6f05095bc5c38328a556375a0e825b5a6c975692fff920e18977287d626ed6e": {
+  "delivered": {},
+  "observed": "2026-12-19T00:45:15.294623+00:00",
+  "rows": [
+   {
+    "analysis": "Copart secured $2.25 billion in total new committed financing via a revolver expansion and a new term loan to enhance financial flexibility.",
+    "bias": "bullish",
+    "channel": "financing-alerts",
+    "event_date": "2026-12-18",
+    "evidence": "Copart Announces $500 Million Upsize of Revolving Credit Facility and New $1.75 Billion Term Loan A",
+    "features": {
+     "evidence_score": 20,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": false
+    },
+    "headline": "Copart Secures $500M Revolver Upsize and $1.75B Term Loan A",
+    "risk": "Increased leverage and ongoing interest rate exposure under the new credit facilities.",
+    "score": 75,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [
+   "financing-alerts"
+  ],
+  "source": "legacy",
+  "ticker": "CPRT",
+  "version": 1
+ },
+ "d10d8569d86815a49ce360fd4cacbb43b3a0cb4e32b7a949ff95e1e429aa9075": {
+  "delivered": {},
+  "observed": "2026-12-17T21:24:06.984272+00:00",
+  "rows": [
+   {
+    "analysis": "Offering includes ordinary shares and pre-funded warrants alongside a material repricing of existing Class D warrants from $9.25 to $5.60.",
+    "bias": "mixed",
+    "channel": "financing-alerts",
+    "event_date": "2026-12-15",
+    "evidence": "aggregate gross proceeds of approximately $150,000,000",
+    "features": {
+     "evidence_score": 15,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": true
+    },
+    "headline": "SEALSQ Prices $150M Registered Direct Offering and Warrant Amendment",
+    "risk": "Shareholder dilution and downward pressure from warrant repricing and large share issuance.",
+    "score": 80,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [
+   "financing-alerts"
+  ],
+  "source": "legacy",
+  "ticker": "LAES",
+  "version": 1
+ },
+ "e521918f74d8f8df6f970501c5254295562fd78c4d2cc93095b1665c8e6074c6": {
+  "delivered": {},
+  "observed": "2026-12-17T01:39:16.430739+00:00",
+  "rows": [
+   {
+    "analysis": "Oruka Therapeutics filed a prospectus supplement for an underpriced equity offering of 8,000,000 shares aiming for $800M gross proceeds.",
+    "bias": "mixed",
+    "channel": "financing-alerts",
+    "event_date": "2026-12-15",
+    "evidence": "We are offering 8,000,000 shares of our common stock, par value $0.001 per share",
+    "features": {
+     "evidence_score": 15,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": true
+    },
+    "headline": "Oruka Therapeutics Announces 8,000,000 Common Stock Offering",
+    "risk": "Significant dilution for existing shareholders and potential downward pressure on common stock price.",
+    "score": 85,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [
+   "financing-alerts"
+  ],
+  "source": "legacy",
+  "ticker": "ORKA",
+  "version": 1
+ },
+ "e7870ce64f0cda015b1f17a55351399c0960ff3e939cf7d77e627b3febc8c650": {
+  "delivered": {},
+  "observed": "2026-12-18T00:51:11.703506+00:00",
+  "rows": [
+   {
+    "analysis": "Damora Therapeutics priced an undergoed public offering of 8,333,334 ordinary shares at $30.00 per share, aiming for $235 million in net proceeds.",
+    "bias": "neutral",
+    "channel": "financing-alerts",
+    "event_date": "2026-12-16",
+    "evidence": "We are offering 8,333,334 ordinary shares, par value $0.00001 per share",
+    "features": {
+     "evidence_score": 15,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": true
+    },
+    "headline": "Damora Therapeutics Prices 8.3M Ordinary Shares Offering",
+    "risk": "Substantial dilution for existing investors and ongoing clinical development burn rates.",
+    "score": 75,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [
+   "financing-alerts"
+  ],
+  "source": "legacy",
+  "ticker": "DMRA",
+  "version": 1
+ },
+ "f6596b5b6c5f54aec762b4f5d92bead1323bbd85c1c0c5a5b283365ddc905e4c": {
+  "delivered": {},
+  "observed": "2026-12-16T20:31:20.364232+00:00",
+  "rows": [
+   {
+    "analysis": "The FDA approved supplement 23 for AstraZeneca AB's drug/device product BEYFORTUS under BLA761328.",
+    "bias": "bullish",
+    "channel": "fda-catalysts",
+    "event_date": "2026-12-14",
+    "evidence": "Drugs@FDA application: BLA761328; sponsor: ASTRAZENECA AB; product(s): BEYFORTUS; submission: SUPPL 23; status: AP (approved); status date: 2026-12-14.",
+    "features": {
+     "evidence_score": 0,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": true
+    },
+    "headline": "FDA Approves Supplement 23 for AstraZeneca's BEYFORTUS",
+    "risk": "Submission status date does not necessarily represent exact public announcement time; commercial uptake depends on market factors.",
+    "score": 75,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [
+   "fda-catalysts"
+  ],
+  "source": "legacy",
+  "ticker": "",
+  "version": 1
+ }
+}
