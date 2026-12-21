@@ -8,16 +8,41 @@ from urllib.request import urlopen
 def query(db, sql):
     url = f"https://www.dolthub.com/api/v1alpha1/post-no-preference/{db}/master?"
     time.sleep(0.35)
-    with urlopen(url + urlencode({"q": sql}), timeout=25) as response:
+    with urlopen(url + urlencode({"q": sql}), timeout=75) as response:
         data = json.load(response)
     if "rows" not in data:
         raise ValueError(str(data.get('query_execution_message', 'No rows field'))[:160])
     return data["rows"]
 
 
+def daily(db, symbols, day):
+    from datetime import date, timedelta
+    import re
+    dt = date.fromisoformat(day)
+    if not symbols or not all(re.fullmatch("[A-Z]{1,5}",s) for s in symbols):
+        raise ValueError("bad symbols")
+    names = ",".join(f"'{s}'" for s in symbols)
+    where = f"WHERE date='{dt}' AND act_symbol IN ({names})"
+    if db=="stocks":
+        sql = f"SELECT act_symbol, date, open, close FROM ohlcv {where}"
+    else:
+        sql = (f"SELECT act_symbol, date, expiration, strike, call_put, bid, ask FROM option_chain {where} "
+               f"AND expiration BETWEEN '{dt}' AND '{dt+timedelta(days=14)}' LIMIT 999")
+    rows = query(db,sql)
+    if len(rows)>=999:
+        if len(symbols)==1:
+            raise ValueError("oversize chain")
+        mid=len(symbols)//2
+        return daily(db,symbols[:mid],day)+daily(db,symbols[mid:],day)
+    if any(r["date"]!=day or r["act_symbol"] not in symbols for r in rows):
+        raise ValueError("mismatched data")
+    return rows
+
+
 if __name__ == "__main__":
-    for db, table in [('stocks','ohlcv'), ('options','option_chain')]:
+    for db in ("options","stocks"):
         try:
-            print(db, query(db, f"SELECT * FROM {table} WHERE date='2025-12-05' AND act_symbol='AAPL' LIMIT 1"))
+            rows=daily(db,["AAPL"],"2026-12-14")
+            print(db,len(rows),rows[:1],flush=True)
         except Exception as exc:
             print("::warning::Daily data probe", db, str(exc)[:170])
