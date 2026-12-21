@@ -1,4 +1,5 @@
 """Prospective, paper-only study. No live routing or trading authority."""
+from copy import deepcopy
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 import hashlib
@@ -67,7 +68,7 @@ def collect(db, state):
             continue
         if not obs:
             obs = dict(observed=record["seen"], source="legacy", rows=record["alerts"])
-        item = db.setdefault(key, dict(obs, ticker=record.get("ticker",""), version=1))
+        item = db.setdefault(key, dict(deepcopy(obs), ticker=record.get("ticker",""), version=1))
         item["sent"] = record.get("sent", [])
         item["delivered"] = record.get("delivered_at", {})
     seen = {}
@@ -124,17 +125,19 @@ def choose(chain, spot, side, entry):
 def update(row, days, bars, chains, fee):
     entry = days[0]
     out = row.setdefault("daily", {"days":days, "fee":fee})
-    if entry not in bars:
+    if entry not in bars and "spot" not in out:
         return
     sign = 1 if row["bias"]=="bullish" else -1
-    spot = out.setdefault("spot",bars[entry]["close"])
+    if "spot" not in out:
+        out.update(spot=bars[entry]["close"], opening=bars[entry]["open"])
+    spot = out["spot"]
     if entry in chains and "contract" not in out:
         contract = choose(chains[entry],spot,"call" if sign==1 else "put",entry)
         if contract:
             out["contract"] = contract
             out.pop("skip",None)
             # Directional continuation hypothesis, recorded separately from evidence.
-            move = sign*(spot/bars[entry]["open"]-1)
+            move = sign*(spot/out["opening"]-1)
             out["move"] = round(move,6)
             out["reaction"] = 25 if 0 < move <= .03 else (10 if move > .03 else 0)
             out["liquidity"] = 10 if contract["spread"] <= .05 else 5
@@ -155,3 +158,141 @@ def update(row, days, bars, chains, fee):
                     out["exit_bid"+n]=bid
                     out["option"+n]=round((bid-c["ask"]-out["fee"]/100)/c["ask"],6)
                 break
+
+
+def eligible(db,cal):
+    # A single issuer/session contributes once, using the first received filing.
+    used=set()
+    for item in sorted(db.values(),key=lambda i:i["observed"]):
+        for row in item["rows"]:
+            dates=schedule(item,row,cal)
+            if isinstance(dates,str):
+                row["status"]=dates
+                continue
+            k=(item["ticker"],dates[0])
+            if k in used:
+                row["status"]="additional issuer/session"
+                continue
+            used.add(k)
+            row["status"]="eligible"
+            yield item["ticker"],row,dates
+
+
+def resolve(db,cal,today,fetch=prices.daily):
+    import time
+    deadline=time.monotonic()+420
+    jobs=list(eligible(db,cal))
+    needed=defaultdict(set)
+    for ticker,r,days in jobs:
+        d=r.get("daily",{})
+        if days[0]>today or (date.fromisoformat(today)-date.fromisoformat(days[0])).days>30:
+            continue
+        for n,day in zip(("0","1","3"),days):
+            if day>today:
+                continue
+            if ("spot" if n=="0" else "stock"+n) not in d:
+                needed[day,"stocks"].add(ticker)
+            if ("contract" if n=="0" else "option"+n) not in d:
+                needed[day,"options"].add(ticker)
+    bars=defaultdict(dict)
+    chains=defaultdict(lambda:defaultdict(list))
+    errors=0
+    for (day,db_name),symbols in sorted(needed.items()):
+        for i in range(0,len(symbols),6):
+            if time.monotonic()>deadline:
+                errors+=1
+                break
+            try:
+                for r in fetch(db_name,sorted(symbols)[i:i+6],day):
+                    s=r["act_symbol"]
+                    if db_name=="stocks":
+                        bar={k:float(r[k]) for k in ("open","close")}
+                        if all(0<v<math.inf for v in bar.values()):
+                            bars[s][day]=bar
+                    else:
+                        chains[s][day].append(r)
+            except Exception as exc:
+                print("::warning::Missing",db_name,day,type(exc).__name__)
+                errors+=1
+    for ticker,r,days in jobs:
+        try:
+            update(r,days,bars[ticker],chains[ticker],1.30)
+        except (ValueError,KeyError,TypeError,OverflowError):
+            errors+=1
+    return errors
+
+
+def report(db,errors):
+    counts=Counter()
+    groups=defaultdict(list)
+    for item in db.values():
+        if item["source"]=="legacy":
+            counts["legacy events excluded"]+=1
+            continue
+        if not item["rows"]:
+            counts["prefilter" if item.get("filtered") else "no valid signal"]+=1
+        for r in item["rows"]:
+            route="sent" if r["channel"] in item["sent"] else (
+                "below cutoff" if r["score"]<item["threshold"] else "undelivered")
+            counts[route]+=1
+            counts[r.get("status","pending")]+=1
+            if r.get("status")!="eligible":
+                continue
+            d=r.get("daily",{})
+            counts["contracts selected" if "contract" in d else d.get("skip","pending / no quotes")]+=1
+            rank=d.get("rank")
+            groups["All eligible"].append(d)
+            groups[route].append(d)
+            groups[r["channel"]].append(d)
+            groups[f'Gemini {r["score"]//10*10}+ (10pt band)'].append(d)
+            if rank is not None:
+                groups[f'Experimental {rank//10*10}+ (10pt band)'].append(d)
+    lines=["# Catalyst study · daily observations", "",
+           f"{len(db)} archived events · {errors} data errors or deferred batches",
+           "Overnight SEC signals only. Daily snapshots, not 9:45 ET fills. "
+           "Option returns include a modeled $1.30 round trip. Missing quotes excluded.",
+           "", " · ".join(f"{k}: {v}" for k,v in sorted(counts.items())), "",
+           "| Group | Horizon | Stock n / directional mean | Options n | Positive | Mean | Median |",
+           "|---|---|---|---|---|---|---|"]
+    for name,rows in sorted(groups.items()):
+        for n in ("1","3"):
+            s=[d["stock"+n] for d in rows if "stock"+n in d]
+            v=[d["option"+n] for d in rows if "option"+n in d]
+            stock=f"{len(s)} / {mean(s):+.2%}" if s else "0 / —"
+            stats=f"{len(v)} | {sum(x>0 for x in v)/len(v):.1%} | {mean(v):+.2%} | {median(v):+.2%}" if v else "0 | — | — | —"
+            lines.append(f"| {name} | +{n} | {stock} | {stats} |")
+    return "\n".join(lines)+"\n"
+
+
+def main():
+    from exchange_calendars import get_calendar
+    import catalyst_scanner as scanner
+    now=datetime.now(timezone.utc)
+    ROOT.mkdir(parents=True,exist_ok=True)
+    path=ROOT/"events.json"
+    db=json.loads(path.read_text()) if path.exists() else {}
+    collect(db,scanner.load_state())
+    def save():
+        path.write_text(json.dumps(db,sort_keys=True,indent=1,allow_nan=False)+"\n")
+    save()
+    errors=resolve(db,get_calendar("XNYS"),str(now.astimezone(NY).date()))
+    save()
+    result=report(db,errors)
+    (ROOT/"README.md").write_text(result)
+    print("Research",result[:500])
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+            f.write(result)
+    local=now.astimezone(NY)
+    week=local.strftime("%G-W%V")
+    marker=ROOT/f"{week}.md"
+    if local.weekday()==4 and not marker.exists() and os.getenv("SEND_REPORT")=="true" and db:
+        scanner.post("material-events","**Weekly catalyst study · cumulative paper results**\n"+
+                     result.split("| Group")[0][:850]+"\n"+
+                     "\n".join(line for line in result.splitlines() if line.startswith(("| Group","| All eligible")))+
+                     "\n<https://github.com/sveli5/sec-warrant-alerts/tree/catalyst-data/research>")
+        marker.write_text(result)
+
+
+if __name__=="__main__":
+    main()
