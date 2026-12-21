@@ -8,15 +8,16 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "dry-run (no Discord), verify (one test per channel), or live"
+        description: "dry-run (no Discord), verify (one test per channel), live, or study (archive only)"
         type: choice
-        options: [dry-run, verify, live]
+        options: [dry-run, verify, live, study]
         default: dry-run
       max_events:
         description: "Max candidate events per run (batched)"
         type: number
         default: 8
   schedule:
+    - cron: '17 4 * * 2-6'
     - cron: '*/30 12-23 * * 1-5'
 
 permissions:
@@ -35,11 +36,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m unittest -v test_catalyst_scanner.py
+      - run: python -m unittest discover -v
+      - run: |
+          python -m pip install --quiet exchange-calendars==4.11 'pandas<3'
+          python -c 'import study; study.main()'
+          python -c 'import study, test_study as t; _,db,i=t.fixture(); assert study.schedule(i,i["rows"][0],__import__("exchange_calendars").get_calendar("XNYS"))==t.D'
 
   scan:
     needs: tests
-    if: always() && ((github.event_name == 'workflow_dispatch' && needs.tests.result == 'success') || (github.event_name == 'schedule' && vars.CATALYST_LIVE_ENABLED == 'true' && needs.tests.result == 'skipped'))
+    if: always() && ((github.event_name == 'workflow_dispatch' && inputs.mode != 'study' && needs.tests.result == 'success') || (github.event_name == 'schedule' && github.event.schedule != '17 4 * * 2-6' && vars.CATALYST_LIVE_ENABLED == 'true' && needs.tests.result == 'skipped'))
     concurrency:
       group: catalyst-api-${{ github.repository }}
       cancel-in-progress: false
@@ -91,3 +96,48 @@ jobs:
           path: .catalyst-state
           key: catalyst-live-v1-${{ github.run_id }}-${{ github.run_attempt }}
 
+
+  study:
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.mode == 'study') || (github.event.schedule == '17 4 * * 2-6' && vars.CATALYST_LIVE_ENABLED == 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache/restore@v4
+        with:
+          path: .catalyst-state
+          key: catalyst-live-v1-study-${{ github.run_id }}
+          restore-keys: catalyst-live-v1-
+      - name: Prepare separate research history
+        run: |
+          python -m pip install --quiet exchange-calendars==4.11 'pandas<3'
+          if git ls-remote --exit-code origin refs/heads/catalyst-data; then
+            git fetch --depth=1 origin refs/heads/catalyst-data
+            git worktree add --detach ledger FETCH_HEAD
+          else
+            git worktree add --detach ledger HEAD
+            git -C ledger switch --orphan catalyst-data
+          fi
+      - name: Resolve paper outcomes
+        env:
+          SEND_REPORT: ${{ github.event_name == 'schedule' }}
+          DISCORD_WEBHOOK_MATERIAL_EVENTS: ${{ secrets.DISCORD_WEBHOOK_MATERIAL_EVENTS }}
+        run: python study.py
+      - name: Persist research only
+        if: always()
+
+        run: |
+          test -f ledger/research/events.json || exit 0
+          cd ledger
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config user.name 'github-actions[bot]'
+          git add -- research
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive evaluated catalysts and daily paper outcomes"
+            git push origin HEAD:refs/heads/catalyst-data
+          fi
