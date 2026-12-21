@@ -1,5 +1,6 @@
 """Catalyst alerts: source-grounded, capped and dry-run by default."""
 import argparse
+import magnitude
 import hashlib
 import html
 import json
@@ -22,7 +23,7 @@ CHANNELS = (
     "financing-alerts", "sympathy-plays", "upcoming-catalysts",
     "fda-catalysts", "macro-alerts", "government-contracts", "regulatory-alerts",
 )
-FORMS = ("8-K", "6-K", "424B5", "424B3", "EFFECT", "S-1", "S-3")
+FORMS = ("10-Q", "8-K", "6-K", "424B5", "424B3", "EFFECT", "S-1", "S-3")
 SEC_FEED = "https://www.sec.gov/cgi-bin/browse-edgar"
 RSS_FEEDS = (
     ("Federal Reserve", "https://www.federalreserve.gov/feeds/press_monetary.xml"),
@@ -196,13 +197,13 @@ def rss_events(source, url):
         desc = Page(item.findtext("description", "")).text
         yield Event(source, title, link, timestamp(date), text=title + "\n" + desc)
 
-def filing_documents(index_url, index_page=None):
+def filing_documents(index_url, index_page=None, *, exhibits_only=False):
     page = index_page if index_page is not None else Page(fetch(index_url).decode("utf-8", "replace"))
     candidates = []
     for row, links in page.rows:
         # Include primary filing plus press release exhibits; never follow non-SEC links.
         match = re.search(r"\b(EX-99(?:\.\d+)?|8-K|6-K|424B5|424B3|EFFECT|S-1|S-3)\b", row)
-        if not match:
+        if not match or (exhibits_only and not match[1].startswith("EX-99")):
             continue
         for link in links:
             if link.startswith("/ix?doc=") or link.startswith("/ixviewer/doc/action?doc="):
@@ -212,6 +213,8 @@ def filing_documents(index_url, index_page=None):
                 candidates.append((match.group(1).startswith("EX-99"), url))
                 break
     docs = list(dict.fromkeys(u for _, u in sorted(candidates, key=lambda pair: pair[0])))[:3]
+    if not docs and exhibits_only:
+        return ""
     if not docs:
         raise ValueError("SEC index contained no supported filing document")
     return "\n\n".join(Page(fetch(u).decode("utf-8", "replace")).text[:40_000] for u in docs)[:90_000]
@@ -385,6 +388,11 @@ def prefilter(event, body):
     for weight,pattern in SIGNALS:
         # Bound repeated boilerplate matches from any one pattern.
         matches.extend((weight,m.start(),m.end()) for m in list(pattern.finditer(clean))[:5])
+    if event.source=="SEC":
+        for _,pattern in magnitude.REGEX:
+            match=pattern.search(clean)
+            if match:
+                matches.append((12,match.start(),match.end()))
     if event.source=="SEC" and not matches and event.form not in OFFERING_FORMS:
         return None
     # Offering/registration forms and curated agency records are worth screening even
@@ -538,6 +546,8 @@ def render(event, row, ticker):
     info = f"**{ticker or event.source} | {heading}**\n"
     info += f"**Bias:** {row['bias']} · **Materiality:** {row['score']}/100 (heuristic)\n"
     info += f"**Evidence:** {clean(row['evidence'])[:300]}\n"
+    if row.get("quant_context"):
+        info += "**Filing context:** "+row["quant_context"]+"\n"
     info += f"**Impact:** {clean(row['analysis'])[:650]}\n"
     info += f"**Risk/unknowns:** {clean(row['risk'])[:340]}\n"
     if row["event_date"]:
@@ -758,11 +768,13 @@ def execute(live=False, max_events=8, min_score=70, hours=24):
     # retained between scans, while rejected boilerplate is never repeatedly analyzed.
     target=min(max_events,remaining*BATCH_SIZE)
     if target:
-        for event in unprocessed:
+        facts_cache={}
+        for event in magnitude.inspection_order(unprocessed,mapping):
             if inspected>=docs_limit or (inspected>=min(6,docs_limit) and len(prepared)>=max(target*2,target+4)):break
             inspected+=1
             try:
-                body=filing_documents(event.url) if event.source=="SEC" else event.text
+                body=(filing_documents(event.url,exhibits_only=True) if event.form=="10-Q" else
+                      filing_documents(event.url) if event.source=="SEC" else event.text)
                 result=prefilter(event,body)
                 if result is None:
                     state[event.key]={"seen":now.isoformat(),"complete":True,"filtered":True,
@@ -773,23 +785,27 @@ def execute(live=False, max_events=8, min_score=70, hours=24):
                     filtered+=1
                 else:
                     priority,compact=result
+                    metrics=magnitude.extract(body) if event.source=="SEC" else []
+                    cik=magnitude.issuer(event)
+                    if cik and any(m["kind"] in magnitude.TAGS for m in metrics):
+                        if cik not in facts_cache and len(facts_cache)<4:
+                            try:
+                                facts_cache[cik]=magnitude.facts_for(cik,fetch)
+                            except Exception as exc:
+                                facts_cache[cik]={}
+                                print("No SEC baseline:",safe_error(exc))
+                        magnitude.enrich(metrics,facts_cache.get(cik,{}),event.published.astimezone(ZoneInfo("America/New_York")).date())
                     record={"seen":now.isoformat(),"ticker":direct_ticker(event,mapping),
-                            "prepared":{"priority":priority,"body":compact},"event":serialize_event(event)}
+                            "prepared":{"priority":priority,"body":compact,"metrics":metrics},"event":serialize_event(event)}
                     state[event.key]=record
                     prepared.append((event,record))
                 if live:persist(state)
             except Exception as exc:
                 print(f"Source document deferred: {event.source} {event.form} ({safe_error(exc)})")
                 failures+=1
-    # Materiality first, with one candidate per distinct source/form before filling
-    # remaining slots. This balances filings and less frequent agency catalysts.
-    ranked=sorted(prepared,key=lambda pair:(pair[1]["prepared"]["priority"],pair[0].published),reverse=True)
-    first,rest,groups=[],[],set()
-    for pair in ranked:
-        group=(pair[0].source,pair[0].form)
-        if group not in groups:first.append(pair);groups.add(group)
-        else:rest.append(pair)
-    selected=(first+rest)[:target]
+    selected=magnitude.select(prepared,state,target)
+    print("Metrics:",sum(bool(r["prepared"].get("metrics")) for e,r in prepared),
+          "quantified filings,",sum(bool(r["prepared"].get("metrics")) for e,r in selected),"selected")
     for i in range(0,len(selected),BATCH_SIZE):
         batch=selected[i:i+BATCH_SIZE]
         candidates=[(event,record["prepared"]["body"],record["ticker"]) for event,record in batch]
@@ -819,7 +835,14 @@ def execute(live=False, max_events=8, min_score=70, hours=24):
                 failures+=1
                 continue
             analyzed+=1
+            metrics=state[event.key]["prepared"].get("metrics",[])
             record=analyze_record(event,answers[event.key],body,ticker,now,min_score)
+            record["research"].update(metrics=metrics,issuer=magnitude.issuer(event))
+            for row in record["alerts"]:
+                row.pop("quant_context",None)
+                related=[m for m in metrics if norm(m["evidence"]) in norm(row["evidence"])]
+                if len(related)==1:
+                    row["quant_context"]=magnitude.context(related)
             state[event.key]=record
             if live:persist(state)
             try:

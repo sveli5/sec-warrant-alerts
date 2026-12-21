@@ -1,4 +1,4 @@
-"""Read-only, deterministic 8-K replay, isolated from live signals."""
+"""Read-only, deterministic 8-K and 10-Q exhibit replay, isolated from live signals."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, date
@@ -19,7 +19,7 @@ def history(cik,start,end):
         raise ValueError("Outside recent submissions coverage")
     rows=[]
     for i,form in enumerate(recent["form"]):
-        if form!="8-K" or not start<=recent["filingDate"][i]<=end:
+        if form not in ("8-K","10-Q") or not start<=recent["filingDate"][i]<=end:
             continue
         acc=recent["accessionNumber"][i]
         if not re.fullmatch(r"\d{10}-\d{2}-\d{6}",acc):
@@ -28,9 +28,9 @@ def history(cik,start,end):
         if stamp.tzinfo is None:
             raise ValueError("Missing timezone")
         url=f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-','')}/{acc}-index.htm"
-        rows.append((stamp,url))
+        rows.append((stamp,url,form))
     if not 1<=len(rows)<=12:
-        raise ValueError("Choose a range with 1-12 8-K filings")
+        raise ValueError("Choose a range with 1-12 filings")
     return sorted(rows)
 
 
@@ -96,15 +96,15 @@ def main():
     facts=m.facts_for(args.cik,c.fetch)
     result=[]
     seen=set()
-    for stamp,url in history(args.cik,args.start,args.end):
-        text=c.filing_documents(url)
+    for stamp,url,form in history(args.cik,args.start,args.end):
+        text=c.filing_documents(url,exhibits_only=form=="10-Q")
         cutoff=stamp.astimezone(study.NY).date()
         metrics=m.enrich(m.extract(text),facts,cutoff)
         fresh=[x for x in metrics if m.signature(x) not in seen]
         seen.update(map(m.signature,metrics))
         side=signal(fresh)
         days=sessions(cal,stamp)
-        row=dict(url=url,accepted=stamp.isoformat(),ticker=args.ticker,metrics=metrics,side=side)
+        row=dict(form=form,url=url,accepted=stamp.isoformat(),ticker=args.ticker,metrics=metrics,side=side)
         result.append(row)
         print("REPLAY",url,stamp,[(x["kind"],x["value"],x.get("pct")) for x in metrics],side,flush=True)
         if side and days[-1]<str(date.today()) and not any(r.get("daily",{}).get("days")==days for r in result):

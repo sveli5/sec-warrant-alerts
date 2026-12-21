@@ -132,3 +132,38 @@ def select(prepared,state,limit):
     else:
         selected+=rest[:limit-len(selected)]
     return selected
+
+
+def inspection_order(events,mapping):
+    """Keep coverage across forms, then prefer mapped, distinct issuers."""
+    first,unique,rest=[],[],[]
+    forms,issuers=set(),set()
+    for e in sorted(events,key=lambda x:x.published,reverse=True):
+        key=(e.source,e.form)
+        cik=issuer(e)
+        if key not in forms:
+            first.append(e)
+            forms.add(key)
+        elif cik and cik not in issuers and mapping.get(str(int(cik))):
+            unique.append(e)
+        else:
+            rest.append(e)
+        if cik:
+            issuers.add(cik)
+    return first+unique+rest
+
+
+def context(metrics):
+    # Ratios are evidence for review. No probability or direction is inferred.
+    labels={"shares":"shares sold/issued vs reported shares",
+            "contract":"contract face value vs annual revenue",
+            "debt":"note principal vs total assets",
+            "guidance":"quoted guidance change"}
+    for x in metrics:
+        if "pct" not in x:
+            continue
+        base=x.get("base")
+        if base:
+            return f"{labels[x['kind']]} {x['pct']:.2f}% (base {base['end']})"
+        return f"{labels[x['kind']]} {x['pct']:+.2f}%"
+    return ""
