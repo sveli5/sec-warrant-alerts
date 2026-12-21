@@ -2,7 +2,7 @@ name: Catalyst Intelligence Scanner
 
 on:
   push:
-    branches: [catalyst-intelligence, catalyst-streamline]
+    branches: [catalyst-intelligence, catalyst-streamline, catalyst-outcomes-v1]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -35,7 +35,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m unittest -v test_catalyst_scanner.py
+      - run: python -m unittest discover -v
+      - run: python prices.py
 
   scan:
     needs: tests
