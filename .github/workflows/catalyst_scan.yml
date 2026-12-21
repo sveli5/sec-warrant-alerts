@@ -2,7 +2,7 @@ name: Catalyst Intelligence Scanner
 
 on:
   push:
-    branches: [catalyst-intelligence, catalyst-streamline, catalyst-outcomes-v1]
+    branches: [catalyst-intelligence, catalyst-streamline]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -120,7 +120,8 @@ jobs:
             git fetch --depth=1 origin refs/heads/catalyst-data
             git worktree add --detach ledger FETCH_HEAD
           else
-            git worktree add --orphan -b catalyst-data ledger
+            git worktree add --detach ledger HEAD
+            git -C ledger switch --orphan catalyst-data
           fi
       - name: Resolve paper outcomes
         env:

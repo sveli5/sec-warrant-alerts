@@ -92,3 +92,12 @@ class Study(unittest.TestCase):
     def test_detection(self):
         e=c.Event("SEC","test","https://www.sec.gov/a",T,"8-K")
         self.assertIsNotNone(c.prefilter(e,"The group now expects $5 million compared with $3 million previously."))
+
+class Comparison(unittest.TestCase):
+    def test_no_future_outcomes(self):
+        from comparison import compare
+        history=[dict(channel="A",score=72,daily=dict(days=D,rank=40,option3=.1,resolved3="2026-12-27")) for _ in range(100)]
+        today=[dict(channel=k,score=v,daily=dict(days=["2026-12-28","2026-12-29","2026-12-31"],rank=v,option3=p)) for k,v,p in (("A",70,.25),("B",90,-.1))]
+        self.assertIn("Prior category returns: +25.00%",compare(history+today))
+        history[0]["daily"]["resolved3"]="2026-12-29"
+        self.assertIn("0/0",compare(history+today))

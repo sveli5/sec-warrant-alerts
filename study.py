@@ -12,6 +12,7 @@ from statistics import mean, median
 from zoneinfo import ZoneInfo
 
 import prices
+from comparison import compare
 
 NY = ZoneInfo("America/New_York")
 ROOT = Path("ledger/research")
@@ -54,7 +55,7 @@ def assess(item, row, repeated):
         pass
     # Evidence strength is all we know before a quote. Do not impute surprise.
     size = min(35, round(abs(change)*2)) if change is not None else (15 if numeric else 0)
-    fresh = 0 if stale else (20 if action else 5)
+    fresh = 0 if stale else (30 if action and row.get("event_date") else 20 if action else 5)
     return dict(revision_pct=change, size=size, freshness=fresh, repeat=repeated,
                 stale=stale, evidence_score=size+fresh)
 
@@ -155,6 +156,7 @@ def update(row, days, bars, chains, fee):
                     and q["call_put"].lower()==c["side"]):
                 bid = float(q["bid"])
                 if 0 <= bid <= float(q["ask"]) < math.inf and float(q["ask"])>0:
+                    out["resolved"+n]=str(datetime.now(NY).date())
                     out["exit_bid"+n]=bid
                     out["option"+n]=round((bid-c["ask"]-out["fee"]/100)/c["ask"],6)
                 break
@@ -163,7 +165,7 @@ def update(row, days, bars, chains, fee):
 def eligible(db,cal):
     # A single issuer/session contributes once, using the first received filing.
     used=set()
-    for item in sorted(db.values(),key=lambda i:i["observed"]):
+    for _, item in sorted(db.items(),key=lambda kv:(kv[1]["observed"],kv[0])):
         for row in item["rows"]:
             dates=schedule(item,row,cal)
             if isinstance(dates,str):
@@ -192,12 +194,12 @@ def resolve(db,cal,today,fetch=prices.daily):
                 continue
             if ("spot" if n=="0" else "stock"+n) not in d:
                 needed[day,"stocks"].add(ticker)
-            if ("contract" if n=="0" else "option"+n) not in d:
+            if "skip" not in d and ("contract" if n=="0" else "option"+n) not in d:
                 needed[day,"options"].add(ticker)
     bars=defaultdict(dict)
     chains=defaultdict(lambda:defaultdict(list))
     errors=0
-    for (day,db_name),symbols in sorted(needed.items()):
+    for (day,db_name),symbols in sorted(needed.items(),reverse=True):
         for i in range(0,len(symbols),6):
             if time.monotonic()>deadline:
                 errors+=1
@@ -225,6 +227,7 @@ def resolve(db,cal,today,fetch=prices.daily):
 def report(db,errors):
     counts=Counter()
     groups=defaultdict(list)
+    universe=[]
     for item in db.values():
         if item["source"]=="legacy":
             counts["legacy events excluded"]+=1
@@ -240,6 +243,7 @@ def report(db,errors):
                 continue
             d=r.get("daily",{})
             counts["contracts selected" if "contract" in d else d.get("skip","pending / no quotes")]+=1
+            universe.append(r)
             rank=d.get("rank")
             groups["All eligible"].append(d)
             groups[route].append(d)
@@ -261,6 +265,7 @@ def report(db,errors):
             stock=f"{len(s)} / {mean(s):+.2%}" if s else "0 / —"
             stats=f"{len(v)} | {sum(x>0 for x in v)/len(v):.1%} | {mean(v):+.2%} | {median(v):+.2%}" if v else "0 | — | — | —"
             lines.append(f"| {name} | +{n} | {stock} | {stats} |")
+    lines.extend(["",compare(universe)])
     return "\n".join(lines)+"\n"
 
 
