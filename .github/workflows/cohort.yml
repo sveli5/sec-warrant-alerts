@@ -1,0 +1,49 @@
+name: Historical SEC study
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 7 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: historical-research
+  cancel-in-progress: false
+jobs:
+  research:
+    if: github.ref == 'refs/heads/main' && vars.CATALYST_LIVE_ENABLED == 'true' && vars.HISTORY_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --quiet exchange-calendars==4.11 'pandas<3'
+      - run: python -m unittest discover -q
+      - name: Restore independent study branch
+        run: |
+          if git ls-remote --exit-code origin refs/heads/historical-data; then
+            git fetch --depth=1 origin refs/heads/historical-data
+            git worktree add --detach history FETCH_HEAD
+          else
+            git worktree add --detach history HEAD
+            git -C history switch --orphan historical-data
+          fi
+      - name: Evaluate the next sample
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python backtest.py
+      - name: Save research checkpoints
+        if: always()
+        run: |
+          test -d history/results || exit 0
+          cd history
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config user.name 'github-actions[bot]'
+          git add -- results
+          if ! git diff --cached --quiet; then
+            git commit -m "Record historical filing sample and daily marks"
+            git push origin HEAD:refs/heads/historical-data
+          fi
