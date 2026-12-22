@@ -21,6 +21,8 @@ MIN_SESSIONS = 20
 MIN_RISK_SESSIONS = 60
 MIN_DOLLAR_VOLUME = 25_000_000
 INTRADAY_WINDOWS = ("open_to_0945", "0945_to_close")
+WINDOWS = ("prior_close_to_open", "open_to_0945", "0945_to_close", "open_to_close",
+           "close_to_1", "close_to_3", "close_to_5", "open_to_1", "open_to_3", "open_to_5")
 
 
 def num(x):
@@ -217,6 +219,42 @@ def paired_effect(event_values, control_values, issuers=None, months=None):
             out["se"] = se
             out["t"] = mean(diff)/se if se else None
     return out
+
+
+def run(events, controls=None, mode=STRICT_CLOCK):
+    """Event-arm and matched-control stock summaries for H1.
+
+    Matching uses only pre-entry fields (date, gap sign, |z|, volume, sigma,
+    SIC). Outcomes are computed afterwards and never used to select events.
+    """
+    arm = []
+    for event in events:
+        r = event_returns(event, mode)
+        if r["direction"] == 0:
+            continue
+        arm.append(dict(event, z=r["z"], direction=r["direction"], windows=r["windows"]))
+    result = {"clock": mode, "n_events": len(events), "n_qualified": len(arm),
+              "windows": {w: describe([r["windows"].get(w) for r in arm]) for w in WINDOWS}}
+    if controls is not None:
+        pool = [dict(c, z=event_returns(c, mode)["z"]) for c in controls]
+        matched = []
+        for r in arm:
+            c = match(r, pool)
+            if c is None:
+                continue
+            cr = event_returns(c, mode)
+            if cr["direction"] == 0:
+                continue
+            matched.append((r, cr))
+        issuers = [r.get("issuer") for r, _ in matched]
+        months = [str(r.get("date", ""))[:7] for r, _ in matched]
+        result["matched_n"] = len(matched)
+        result["match_fraction"] = len(matched)/len(arm) if arm else None
+        result["matched"] = {
+            w: paired_effect([r["windows"].get(w) for r, _ in matched],
+                             [c["windows"].get(w) for _, c in matched], issuers, months)
+            for w in WINDOWS}
+    return result
 
 
 def audit(rows, marks=None, intraday_available=False, history_available=False):

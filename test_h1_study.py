@@ -152,5 +152,30 @@ class Audit(unittest.TestCase):
         self.assertIn("| 2024 |", text)
 
 
+class Run(unittest.TestCase):
+    def prices(self, **kw):
+        base = dict(prior_close=100, open=105, p955=105, p945=106, close=107,
+                    c1=108, c3=109, c5=110, o1=108, o3=109, o5=110,
+                    spy_prior_close=400, spy_open=402, spy_p955=402.5,
+                    history=[0, .01, -.01])
+        base.update(kw)
+        return base
+
+    def test_runner_and_matching(self):
+        event = dict(self.prices(), date="2024-06-12", issuer="A", volume=1e6,
+                     sigma=.02, sic="7370", id="E")
+        control = dict(self.prices(), date="2024-06-12", issuer="B", volume=1e6,
+                       sigma=.02, sic="7371", id="C")
+        out = h.run([event], [control], h.DAILY_CLOCK)
+        self.assertEqual(out["n_qualified"], 1)
+        self.assertEqual(out["matched_n"], 1)
+        self.assertEqual(out["matched"]["open_to_close"]["n"], 1)
+
+    def test_runner_requires_clock(self):
+        event = dict(self.prices(p955=None), date="2024-06-12", issuer="A",
+                     volume=1e6, sigma=.02, sic="7370", id="E")
+        self.assertEqual(h.run([event], None, h.STRICT_CLOCK)["n_qualified"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()
