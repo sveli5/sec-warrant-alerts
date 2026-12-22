@@ -197,7 +197,7 @@ def rss_events(source, url):
         desc = Page(item.findtext("description", "")).text
         yield Event(source, title, link, timestamp(date), text=title + "\n" + desc)
 
-def filing_documents(index_url, index_page=None, *, exhibits_only=False):
+def filing_documents(index_url, index_page=None, *, exhibits_only=False, cached_primary=None):
     page = index_page if index_page is not None else Page(fetch(index_url).decode("utf-8", "replace"))
     candidates = []
     for row, links in page.rows:
@@ -217,7 +217,9 @@ def filing_documents(index_url, index_page=None, *, exhibits_only=False):
         return ""
     if not docs:
         raise ValueError("SEC index contained no supported filing document")
-    return "\n\n".join(Page(fetch(u).decode("utf-8", "replace")).text[:40_000] for u in docs)[:90_000]
+    def content(u):
+        return cached_primary[1] if cached_primary and u == cached_primary[0] else fetch(u)
+    return "\n\n".join(Page(content(u).decode("utf-8", "replace")).text[:40_000] for u in docs)[:90_000]
 
 def ticker_maps():
     data = json.loads(fetch("https://www.sec.gov/files/company_tickers.json"))
