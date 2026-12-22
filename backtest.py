@@ -12,6 +12,7 @@ import historical_marks as hm
 ROOT=Path("history/results")
 PERIODS=[(y,q) for y in range(2022,2027) for q in range(1,5)]
 PRIMARY="atm3"
+STRATEGY_VERSION="v2_daily_7_45"
 
 
 def save(path,data):
@@ -60,12 +61,22 @@ def resolve(jobs,marks,deadline,loader=hm.load_market):
         old=marks.get(r["acc"],{})
         if old.get("tries",0)>=3 or old.get("complete"):
             continue
+        # Never relabel or mix a prior-version observation. Error-only entries
+        # with no status are still retried under the current version.
+        if old.get("status") and old.get("strategy_version","v1_daily_7_14")!=STRATEGY_VERSION:
+            continue
         if time.monotonic()>deadline:
             break
         try:
             new=loader(r)
             result=dict(old,**new)
+            result.setdefault("strategy_version",STRATEGY_VERSION)
+            result.setdefault("execution_mode","eod_proxy")
+            result.setdefault("quote_source","eod_close")
             result.pop("request_error",None)
+            if new.get("status")=="observed":
+                result.pop("quote_error",None)
+                result.pop("rejected_truncated_query",None)
             result["complete"]=new["status"] in ("below cap","unknown cap") or all(
                 k+str(n) in new for k in ("stock","atm","otm") for n in hm.HORIZONS)
         except Exception as exc:
@@ -92,21 +103,23 @@ def report(records,marks):
         counted[m.get("status","awaiting prices")]+=1
         if m.get("request_error") or m.get("quote_error"):
             counted["request errors"]+=1
+        if m.get("rejected_truncated_query"):
+            counted["truncated option queries"]+=1
         if m.get("status")=="observed":
-            groups[r["period"],r["group"]].append(m)
+            groups[r["period"],r["group"],m.get("strategy_version","v1_daily_7_14")].append(m)
     lines=["# Historical SEC study", "",f"{len(records):,} / 10,000 sampled filings attempted.",
            " · ".join(f"{k} {v}" for k,v in sorted(counted.items())),"",
            "Daily snapshots only. Primary test = three-session ATM return after spread and modeled fees.",
            "Stock results are directional and include stocks without option quotes. No live ranking changes.","",
            "| Period | Setup | Series | Priced / eligible | Positive | Mean | Median |",
            "|---|---|---|---:|---:|---:|---:|"]
-    for (period,group),rows in sorted(groups.items()):
+    for (period,group,version),rows in sorted(groups.items()):
         for label in ("atm","otm","stock","market","sector"):
             for n in (3,1,5):
                 k=f"{label}{n}"
                 v=[x[k] for x in rows if k in x]
                 stats=f"{mean(x>0 for x in v):.1%} | {mean(v):+.2%} | {median(v):+.2%}" if v else "— | — | —"
-                lines.append(f"| {period} | {group} | {k} | {len(v)}/{len(rows)} | {stats} |")
+                lines.append(f"| {period} | {group} · {version} | {k} | {len(v)}/{len(rows)} | {stats} |")
     if not groups:
         lines.append("\nNo qualifying priced observations yet.")
     lines.append("\nNo automated promotion. Missing quotes, ticker changes, splits and repeated disclosures can bias estimates.")

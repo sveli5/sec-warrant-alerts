@@ -97,6 +97,34 @@ class TestData(unittest.TestCase):
         del quotes[entry+timedelta(minutes=1)]
         self.assertNotIn("stop1",intra.evaluate(event,cal,quotes))
 
+    def test_intraday_entry_requires_quote(self):
+        import intraday_replay as intra
+        from types import SimpleNamespace
+        day=datetime(2024,6,12,13,30,tzinfo=timezone.utc)
+        cal=SimpleNamespace(session_open=lambda s: SimpleNamespace(to_pydatetime=lambda:day),
+            session_close=lambda s: SimpleNamespace(to_pydatetime=lambda:day+timedelta(minutes=390)),
+            session_offset=lambda d,i: SimpleNamespace(date=lambda: date(2024,6,12)+timedelta(days=i)))
+        eod={D["0"]:(100,[Q])}
+        result=intra.evaluate(dict(R,reason="eligible"),cal,{},eod=eod)
+        self.assertEqual(result["status"],"no timely entry")
+        self.assertEqual(result["execution_mode"],"none")
+        self.assertNotIn("contract",result)
+
+    def test_intraday_eod_never_sets_stop(self):
+        import intraday_replay as intra
+        from types import SimpleNamespace
+        day=datetime(2024,6,12,13,30,tzinfo=timezone.utc)
+        cal=SimpleNamespace(session_open=lambda s: SimpleNamespace(to_pydatetime=lambda:day),
+            session_close=lambda s: SimpleNamespace(to_pydatetime=lambda:day+timedelta(minutes=390)),
+            session_offset=lambda d,i: SimpleNamespace(date=lambda: date(2024,6,12)+timedelta(days=i)))
+        entry=day+timedelta(minutes=15)
+        eod={str(date(2024,6,12)+timedelta(days=i)):(100,[dict(Q,bid=1.0,ask=2.0)]) for i in h.HORIZONS}
+        result=intra.evaluate(dict(R,reason="eligible"),cal,{entry:(100,[Q])},eod=eod)
+        self.assertTrue(result["incomplete_path"])
+        self.assertEqual(result["quote_source"],"mixed")
+        self.assertEqual(result["quote_source_by_horizon"]["fixed1"],"eod_close")
+        self.assertNotIn("stop1",result)
+
     def test_issuer_weighting(self):
         jobs=[dict(R,group="guidance bullish",period="validation") for i in range(40)]
         self.assertIn("validation: 1 issuers",h.diagnostics(jobs,{"A":{"status":"observed","atm3":.01}}))
