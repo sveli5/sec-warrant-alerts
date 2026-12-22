@@ -6,7 +6,7 @@ Repository: https://github.com/sveli5/sec-warrant-alerts
 Owner: sveli5
 Last known deployment: December 21, 2026
 Last known merged PR: #7
-Last known main commit: 3c47f5d3c7bd1f166f8a2bad2a5c4093e88f37f3
+Last known main commit: 258fb80
 Runtime: Python 3.11
 Infrastructure: GitHub Actions, GitHub data branches, Discord webhooks
 
@@ -2156,6 +2156,13 @@ Acceptance criteria:
 - Validation data is not used to opportunistically tune the expiration range.
 
 ## 5.3 P2 — Improve EOD fallback and historical quote ingestion
+
+Status 2026-12-22: a `v2_daily_7_45` run was attempted over the available
+dataset and blocked. The `historical-data` branch currently holds only
+`2022Q1` (100 of 500 filings, unfinished), `SEC_USER_AGENT` was unavailable,
+and SEC EDGAR (HTTP 403) and DoltHub (TLS failure) were unreachable. No option
+results were produced. See `catalyst-data/research/v2_backtest_run_2026-12-22.md`
+on the `catalyst-data` branch. Do not treat that run as expectancy evidence.
 
 Important existing behavior:
 
