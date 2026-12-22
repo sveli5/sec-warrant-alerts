@@ -34,7 +34,7 @@ def plan(records,cal,asof):
             session=cal.next_session(session)
         days={str(n):str(cal.session_offset(session,n).date()) for n in (-1,0,*HORIZONS)}
         r.update(days=days,period=split(days["0"]))
-        metrics=[x for x in r["metrics"] if x["kind"] in {"shares","guidance","contract"}]
+        metrics=[x for x in r["metrics"] if x["kind"] in {"shares","guidance","guidance_text","contract"}]
         if len(metrics)!=1:
             r["reason"]="ambiguous"
             continue
@@ -156,3 +156,28 @@ def load_market(r,query=prices.query):
     except Exception as exc:
         result["quote_error"]=type(exc).__name__
     return result
+
+
+def diagnostics(jobs,marks):
+    """Equal-weight issuers, date-separated estimates, no live override."""
+    groups=defaultdict(lambda:defaultdict(lambda:defaultdict(list)))
+    for r in jobs:
+        d=marks.get(r["acc"],{})
+        if d.get("status")=="observed" and "atm3" in d:
+            groups[r["group"]][r["period"]][r["cik"]].append(d["atm3"])
+    lines=["", "## Primary test by distinct issuer", "",
+           "Each issuer has equal weight. Approximate 95% intervals ignore common market shocks.",
+           "Discovery covers 2022–24, validation 2025, holdout 2026. No live score updates."]
+    for group,periods in sorted(groups.items()):
+        lines.append("\n**"+group+"**")
+        for period in ("discovery","validation","holdout"):
+            values=[mean(v) for v in periods[period].values()]
+            n=len(values)
+            if n<30:
+                lines.append(f"- {period}: {n} issuers, insufficient for interval")
+                continue
+            from statistics import stdev
+            half=1.96*stdev(values)/math.sqrt(n)
+            estimate=mean(values)
+            lines.append(f"- {period}: {n} issuers, {estimate:+.2%} ({estimate-half:+.2%} to {estimate+half:+.2%})")
+    return "\n".join(lines)+"\n"

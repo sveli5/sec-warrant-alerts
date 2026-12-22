@@ -39,6 +39,7 @@ jobs:
       - run: python -m unittest discover -v
       - run: |
           python -m pip install --quiet exchange-calendars==4.11 'pandas<3'
+          python -m unittest test_backtest -v
           python -c 'import study; study.main()'
           python -c 'import study, test_study as t; _,db,i=t.fixture(); assert study.schedule(i,i["rows"][0],__import__("exchange_calendars").get_calendar("XNYS"))==t.D'
 
