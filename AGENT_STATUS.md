@@ -7,7 +7,7 @@ when changing assignments. Reconcile with main and run tests before merging.
 
 | Owner | Scope | Last observed state on 2026-12-22 | Next step |
 |---|---|---|---|
-| OpenCode | v2 ingestion and its existing historical worktree | In progress at handoff | Finish the frozen v2 run and publish coverage on catalyst-data |
+| OpenCode | V3 integrity validation + V4 catalyst reaction research | V2 dataset secured at checkpoint/v2-9500-2026-12-22 (9,500 filings, 19 quarters, SHA-256 verified). V3 replay running in an isolated worktree. Historical-data left untouched at 089d806 (no content conflict). | Collect V3 audit results, then taxonomy/materiality/reaction study |
 | Codex | strategy-v3-data-integrity | Separate opt-in replay implemented | Validate coverage before any production change |
 
 Do not switch the running ingestion checkout, modify another agent's local edits,
