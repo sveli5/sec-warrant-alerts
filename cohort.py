@@ -54,10 +54,13 @@ def inspect(row,mapping):
     extracted=magnitude.extract(body)
     symbols=mapping.get(row["cik"],[])
     ticker=symbols[0] if len(symbols)==1 and study.SYMBOL.fullmatch(symbols[0]) else None
-    details={}
+    sic=re.search(r"\bSIC:\s*(\d{4})",page.text,re.I)
+    details={"sic":sic[1] if sic else None}
     if extracted:
         try:
-            magnitude.enrich(extracted,magnitude.facts_for(row["cik"],c.fetch),stamp.date())
+            facts=magnitude.facts_for(row["cik"],c.fetch)
+            magnitude.enrich(extracted,facts,stamp.date())
+            details["shares"]=magnitude.baseline(facts,"shares",stamp.date())
         except Exception as exc:
             details["facts_error"]=type(exc).__name__
     return dict(row,accepted=stamp.isoformat(),metrics=extracted,ticker=ticker,
@@ -87,7 +90,20 @@ if __name__=="__main__":
     rows=quarter(2024,2)
     print("Manifest",len(rows),flush=True)
     data={}
-    scan(rows,data,25,time.monotonic()+300)
+    import historical_marks as hm
+    import exchange_calendars
+    cal=exchange_calendars.get_calendar("XNYS")
+    # Control checks the pipeline and never enters the sampled results.
+    control=dict(cik="1326380",form="10-Q",day="2024-06-11",acc="0001326380-24-000030",
+                 url="https://www.sec.gov/Archives/edgar/data/1326380/000132638024000030/0001326380-24-000030-index.htm")
+    check=inspect(control,{"1326380":["GME"]})
+    event=next(hm.plan([check],cal,str(date.today())))
+    print("Control",event["days"],event["shares"],flush=True)
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(1) as pool:
+        result=pool.submit(hm.load_market,event)
+        scan(rows,data,100,time.monotonic()+300)
+        print("MARKS",result.result())
     print("Errors",[r['error'] for r in data.values() if 'error' in r][:3])
     if not any("accepted" in r for r in data.values()):
         raise ValueError("No accepted observations")

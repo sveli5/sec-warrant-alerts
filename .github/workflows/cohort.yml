@@ -17,6 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - run: python -m pip install --quiet exchange-calendars==4.11 "pandas<3"
       - run: python cohort.py
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
