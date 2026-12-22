@@ -5,7 +5,8 @@
 Repository: https://github.com/sveli5/sec-warrant-alerts
 Owner: sveli5
 Last known deployment: December 21, 2026
-Last merged PR before Phase 1: #9
+Last known merged PR: #10
+Last known main commit: f0f79b8
 Phase 1 base on main: 23f4380
 Runtime: Python 3.11
 Infrastructure: GitHub Actions, GitHub data branches, Discord webhooks
@@ -2206,12 +2207,14 @@ Acceptance criteria:
 
 ## 5.3 P2 — Improve EOD fallback and historical quote ingestion
 
-Status 2026-12-22: a `v2_daily_7_45` run was attempted over the available
-dataset and blocked. The `historical-data` branch currently holds only
-`2022Q1` (100 of 500 filings, unfinished), `SEC_USER_AGENT` was unavailable,
-and SEC EDGAR (HTTP 403) and DoltHub (TLS failure) were unreachable. No option
-results were produced. See `catalyst-data/research/v2_backtest_run_2026-12-22.md`
-on the `catalyst-data` branch. Do not treat that run as expectancy evidence.
+Status 2026-12-22: a `v2_daily_7_45` run completed over 19 finished quarters
+(9,500 of 10,000 sampled filings; 2026Q4 is the current quarter). 75
+directional decisions produced 28 observed marks, 8 ATM and 5 OTM contracts,
+and 7 ATM / 3 OTM three-session option outcomes. All marks are `eod_proxy`
+(no minute data). ATM3: 14% win rate, -33.6% mean, -52.0% median. Results are
+recorded in `catalyst-data/research/v2_daily_7_45_results_2026-12-22.md` on the
+`catalyst-data` branch. The sample is far too small for expectancy conclusions
+and does not change production ranking.
 
 Important existing behavior:
 
