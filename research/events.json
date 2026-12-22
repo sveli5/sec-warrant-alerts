@@ -1,4 +1,34 @@
 {
+ "02a1f893d2fcabc668a1030b217072082ee83b49583af10d658bb9b74ab16774": {
+  "delivered": {},
+  "form": "8-K",
+  "issuer": "2030617",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-22T02:29:08.043857+00:00",
+  "published": "2026-12-21T18:39:00+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "PMI",
+  "url": "https://www.sec.gov/Archives/edgar/data/2030617/000143774926040408/0001437749-26-040408-index.htm",
+  "version": 1
+ },
+ "1ac1d52b090e63bca5a7ffaafdd42a8089dcf1e29f22fb2b858a29e2dbb0a2d6": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2026-12-22T02:28:45.211201+00:00",
+  "published": "2026-12-21T22:25:31+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "XBP/XBPEW",
+  "url": "https://www.sec.gov/Archives/edgar/data/1839530/000110465926139732/0001104659-26-139732-index.htm",
+  "version": 1
+ },
  "20adef57320e71e4517b68a93f42c8fe0dbdb9759571db9e16febe237b4b71f0": {
   "delivered": {},
   "observed": "2026-12-16T08:57:26.170343+00:00",
@@ -61,6 +91,93 @@
   "ticker": "CTSO",
   "version": 1
  },
+ "2ea4889a72b31c269abae896059483619d4ddbf9e21aca12a3a0d4cfd6bb14cd": {
+  "delivered": {},
+  "form": "EFFECT",
+  "issuer": "1560293",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-22T02:28:59.552663+00:00",
+  "published": "2026-12-21T05:15:35+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "SEC issued a Notice of Effectiveness for Tenon Medical's Form S-3 registration statement.",
+    "bias": "neutral",
+    "channel": "warrant-alerts",
+    "event_date": "2026-12-18",
+    "evidence": "Effectiveness Date: December 18, 2026",
+    "features": {
+     "evidence_score": 0,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": true
+    },
+    "headline": "Tenon Medical Form S-3 Declared Effective",
+    "risk": "Effectiveness permits future offerings but does not represent immediate share issuance or selling activity.",
+    "score": 40,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "TNON/TNONW",
+  "url": "https://www.sec.gov/Archives/edgar/data/1560293/999999999526003900/9999999995-26-003900-index.htm",
+  "version": 1
+ },
+ "3a4713eb6acaaf242c9a064b5e4b473505b42ecf88f44703ae2441a1f3bd91b8": {
+  "delivered": {},
+  "form": "",
+  "issuer": "",
+  "metrics": [],
+  "model": "Federal Register",
+  "observed": "2026-12-22T02:29:07.738122+00:00",
+  "published": "2026-12-21T00:00:00+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Preliminary antidumping duty administrative review findings published by the Department of Commerce regarding freight rail couplers from Mexico.",
+    "bias": "neutral",
+    "channel": "regulatory-alerts",
+    "event_date": "2026-12-21",
+    "evidence": "The U.S. Department of Commerce (Commerce) preliminarily determines that Amsted Rail Company, Inc.; ASF-K de Mexico, S. de R.L. de C.V. (Amsted) made sales of subject merchandise at less than normal value",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Commerce Preliminary Antidumping Review on Freight Rail Couplers From Mexico",
+    "risk": "Final determinations may alter duty margins and impact competitiveness of affected exporters.",
+    "score": 45,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [],
+  "source": "Federal Register",
+  "threshold": 70,
+  "ticker": "",
+  "url": "https://www.federalregister.gov/documents/2026/12/21/2026-25960/certain-freight-rail-couplers-and-parts-thereof-from-mexico-preliminary-results-and-rescission-in",
+  "version": 1
+ },
+ "4b085d96386689f430eb9f29934dd9391afa3bb67f84013e676fd5115ee9eb3d": {
+  "delivered": {},
+  "filtered": true,
+  "form": "6-K",
+  "observed": "2026-12-22T02:28:39.034429+00:00",
+  "published": "2026-12-21T22:20:07+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "MMA",
+  "url": "https://www.sec.gov/Archives/edgar/data/1981519/000149315226057700/0001493152-26-057700-index.htm",
+  "version": 1
+ },
  "4d59ec771d4f38c9b204f6d20c256275919ed26886c80226ef894a313154ebb9": {
   "delivered": {},
   "observed": "2026-12-15T19:13:38.385937+00:00",
@@ -92,6 +209,19 @@
   "ticker": "BHIC",
   "version": 1
  },
+ "51bd4f6a92b2446239d080cc39c0a98002757556b62a6f9128661c93ecfcf4f1": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2026-12-22T02:28:47.886459+00:00",
+  "published": "2026-12-21T22:24:34+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "MGNX",
+  "url": "https://www.sec.gov/Archives/edgar/data/1125345/000112534526000083/0001125345-26-000083-index.htm",
+  "version": 1
+ },
  "551a8e3eaf3155ce49d98a2bc925682422f6d787ceea437b54ad8df6257f696f": {
   "delivered": {},
   "observed": "2026-12-17T01:39:16.430739+00:00",
@@ -121,6 +251,118 @@
   ],
   "source": "legacy",
   "ticker": "EGHT",
+  "version": 1
+ },
+ "796684382874669abf8a9eb64f77b2e1b7ab5792b53351f15856659080efa3d3": {
+  "delivered": {
+   "financing-alerts": "2026-12-22T02:28:59.303897+00:00"
+  },
+  "form": "424B5",
+  "issuer": "1770121",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-22T02:28:59.047906+00:00",
+  "published": "2026-12-21T21:23:59+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Sana launched a direct offering of 29,735,314 common shares and pre-funded warrants to raise approximately $100M in gross proceeds.",
+    "bias": "mixed",
+    "channel": "financing-alerts",
+    "event_date": "2026-12-21",
+    "evidence": "aggregate proceeds to us, before expenses, will be approximately $100,000,000",
+    "features": {
+     "evidence_score": 20,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": false
+    },
+    "headline": "Sana Biotechnology Announces $100M Common and Pre-Funded Warrant Offering",
+    "risk": "Significant equity dilution for existing shareholders.",
+    "score": 75,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [
+   "financing-alerts"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "SANA",
+  "url": "https://www.sec.gov/Archives/edgar/data/1770121/000119312526505312/0001193125-26-505312-index.htm",
+  "version": 1
+ },
+ "8b01ee87fb8ea7f1ee02a13ba65d6dedee5d5bbfd522d1e4d274e0c37b5d2ecb": {
+  "delivered": {
+   "material-events": "2026-12-22T02:28:59.542896+00:00"
+  },
+  "form": "8-K",
+  "issuer": "1410428",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-22T02:28:59.317134+00:00",
+  "published": "2026-12-21T22:25:32+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "XWELL completed the sale of its equity interests in XpresSpa Holdings and XpresTest for $13M base purchase price, triggering executive departures.",
+    "bias": "neutral",
+    "channel": "material-events",
+    "event_date": "2026-12-21",
+    "evidence": "aggregate consideration paid to the Company in connection with the Sale was $13,000,000",
+    "features": {
+     "evidence_score": 20,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": false
+    },
+    "headline": "XWELL Completes Sale of Target Companies for $13M Base Price",
+    "risk": "Operational transformation risk and escrow holdbacks for post-closing adjustments.",
+    "score": 80,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [
+   "material-events"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "XWEL",
+  "url": "https://www.sec.gov/Archives/edgar/data/1410428/000110465926139730/0001104659-26-139730-index.htm",
+  "version": 1
+ },
+ "92e7e1d800d39e48ad6a36923fa186d9fae4d17256c8940b1e25455e4db868dc": {
+  "delivered": {},
+  "form": "8-K",
+  "issuer": "866787",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-22T02:29:08.026180+00:00",
+  "published": "2026-12-21T22:30:18+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "AZO",
+  "url": "https://www.sec.gov/Archives/edgar/data/866787/000117184326008203/0001171843-26-008203-index.htm",
+  "version": 1
+ },
+ "9815651640be284bca51e87bc94a72e3e1ff898cad094e532c9369f26bcae0f8": {
+  "delivered": {},
+  "filtered": true,
+  "form": "10-Q",
+  "observed": "2026-12-22T02:28:40.370558+00:00",
+  "published": "2026-12-21T22:18:45+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "RAKR",
+  "url": "https://www.sec.gov/Archives/edgar/data/1872292/000149315226057698/0001493152-26-057698-index.htm",
   "version": 1
  },
  "a8bbbdddf8eb3dbd0878ce908bdb6473f93b0960d9b336a1e86eb8c5f59a387e": {
@@ -247,6 +489,43 @@
   "ticker": "LAES",
   "version": 1
  },
+ "dc6f32a60ae42b647b6640ca3f62b2260828037c800763e07e53cbcb1766fc36": {
+  "delivered": {},
+  "form": "S-1",
+  "issuer": "1795851",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-22T02:28:59.037702+00:00",
+  "published": "2026-12-21T22:19:07+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Stewards filed an S-1 registration statement covering the resale of up to 7,000,000 shares of common stock by selling stockholders from conversions.",
+    "bias": "neutral",
+    "channel": "material-events",
+    "event_date": "2026-12-21",
+    "evidence": "Up to 7,000,000 Shares of Common Stock",
+    "features": {
+     "evidence_score": 20,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": false
+    },
+    "headline": "Stewards Files S-1 Registration for 7M Resale Shares",
+    "risk": "Potential dilution and downward pressure on common stock price from secondary resales.",
+    "score": 45,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "SWRD",
+  "url": "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000423/0001663577-26-000423-index.htm",
+  "version": 1
+ },
  "e521918f74d8f8df6f970501c5254295562fd78c4d2cc93095b1665c8e6074c6": {
   "delivered": {},
   "observed": "2026-12-17T01:39:16.430739+00:00",
@@ -338,6 +617,23 @@
   ],
   "source": "legacy",
   "ticker": "",
+  "version": 1
+ },
+ "fdd922f6ca48b8bb5482da05ad0224abfba1c5398ed03a3cfc78812d310529a2": {
+  "delivered": {},
+  "form": "8-K",
+  "issuer": "1624512",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-22T02:29:08.034918+00:00",
+  "published": "2026-12-21T22:30:06+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "BOXL",
+  "url": "https://www.sec.gov/Archives/edgar/data/1624512/000143774926040494/0001437749-26-040494-index.htm",
   "version": 1
  }
 }
