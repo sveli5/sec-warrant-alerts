@@ -122,7 +122,7 @@ Responsibilities include:
 
 Confirmed interfaces and constants:
 
-    choose(chain, spot, side, entry)
+    choose(chain, spot, side, entry, version="v2_daily_7_45")
     NY
     SYMBOL
 
@@ -287,7 +287,7 @@ Optional minute-by-minute options simulation.
 
 Confirmed interface:
 
-    evaluate(event, calendar, quotes, style)
+    evaluate(event, calendar, quotes, style, eod=None)
 
 Responsibilities:
 
@@ -326,6 +326,12 @@ Covers:
 
 Update this document whenever strategy definitions or data sources change.
 
+### AGENTS.md
+
+Repository-level agent rules. Enforces HANDOFF.md continuity, research outputs under catalyst-data/research/ on the catalyst-data branch, marks.json protection, 100% passing tests before any commit/PR/merge, and blocks .env commits and force-pushes to main.
+
+Global agent configuration lives outside the repository at ~/.config/opencode/opencode.jsonc and defines the lead, architect, coder and reviewer agents.
+
 ## 1.3 Tests
 
 Confirmed test files:
@@ -341,7 +347,7 @@ Run:
 
 Last verified production execution:
 
-    53 tests passed
+    57 tests passed (1 platform-conditional skip)
 
 The exact distribution of tests across modules requires verification.
 
@@ -1308,14 +1314,25 @@ followed by the corresponding daily reference observations.
 
 ## 3.10 Current option selection
 
-Current strategy parameters:
+Current strategy parameters (v2_daily_7_45):
 
     Minimum DTE: 7 calendar days
-    Maximum DTE: 14 calendar days
-    Maximum entry spread: 10%
+    Maximum DTE: 45 calendar days
+    DTE buckets: 7-14, 15-30, 31-45 (earliest bucket first)
+    Maximum entry spread: 20% of midpoint
     Maximum OTM distance: 5%
     Contract multiplier: 100
     Contract quantity: 1
+
+Preserved v1 baseline (v1_daily_7_14):
+
+    Minimum DTE: 7 calendar days
+    Maximum DTE: 14 calendar days
+    Maximum entry spread: 10% of midpoint
+    Expiration order: earliest eligible
+
+`study.choose(chain, spot, side, entry, version=...)` selects v2 by default;
+passing `study.LEGACY_VERSION` reproduces v1 for baseline comparison.
 
 Direction mapping:
 
@@ -1365,10 +1382,11 @@ Spread baseline to verify in study.choose():
     midpoint = (ask + bid) / 2
     spread_pct = (ask - bid) / midpoint
 
-The 10% entry cap is confirmed.
+The current v2 entry cap is 20% and the selected contract records `spread_pct`.
+The preserved v1 baseline used a 10% cap.
 
-The exact denominator used in the deployed implementation requires
-verification before claiming exact replication.
+The denominator is the midpoint, matching `study.choose()`:
+`2*(ask-bid)/(ask+bid)`.
 
 ## 3.11 Trade execution assumptions
 
@@ -2027,6 +2045,10 @@ Acceptance criteria:
 - All existing tests continue to pass.
 
 ## 5.2 P1 — Widen DTE from 7–14 to 7–45
+
+Status: implemented as `v2_daily_7_45`. The `v1_daily_7_14` baseline is
+preserved through `study.LEGACY_VERSION`, and report groups are segmented by
+`strategy_version` so observations from different rules are never combined.
 
 Primary modification:
 
@@ -2756,12 +2778,12 @@ production model.
 [ ] Audit existing study.choose() implementation.
 [ ] Audit historical_marks.py market-data loading.
 [ ] Add machine-readable missing-quote diagnostics.
-[ ] Preserve and version the original 7–14 DTE baseline.
-[ ] Expand SQL and Python eligibility to 7–45 DTE.
+[x] Preserve and version the original 7–14 DTE baseline.
+[x] Expand SQL and Python eligibility to 7–45 DTE.
 [ ] Add expiration-bucket reporting.
-[ ] Add regression tests for expiration boundaries.
+[x] Add regression tests for expiration boundaries.
 [ ] Add exact-contract EOD quote retrieval.
-[ ] Separate EOD and intraday execution modes.
+[x] Separate EOD and intraday execution modes.
 [ ] Verify historical split and ticker-change behavior.
 [ ] Reprocess eligible historical observations under the new version.
 [ ] Measure actual contract coverage improvement.
@@ -2773,6 +2795,7 @@ production model.
 [ ] Implement prospective shadow scoring.
 [ ] Compare shadow performance against production alerts.
 [ ] Modify live ranking only after evidence supports promotion.
+[x] Document AGENTS.md agent rules and the global agent configuration.
 
 ## 5.11 Development constraints
 

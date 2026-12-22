@@ -9,6 +9,7 @@ import study
 
 HORIZONS=(1,3,5)
 FEE=1.30
+LIMIT=5000
 
 
 def split(day):
@@ -144,10 +145,11 @@ def load_market(r,query=prices.query):
     option="Call" if r["side"]=="bullish" else "Put"
     sql=("SELECT date,expiration,strike,call_put,bid,ask FROM option_chain "
          f"WHERE date IN ({days}) AND act_symbol='{ticker}' AND call_put='{option}' "
-         f"AND expiration BETWEEN '{entry+timedelta(days=7)}' AND '{entry+timedelta(days=14)}' LIMIT 999")
+         f"AND expiration BETWEEN '{entry+timedelta(days=7)}' AND '{entry+timedelta(days=45)}' LIMIT {LIMIT}")
     try:
         rows=query("options",sql)
-        if len(rows)>=999:
+        if len(rows)>=LIMIT:
+            result["rejected_truncated_query"]=len(rows)
             raise ValueError("Truncated chain")
         for q in rows:
             data["chains"][q["date"]].append(q)
@@ -164,7 +166,7 @@ def diagnostics(jobs,marks):
     for r in jobs:
         d=marks.get(r["acc"],{})
         if d.get("status")=="observed" and "atm3" in d:
-            groups[r["group"]][r["period"]][r["cik"]].append(d["atm3"])
+            groups[r["group"]+" · "+d.get("strategy_version","v1_daily_7_14")][r["period"]][r["cik"]].append(d["atm3"])
     lines=["", "## Primary test by distinct issuer", "",
            "Each issuer has equal weight. Approximate 95% intervals ignore common market shocks.",
            "Discovery covers 2022–24, validation 2025, holdout 2026. No live score updates."]

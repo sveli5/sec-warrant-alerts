@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone, timedelta, date
 import catalyst_scanner as c
 import study as s
 import prices
@@ -62,7 +62,44 @@ class Study(unittest.TestCase):
     def test_spread_and_side(self):
         for mod in (dict(bid=0),dict(bid=1),dict(bid=3),dict(expiration=D[1]),dict(call_put="Put")):
             self.assertIsNone(s.choose([dict(CHAIN,**mod)],100,"call",D[0]))
-        self.assertIsNone(s.choose([dict(CHAIN,bid=1),dict(CHAIN,strike=101)],100,"call",D[0]))
+        # A wide nearest expiration no longer blocks a later liquid one.
+        self.assertEqual(s.choose([dict(CHAIN,bid=1),dict(CHAIN,strike=101)],100,"call",D[0])["strike"],101)
+        self.assertIsNone(s.choose([dict(CHAIN,bid=1),dict(CHAIN,strike=101,bid=1)],100,"call",D[0]))
+        # v1 keeps the old no-fallback behavior for baseline reproduction.
+        self.assertIsNone(s.choose([dict(CHAIN,bid=1),dict(CHAIN,strike=101)],100,"call",D[0],
+                                   version=s.LEGACY_VERSION))
+
+    def test_spread_cap_and_recording(self):
+        self.assertIsNotNone(s.choose([dict(CHAIN,bid=1.68,ask=2.0)],100,"call",D[0]))  # ~17%
+        self.assertIsNotNone(s.choose([dict(CHAIN,bid=1.8,ask=2.2)],100,"call",D[0]))   # exactly 20%
+        self.assertIsNone(s.choose([dict(CHAIN,bid=1.79,ask=2.2)],100,"call",D[0]))     # >20%
+        self.assertIsNone(s.choose([dict(CHAIN,bid=1.68,ask=2.0)],100,"call",D[0],
+                                   version=s.LEGACY_VERSION))                          # >10% under v1
+        got=s.choose([dict(CHAIN,bid=1.95,ask=2)],100,"call",D[0])
+        self.assertIn("spread_pct",got)
+        self.assertIn("dte_bucket",got)
+        self.assertEqual(got["strategy_version"],s.STRATEGY_VERSION)
+
+    def test_malformed_quote_skipped(self):
+        self.assertIsNone(s.choose([dict(CHAIN,bid=None)],100,"call",D[0]))
+        self.assertEqual(s.choose([dict(CHAIN,bid=None),dict(CHAIN,strike=101)],100,"call",D[0])["strike"],101)
+
+    def test_dte_boundaries(self):
+        for n,ok in ((6,False),(7,True),(14,True),(15,True),(30,True),(45,True),(46,False)):
+            exp=(date.fromisoformat(D[0])+timedelta(days=n)).isoformat()
+            self.assertEqual(s.choose([dict(CHAIN,expiration=exp)],100,"call",D[0]) is not None,ok,n)
+
+    def test_monthly_preference(self):
+        weekly=(date.fromisoformat(D[0])+timedelta(days=18)).isoformat()
+        standard=(date.fromisoformat(D[0])+timedelta(days=25)).isoformat()
+        self.assertFalse(s.monthly(weekly))
+        self.assertTrue(s.monthly(standard))
+        chain=[dict(CHAIN,expiration=weekly),dict(CHAIN,expiration=standard)]
+        self.assertEqual(s.choose(chain,100,"call",D[0])["expiration"],standard)
+        # Bucket priority still wins over monthly preference.
+        nearer=(date.fromisoformat(D[0])+timedelta(days=7)).isoformat()
+        chain=[dict(CHAIN,expiration=nearer),dict(CHAIN,expiration=standard)]
+        self.assertEqual(s.choose(chain,100,"call",D[0])["expiration"],nearer)
 
     def test_same_contract_late_prices(self):
         r=dict(ROW,features={"evidence_score":35})

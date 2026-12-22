@@ -106,21 +106,66 @@ def schedule(item, row, cal):
     return [str(cal.session_offset(session,n).date()) for n in (0,1,3)]
 
 
-def choose(chain, spot, side, entry):
+MIN_DTE, MAX_DTE = 7, 45
+MAX_SPREAD_PCT = .20
+BUCKETS = ("07_14","15_30","31_45")
+STRATEGY_VERSION = "v2_daily_7_45"
+LEGACY_VERSION = "v1_daily_7_14"
+
+
+def monthly(day):
+    """Standard monthly equity expiration: the third Friday, or the Thursday
+    before it when the exchange observes a holiday."""
+    d = date.fromisoformat(day) if isinstance(day,str) else day
+    if d.weekday() == 3:
+        d += timedelta(days=1)
+    return d.weekday() == 4 and 15 <= d.day <= 21
+
+
+def _spread(bid, ask):
+    return 2*(ask-bid)/(ask+bid) if 0 < bid <= ask < math.inf else math.inf
+
+
+def choose(chain, spot, side, entry, version=STRATEGY_VERSION):
+    # v2 checks spread per contract so a wide nearest expiration falls back to
+    # a later liquid one, prefers monthlies within the nearest DTE bucket, and
+    # records the spread. v1 is preserved unchanged for baseline reproduction.
+    legacy = version == LEGACY_VERSION
+    lo, hi, cap = (7,14,.10) if legacy else (MIN_DTE,MAX_DTE,MAX_SPREAD_PCT)
     candidates = []
     for r in chain:
-        dte = (date.fromisoformat(r["expiration"])-date.fromisoformat(entry)).days
-        strike = float(r["strike"])
-        if 7 <= dte <= 14 and r["call_put"].lower() == side and 0 < strike < math.inf:
-            candidates.append((dte,abs(strike-spot),strike,r))
+        try:
+            dte = (date.fromisoformat(r["expiration"])-date.fromisoformat(entry)).days
+            strike,bid,ask = float(r["strike"]),float(r["bid"]),float(r["ask"])
+        except (TypeError,ValueError):
+            continue
+        if not (lo <= dte <= hi and r["call_put"].lower() == side and 0 < strike < math.inf):
+            continue
+        spread_pct = _spread(bid,ask)
+        if not legacy and spread_pct > cap + 1e-9:
+            continue
+        candidates.append((dte,abs(strike-spot),strike,r,spread_pct,
+                           (0 if dte <= 14 else 1 if dte <= 30 else 2,
+                            0 if monthly(r["expiration"]) else 1)))
     if not candidates:
         return None
-    r = min(candidates,key=lambda c:c[:3])[3]
-    bid,ask = float(r["bid"]),float(r["ask"])
-    if not 0 < bid <= ask < math.inf or 2*(ask-bid)/(ask+bid) > .100000001:
-        return None
-    return dict(expiration=r["expiration"],strike=float(r["strike"]),side=side,
-                bid=bid,ask=ask,spread=round(2*(ask-bid)/(ask+bid),5))
+    if legacy:
+        r = min(candidates,key=lambda c:c[:3])[3]
+        bid,ask = float(r["bid"]),float(r["ask"])
+        spread_pct = _spread(bid,ask)
+        if spread_pct > cap + 1e-9:
+            return None
+        bucket = None
+    else:
+        dte,_,_,r,spread_pct,(bucket,_) = min(candidates,key=lambda c:(c[5],c[0],c[1],c[2]))
+        bid,ask = float(r["bid"]),float(r["ask"])
+    out = dict(expiration=r["expiration"],strike=float(r["strike"]),side=side,
+               dte=(date.fromisoformat(r["expiration"])-date.fromisoformat(entry)).days,
+               bid=bid,ask=ask,spread=round(spread_pct,5),spread_pct=round(spread_pct,5),
+               strategy_version=version)
+    if bucket is not None:
+        out["dte_bucket"]=BUCKETS[bucket]
+    return out
 
 
 def update(row, days, bars, chains, fee):
@@ -136,6 +181,7 @@ def update(row, days, bars, chains, fee):
         contract = choose(chains[entry],spot,"call" if sign==1 else "put",entry)
         if contract:
             out["contract"] = contract
+            out["strategy_version"] = contract["strategy_version"]
             out.pop("skip",None)
             # Directional continuation hypothesis, recorded separately from evidence.
             move = sign*(spot/out["opening"]-1)

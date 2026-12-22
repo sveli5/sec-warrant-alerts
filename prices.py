@@ -4,6 +4,8 @@ import time
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
+LIMIT = 5000
+
 
 def query(db, sql):
     url = f"https://www.dolthub.com/api/v1alpha1/post-no-preference/{db}/master?"
@@ -27,9 +29,9 @@ def daily(db, symbols, day):
         sql = f"SELECT act_symbol, date, open, close FROM ohlcv {where}"
     else:
         sql = (f"SELECT act_symbol, date, expiration, strike, call_put, bid, ask FROM option_chain {where} "
-               f"AND expiration BETWEEN '{dt}' AND '{dt+timedelta(days=14)}' LIMIT 999")
+               f"AND expiration BETWEEN '{dt}' AND '{dt+timedelta(days=45)}' LIMIT {LIMIT}")
     rows = query(db,sql)
-    if len(rows)>=999:
+    if len(rows)>=LIMIT:
         if len(symbols)==1:
             raise ValueError("oversize chain")
         mid=len(symbols)//2
