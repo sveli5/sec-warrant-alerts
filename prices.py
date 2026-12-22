@@ -12,7 +12,9 @@ def query(db, sql):
     time.sleep(0.35)
     with urlopen(url + urlencode({"q": sql}), timeout=75) as response:
         data = json.load(response)
-    if "rows" not in data:
+    if data.get("query_execution_status", "Success") != "Success":
+        raise ValueError("Provider reported unsuccessful query")
+    if not isinstance(data.get("rows"), list):
         raise ValueError(str(data.get('query_execution_message', 'No rows field'))[:160])
     return data["rows"]
 

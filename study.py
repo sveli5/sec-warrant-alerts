@@ -110,6 +110,8 @@ MIN_DTE, MAX_DTE = 7, 45
 MAX_SPREAD_PCT = .20
 BUCKETS = ("07_14","15_30","31_45")
 STRATEGY_VERSION = "v2_daily_7_45"
+INTEGRITY_VERSION = "v3_integrity_7_45"
+MAX_ATM_DISTANCE = .025
 LEGACY_VERSION = "v1_daily_7_14"
 
 
@@ -126,27 +128,55 @@ def _spread(bid, ask):
     return 2*(ask-bid)/(ask+bid) if 0 < bid <= ask < math.inf else math.inf
 
 
-def choose(chain, spot, side, entry, version=STRATEGY_VERSION):
+def choose(chain, spot, side, entry, version=STRATEGY_VERSION, *, style="atm", audit=None):
     # v2 checks spread per contract so a wide nearest expiration falls back to
     # a later liquid one, prefers monthlies within the nearest DTE bucket, and
     # records the spread. v1 is preserved unchanged for baseline reproduction.
     legacy = version == LEGACY_VERSION
     lo, hi, cap = (7,14,.10) if legacy else (MIN_DTE,MAX_DTE,MAX_SPREAD_PCT)
     candidates = []
+    counts = Counter()
     for r in chain:
+        counts["rows"] += 1
         try:
             dte = (date.fromisoformat(r["expiration"])-date.fromisoformat(entry)).days
-            strike,bid,ask = float(r["strike"]),float(r["bid"]),float(r["ask"])
-        except (TypeError,ValueError):
+            strike = float(r["strike"])
+        except (KeyError,TypeError,ValueError):
             continue
-        if not (lo <= dte <= hi and r["call_put"].lower() == side and 0 < strike < math.inf):
+        if not (lo <= dte <= hi and str(r.get("call_put")).lower() == side and 0 < strike < math.inf):
+            continue
+        counts["side_dte"] += 1
+        if version == INTEGRITY_VERSION:
+            distance = (strike - spot) / spot
+            if style == "atm" and abs(distance) > MAX_ATM_DISTANCE + 1e-9:
+                continue
+            if style == "otm" and not 0 < distance * (1 if side=="call" else -1) <= .05 + 1e-9:
+                continue
+        counts["near"] += 1
+        try:
+            bid,ask = float(r["bid"]),float(r["ask"])
+        except (KeyError,TypeError,ValueError):
             continue
         spread_pct = _spread(bid,ask)
+        if math.isfinite(spread_pct):
+            counts["quoted"] += 1
+            if spread_pct > cap + 1e-9:
+                counts["wide"] += 1
         if not legacy and spread_pct > cap + 1e-9:
             continue
         candidates.append((dte,abs(strike-spot),strike,r,spread_pct,
                            (0 if dte <= 14 else 1 if dte <= 30 else 2,
                             0 if monthly(r["expiration"]) else 1)))
+    if audit is not None:
+        audit.update(counts)
+        if not candidates:
+            for field, reason in (("rows","empty_entry_chain"), ("side_dte","no_side_or_dte"),
+                                  ("near","no_close_strike"), ("quoted","invalid_quote")):
+                if not counts[field]:
+                    audit["missing_reason"] = reason
+                    break
+            else:
+                audit["missing_reason"] = "spread_rejected"
     if not candidates:
         return None
     if legacy:

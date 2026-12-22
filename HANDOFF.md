@@ -5,10 +5,60 @@
 Repository: https://github.com/sveli5/sec-warrant-alerts
 Owner: sveli5
 Last known deployment: December 21, 2026
-Last known merged PR: #7
-Last known main commit: 23f4380
+Last known merged PR: #10
+Last known main commit: f0f79b8
+Phase 1 base on main: 23f4380
 Runtime: Python 3.11
 Infrastructure: GitHub Actions, GitHub data branches, Discord webhooks
+
+## Phase 1 · Historical integrity replay · 2026-12-22
+
+Read AGENT_STATUS.md before switching branches. OpenCode owns its local v2
+ingestion and uncommitted files. Keep its historical worktree untouched.
+This section supersedes earlier plans for the covered diagnostics.
+
+- Default `python3 backtest.py` retains v2 selection and sampling. It now keeps
+  new quote errors and truncation flags even when stock data was observed.
+  An error from an earlier attempt clears on successful retry. No backfill
+  or correction of existing marks is performed.
+- To run v3, use a separate checkout of this code with a **private copy of
+  frozen quarter JSONs** under history/results in a separate historical-data
+  worktree. An unfetched local v2 sample may differ from origin. Set
+  SEC_USER_AGENT in the environment, install the existing calendar dependencies
+  and use a trusted CA bundle. Run `python3 -u backtest.py --integrity`.
+  Never use the active ingestion worktree as the destination.
+- The replay reads the existing sample and checks up to ten new directional
+  filings per invocation. Rerun until no audit_pending or retryable entries
+  remain. Audit and price requests allow three attempts. The replay does
+  not sample more filings. Progress goes to stdout. Versioned checkpoints
+  under history/results/v3_integrity_7_45 contain audit.json, decisions.json
+  and marks.json. Publish final research only under catalyst-data/research/
+  on catalyst-data. Keep forward data separate.
+- integrity.audit uses the contemporaneous filing cover's unique common
+  equity symbol. Ambiguous or unsupported rows abstain. There is no current
+  ticker fallback. It checks the extracted evidence for local prior-disclosure,
+  exchange, and date cues and requires explicit dating for share issuances.
+  Dates before the preceding weekday or after acceptance are excluded.
+  The 90-day sample duplicate check remains. Absence of a cue cannot prove
+  novelty outside the sampled filings. Ticker changes during a position,
+  splits, nonstandard cover tables, holiday gaps and incomplete text remain risks.
+- v3_integrity_7_45 keeps v2 expiration ordering and 20% spread cap. ATM
+  requires absolute strike distance within 2.5% of entry spot. OTM stays
+  strictly out of the money through 5%. Both use entry information only.
+  The optional minute evaluator honors a supplied v3 strategy_version.
+  The automatic daily scanner, scheduled v2 study and Discord thresholds
+  have not switched to v3.
+- historical_marks.load_market queries DoltHub post-no-preference/stocks
+  (ohlcv) and post-no-preference/options (option_chain). A 5,000-row response
+  is rejected as potentially truncated. v3 selection records rows, side_dte,
+  near, quoted and wide counts when nonzero. missing_reason is keyed by style,
+  style plus horizon, market or options. coverage distinguishes entry_rows,
+  no_entry_side_dte, symbol_absent, date_absent and probe errors. A date probe
+  checks for any row in this provider, not exchange-wide listing status.
+  Probes cannot generate fills. Diagnostics can overlap and must not be summed
+  as mutually exclusive funnel stages. Missing outcomes stay unpriced.
+- Validate the final priced sample independently. Correcting a ticker cannot
+  recover a missing market date. A partial run cannot establish profitability.
 
 Documentation accuracy
 
@@ -2784,16 +2834,16 @@ production model.
 [ ] Recover exact live research filenames and column names.
 [ ] Recover exact Gemini and Discord environment-variable names.
 [ ] Recover exact DoltHub database names and SQL queries.
-[ ] Audit existing study.choose() implementation.
-[ ] Audit historical_marks.py market-data loading.
-[ ] Add machine-readable missing-quote diagnostics.
+[x] Audit existing study.choose() implementation. (Phase 1 historical replay)
+[x] Audit historical_marks.py market-data loading. (Phase 1 historical replay)
+[x] Add machine-readable missing-quote diagnostics. (Phase 1 historical replay)
 [x] Preserve and version the original 7–14 DTE baseline.
 [x] Expand SQL and Python eligibility to 7–45 DTE.
 [ ] Add expiration-bucket reporting.
 [x] Add regression tests for expiration boundaries.
 [ ] Add exact-contract EOD quote retrieval.
 [x] Separate EOD and intraday execution modes.
-[ ] Verify historical split and ticker-change behavior.
+[ ] Verify splits and within-position symbol changes. Phase 1 uses as-filed entry symbols.
 [ ] Reprocess eligible historical observations under the new version.
 [ ] Measure actual contract coverage improvement.
 [ ] Build an event-level research dataset.

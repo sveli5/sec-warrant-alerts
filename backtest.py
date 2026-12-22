@@ -1,12 +1,15 @@
 """Bounded historical batches. Data only on a dedicated branch."""
 from collections import Counter,defaultdict
 from datetime import date,datetime,timezone
+import argparse
 import json
 import os
 from pathlib import Path
 from statistics import mean,median
 import time
 import cohort
+import integrity
+import study
 import historical_marks as hm
 
 ROOT=Path("history/results")
@@ -56,31 +59,44 @@ def batch(root,now):
         raise RuntimeError("No new records read. Inspect EDGAR coverage.")
 
 
-def resolve(jobs,marks,deadline,loader=hm.load_market):
+def resolve(jobs,marks,deadline,loader=hm.load_market,version=STRATEGY_VERSION):
     for r in sorted(jobs,key=lambda x:marks.get(x["acc"],{}).get("tries",0)):
         old=marks.get(r["acc"],{})
         if old.get("tries",0)>=3 or old.get("complete"):
             continue
         # Never relabel or mix a prior-version observation. Error-only entries
         # with no status are still retried under the current version.
-        if old.get("status") and old.get("strategy_version","v1_daily_7_14")!=STRATEGY_VERSION:
+        if old.get("status") and old.get("strategy_version","v1_daily_7_14")!=version:
             continue
         if time.monotonic()>deadline:
             break
+        if r.get("strategy_version",STRATEGY_VERSION) != version:
+            raise ValueError("Mismatched strategy version")
         try:
             new=loader(r)
-            result=dict(old,**new)
-            result.setdefault("strategy_version",STRATEGY_VERSION)
+            # Never combine a new contract with stale horizon returns.
+            result=dict(new) if version==study.INTEGRITY_VERSION else dict(old,**new)
+            if version==study.INTEGRITY_VERSION:
+                result["ticker"]=r["ticker"]
+                if old:
+                    result["prior_attempts"]=old.get("prior_attempts",[])+[
+                        {k:v for k,v in old.items() if k!="prior_attempts"}]
+            result.setdefault("strategy_version",version)
             result.setdefault("execution_mode","eod_proxy")
             result.setdefault("quote_source","eod_close")
             result.pop("request_error",None)
             if new.get("status")=="observed":
-                result.pop("quote_error",None)
-                result.pop("rejected_truncated_query",None)
+                for key in ("quote_error","rejected_truncated_query"):
+                    if key not in new:
+                        result.pop(key,None)
             result["complete"]=new["status"] in ("below cap","unknown cap") or all(
                 k+str(n) in new for k in ("stock","atm","otm") for n in hm.HORIZONS)
         except Exception as exc:
             result=dict(old,request_error=type(exc).__name__)
+            if version==study.INTEGRITY_VERSION:
+                result.update(strategy_version=version,execution_mode="eod_proxy",
+                              quote_source="eod_close")
+                result.setdefault("missing_reason",{"market":"request_error"})
         result["tries"]=old.get("tries",0)+1
         marks[r["acc"]]=result
 
@@ -105,6 +121,10 @@ def report(records,marks):
             counted["request errors"]+=1
         if m.get("rejected_truncated_query"):
             counted["truncated option queries"]+=1
+        if m.get("coverage"):
+            counted["coverage/"+m["coverage"]]+=1
+        for style,reason in m.get("missing_reason",{}).items():
+            counted[f"{style}/{reason}"]+=1
         if m.get("status")=="observed":
             groups[r["period"],r["group"],m.get("strategy_version","v1_daily_7_14")].append(m)
     lines=["# Historical SEC study", "",f"{len(records):,} / 10,000 sampled filings attempted.",
@@ -126,11 +146,64 @@ def report(records,marks):
     return "\n".join(lines)+"\n"
 
 
+def replay_integrity(records, root, today, limit=10):
+    """Read frozen filing rows only. Keep v3 audit and price checkpoints separate."""
+    import exchange_calendars
+    version=study.INTEGRITY_VERSION
+    output=root/version
+    output.mkdir(exist_ok=True)
+    checks=read(output/"audit.json")
+    work=[]
+    attempts=0
+    for row in sorted(records,key=lambda x:x["acc"]):
+        if not row.get("side"):
+            work.append(row)
+            continue
+        key=row["acc"]
+        check=checks.get(key,{})
+        if "freshness" not in check and check.get("tries",0)<3 and attempts<limit:
+            attempts+=1
+            try:
+                check=integrity.audit(row)
+            except Exception as exc:
+                check=dict(exclusion="audit_error",audit_error=type(exc).__name__,
+                           tries=check.get("tries",0)+1)
+            checks[key]=check
+            save(output/"audit.json",checks)
+            print("Audited",key,check.get("exclusion") or check["ticker"],flush=True)
+        work.append(dict(row,**(check or {"exclusion":"audit_pending"}),strategy_version=version))
+    jobs=list(hm.plan(work,exchange_calendars.get_calendar("XNYS"),str(today)))
+    path=output/"marks.json"
+    marks=read(path)
+    # One checkpoint after each issuer, including failed provider requests.
+    for row in sorted(jobs,key=lambda x:marks.get(x["acc"],{}).get("tries",0)):
+        key=row["acc"]
+        old=marks.get(key,{})
+        if old.get("complete") or old.get("tries",0)>=3:
+            continue
+        print("Pricing",key,row["ticker"],flush=True)
+        resolve([row],marks,float("inf"),version=version)
+        save(path,marks)
+    save(output/"decisions.json",{r["acc"]:{k:r.get(k) for k in
+         ("reason","group","period","days","ticker")} for r in work if r.get("side")})
+    print(version,report(work,marks),hm.diagnostics(jobs,marks),sep="\n",flush=True)
+
+
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--integrity",action="store_true",help="Run separate v3 historical checks")
+    args=parser.parse_args()
     import exchange_calendars
     root=ROOT
     root.mkdir(exist_ok=True,parents=True)
     today=datetime.now(timezone.utc).date()
+    if args.integrity:
+        if "@" not in os.getenv("SEC_USER_AGENT",""):
+            raise SystemExit("Configure SEC_USER_AGENT before consuming audit attempts.")
+        records=[r for p in sorted(root.glob("20??Q?.json")) for r in read(p)["rows"].values()]
+        if not records:
+            raise SystemExit("No historical sample. Supply a separate history worktree.")
+        return replay_integrity(records,root,today)
     batch(root,today)
     records=[r for p in sorted(root.glob("20??Q?.json")) for r in read(p)["rows"].values()]
     jobs=list(hm.plan(records,exchange_calendars.get_calendar("XNYS"),str(today)))
