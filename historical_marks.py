@@ -25,6 +25,9 @@ def plan(records,cal,asof):
     for r in sorted(records,key=lambda r:(r.get("accepted",""),r["acc"])):
         if not r.get("side"):
             continue
+        if r.get("exclusion"):
+            r["reason"]=r["exclusion"]
+            continue
         stamp=datetime.fromisoformat(r["accepted"])
         d=stamp.astimezone(study.NY).date()
         session=cal.date_to_session(str(d),direction="next")
@@ -72,19 +75,25 @@ def sector(sic):
     return None
 
 
-def strategy(chain,spot,side,entry,style):
+def strategy(chain,spot,side,entry,style,version=study.STRATEGY_VERSION,audit=None):
+    if version == study.INTEGRITY_VERSION:
+        return study.choose(chain,spot,side,entry,version,style=style,audit=audit)
     if style=="otm":
         chain=[q for q in chain if 0<((float(q["strike"])/spot-1)*(1 if side=="call" else -1))<=.05]
-    return study.choose(chain,spot,side,entry)
+    return study.choose(chain,spot,side,entry,version)
 
 
 def option_return(contract,chain):
     for q in chain:
-        if (q["expiration"]==contract["expiration"] and float(q["strike"])==contract["strike"]
-                and q["call_put"].lower()==contract["side"]):
+        try:
+            if (q["expiration"] != contract["expiration"] or float(q["strike"]) != contract["strike"]
+                    or q["call_put"].lower() != contract["side"]):
+                continue
             bid,ask=float(q["bid"]),float(q["ask"])
-            if 0<=bid<=ask<math.inf and ask>0:
-                return (bid-contract["ask"]-FEE/100)/contract["ask"]
+        except (KeyError, TypeError, ValueError, AttributeError):
+            continue
+        if 0<=bid<=ask<math.inf and ask>0:
+            return (bid-contract["ask"]-FEE/100)/contract["ask"]
     return None
 
 
@@ -115,8 +124,17 @@ def calculate(r,market):
         for name,t in [("market","SPY"),("sector",sector(r.get("sic")))]:
             if t and close(t,n) and close(t,0):
                 out[name+str(n)]=out[f"stock{n}"]-sign*(close(t,n)/close(t,0)-1)
+    version=r.get("strategy_version",study.STRATEGY_VERSION)
+    if version==study.INTEGRITY_VERSION:
+        out["selection"]={}
+        out["missing_reason"]={}
     for style in ("atm","otm"):
-        contract=strategy(chains.get(dates["0"],[]),entry,"call" if sign==1 else "put",dates["0"],style)
+        audit={} if version==study.INTEGRITY_VERSION else None
+        contract=strategy(chains.get(dates["0"],[]),entry,"call" if sign==1 else "put",dates["0"],style,version,audit)
+        if audit is not None:
+            out["selection"][style]=audit
+            if not contract:
+                out["missing_reason"][style]=audit["missing_reason"]
         if not contract:
             continue
         out[style]=contract
@@ -124,7 +142,24 @@ def calculate(r,market):
             value=option_return(contract,chains.get(dates[str(n)],[]))
             if value is not None:
                 out[style+str(n)]=value
+            elif audit is not None:
+                out["missing_reason"][style+str(n)]="missing_or_invalid_exit"
     return out
+
+
+def coverage(query, ticker, day, entry):
+    """Diagnostic probes only. Neither result is eligible for trade selection."""
+    if entry:
+        return "entry_rows"
+    try:
+        rows=query("options",f"SELECT expiration,call_put FROM option_chain WHERE date='{day}' "
+                   f"AND act_symbol='{ticker}' LIMIT 1")
+        if rows:
+            return "no_entry_side_dte"
+        control=query("options",f"SELECT act_symbol FROM option_chain WHERE date='{day}' LIMIT 1")
+        return "symbol_absent" if control else "date_absent"
+    except Exception as exc:
+        return "probe_error_"+type(exc).__name__
 
 
 def load_market(r,query=prices.query):
@@ -139,7 +174,10 @@ def load_market(r,query=prices.query):
     for row in query("stocks",sql):
         data.setdefault(row["date"],{})[row["act_symbol"]]=float(row["close"])
     result=calculate(r,data)
+    v3=r.get("strategy_version")==study.INTEGRITY_VERSION
     if result["status"]!="observed":
+        if v3:
+            result["missing_reason"]={"market":result["status"]}
         return result
     entry=date.fromisoformat(r["days"]["0"])
     option="Call" if r["side"]=="bullish" else "Put"
@@ -155,8 +193,15 @@ def load_market(r,query=prices.query):
             data["chains"][q["date"]].append(q)
         result=calculate(r,data)
         result["option_rows"]={k:len(v) for k,v in data["chains"].items()}
+        if v3:
+            day=r["days"]["0"]
+            result["coverage"]=coverage(query,ticker,day,data["chains"].get(day))
     except Exception as exc:
         result["quote_error"]=type(exc).__name__
+        if v3:
+            result.pop("selection",None)
+            result["missing_reason"]={"options":"rejected_truncated_query"
+                                      if "rejected_truncated_query" in result else "quote_error"}
     return result
 
 

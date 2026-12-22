@@ -79,7 +79,7 @@ every human-assisted session. When in doubt, stop and ask rather than guessing.
 
 ## 6. Standard workflow
 
-1. Read `HANDOFF.md` and the relevant source.
+1. Read `AGENT_STATUS.md`, `HANDOFF.md` and the relevant source. Check open PRs and coordinate changes in separate worktrees.
 2. Create a feature branch from `main`.
 3. Make the smallest correct change, with tests.
 4. Run the full suite and confirm `OK`.

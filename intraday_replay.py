@@ -23,7 +23,8 @@ def evaluate(event,cal,quotes,style="atm",eod=None):
     if not math.isfinite(spot) or spot<=0 or not event.get("shares") or spot*event["shares"]["value"]<5e8:
         return {"status":"cap unavailable or below floor","execution_mode":"none","quote_source":"none"}
     side="call" if event["side"]=="bullish" else "put"
-    contract=strategy(chain,spot,side,event["days"]["0"],style)
+    contract=strategy(chain,spot,side,event["days"]["0"],style,
+                      event.get("strategy_version",study.STRATEGY_VERSION))
     if not contract:
         return {"status":"no valid entry","execution_mode":"none","quote_source":"none",
                 "missing_reason":"no qualifying contract"}
