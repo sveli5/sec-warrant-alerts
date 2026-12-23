@@ -1,0 +1,1588 @@
+{
+ "0000025445-26-000032": {
+  "cap": 3013493759.79,
+  "complete": false,
+  "coverage": "entry_rows",
+  "entry": 54.35,
+  "execution_mode": "eod_proxy",
+  "market1": -0.024882581880028787,
+  "market3": -0.06092793615204484,
+  "market5": -0.06585242533881452,
+  "missing_reason": {
+   "atm": "spread_rejected",
+   "otm": "spread_rejected"
+  },
+  "option_rows": {
+   "2026-08-05": 15,
+   "2026-08-06": 13,
+   "2026-08-07": 15,
+   "2026-08-11": 14,
+   "2026-08-13": 14
+  },
+  "prior_attempts": [
+   {
+    "cap": 3013493759.79,
+    "complete": false,
+    "coverage": "entry_rows",
+    "entry": 54.35,
+    "execution_mode": "eod_proxy",
+    "market1": -0.024882581880028787,
+    "market3": -0.06092793615204484,
+    "market5": -0.06585242533881452,
+    "missing_reason": {
+     "atm": "spread_rejected",
+     "otm": "spread_rejected"
+    },
+    "option_rows": {
+     "2026-08-05": 15,
+     "2026-08-06": 13,
+     "2026-08-07": 15,
+     "2026-08-11": 14,
+     "2026-08-13": 14
+    },
+    "quote_source": "eod_close",
+    "selection": {
+     "atm": {
+      "missing_reason": "spread_rejected",
+      "near": 2,
+      "quoted": 2,
+      "rows": 13,
+      "side_dte": 13,
+      "wide": 2
+     },
+     "otm": {
+      "missing_reason": "spread_rejected",
+      "near": 2,
+      "quoted": 2,
+      "rows": 13,
+      "side_dte": 13,
+      "wide": 2
+     }
+    },
+    "status": "observed",
+    "stock1": -0.0187672493100276,
+    "stock3": -0.05832566697332109,
+    "stock5": -0.053725850965961386,
+    "strategy_version": "v3_integrity_7_45",
+    "ticker": "CXT",
+    "tries": 1
+   },
+   {
+    "cap": 3013493759.79,
+    "complete": false,
+    "coverage": "entry_rows",
+    "entry": 54.35,
+    "execution_mode": "eod_proxy",
+    "market1": -0.024882581880028787,
+    "market3": -0.06092793615204484,
+    "market5": -0.06585242533881452,
+    "missing_reason": {
+     "atm": "spread_rejected",
+     "otm": "spread_rejected"
+    },
+    "option_rows": {
+     "2026-08-05": 15,
+     "2026-08-06": 13,
+     "2026-08-07": 15,
+     "2026-08-11": 14,
+     "2026-08-13": 14
+    },
+    "quote_source": "eod_close",
+    "selection": {
+     "atm": {
+      "missing_reason": "spread_rejected",
+      "near": 2,
+      "quoted": 2,
+      "rows": 13,
+      "side_dte": 13,
+      "wide": 2
+     },
+     "otm": {
+      "missing_reason": "spread_rejected",
+      "near": 2,
+      "quoted": 2,
+      "rows": 13,
+      "side_dte": 13,
+      "wide": 2
+     }
+    },
+    "status": "observed",
+    "stock1": -0.0187672493100276,
+    "stock3": -0.05832566697332109,
+    "stock5": -0.053725850965961386,
+    "strategy_version": "v3_integrity_7_45",
+    "ticker": "CXT",
+    "tries": 2
+   }
+  ],
+  "quote_source": "eod_close",
+  "selection": {
+   "atm": {
+    "missing_reason": "spread_rejected",
+    "near": 2,
+    "quoted": 2,
+    "rows": 13,
+    "side_dte": 13,
+    "wide": 2
+   },
+   "otm": {
+    "missing_reason": "spread_rejected",
+    "near": 2,
+    "quoted": 2,
+    "rows": 13,
+    "side_dte": 13,
+    "wide": 2
+   }
+  },
+  "status": "observed",
+  "stock1": -0.0187672493100276,
+  "stock3": -0.05832566697332109,
+  "stock5": -0.053725850965961386,
+  "strategy_version": "v3_integrity_7_45",
+  "ticker": "CXT",
+  "tries": 3
+ },
+ "0000104169-22-000077": {
+  "cap": 375623388101.43,
+  "complete": false,
+  "coverage": "date_absent",
+  "entry": 147.44,
+  "execution_mode": "eod_proxy",
+  "market1": 0.014818163880640833,
+  "market3": 0.025096255932613443,
+  "market5": 0.025286927562835793,
+  "missing_reason": {
+   "atm": "empty_entry_chain",
+   "otm": "empty_entry_chain"
+  },
+  "option_rows": {
+   "2022-11-14": 73,
+   "2022-11-16": 44,
+   "2022-11-18": 44
+  },
+  "prior_attempts": [
+   {
+    "cap": 375623388101.43,
+    "complete": false,
+    "coverage": "date_absent",
+    "entry": 147.44,
+    "execution_mode": "eod_proxy",
+    "market1": 0.014818163880640833,
+    "market3": 0.025096255932613443,
+    "market5": 0.025286927562835793,
+    "missing_reason": {
+     "atm": "empty_entry_chain",
+     "otm": "empty_entry_chain"
+    },
+    "option_rows": {
+     "2022-11-14": 73,
+     "2022-11-16": 44,
+     "2022-11-18": 44
+    },
+    "quote_source": "eod_close",
+    "selection": {
+     "atm": {
+      "missing_reason": "empty_entry_chain"
+     },
+     "otm": {
+      "missing_reason": "empty_entry_chain"
+     }
+    },
+    "status": "observed",
+    "stock1": 0.007189365165491068,
+    "stock3": 0.0189229517091698,
+    "stock5": 0.0288252848616386,
+    "strategy_version": "v3_integrity_7_45",
+    "ticker": "WMT",
+    "tries": 1
+   },
+   {
+    "cap": 375623388101.43,
+    "complete": false,
+    "coverage": "date_absent",
+    "entry": 147.44,
+    "execution_mode": "eod_proxy",
+    "market1": 0.014818163880640833,
+    "market3": 0.025096255932613443,
+    "market5": 0.025286927562835793,
+    "missing_reason": {
+     "atm": "empty_entry_chain",
+     "otm": "empty_entry_chain"
+    },
+    "option_rows": {
+     "2022-11-14": 73,
+     "2022-11-16": 44,
+     "2022-11-18": 44
+    },
+    "quote_source": "eod_close",
+    "selection": {
+     "atm": {
+      "missing_reason": "empty_entry_chain"
+     },
+     "otm": {
+      "missing_reason": "empty_entry_chain"
+     }
+    },
+    "status": "observed",
+    "stock1": 0.007189365165491068,
+    "stock3": 0.0189229517091698,
+    "stock5": 0.0288252848616386,
+    "strategy_version": "v3_integrity_7_45",
+    "ticker": "WMT",
+    "tries": 2
+   }
+  ],
+  "quote_source": "eod_close",
+  "selection": {
+   "atm": {
+    "missing_reason": "empty_entry_chain"
+   },
+   "otm": {
+    "missing_reason": "empty_entry_chain"
+   }
+  },
+  "status": "observed",
+  "stock1": 0.007189365165491068,
+  "stock3": 0.0189229517091698,
+  "stock5": 0.0288252848616386,
+  "strategy_version": "v3_integrity_7_45",
+  "ticker": "WMT",
+  "tries": 3
+ },
+ "0000731766-25-000301": {
+  "atm": {
+   "ask": 13.25,
+   "bid": 12.25,
+   "dte": 17,
+   "dte_bucket": "15_30",
+   "expiration": "2025-11-14",
+   "side": "call",
+   "spread": 0.07843,
+   "spread_pct": 0.07843,
+   "strategy_version": "v3_integrity_7_45",
+   "strike": 367.5
+  },
+  "cap": 331458433277.5,
+  "complete": false,
+  "coverage": "entry_rows",
+  "entry": 367.84,
+  "execution_mode": "eod_proxy",
+  "market1": -0.034679959419352424,
+  "market3": -0.06416672133410262,
+  "market5": -0.08341065989932572,
+  "missing_reason": {
+   "atm1": "missing_or_invalid_exit",
+   "atm3": "missing_or_invalid_exit",
+   "atm5": "missing_or_invalid_exit",
+   "otm1": "missing_or_invalid_exit",
+   "otm3": "missing_or_invalid_exit",
+   "otm5": "missing_or_invalid_exit"
+  },
+  "option_rows": {
+   "2025-10-27": 54,
+   "2025-10-28": 52,
+   "2025-10-29": 52,
+   "2025-10-31": 50,
+   "2025-11-04": 48
+  },
+  "otm": {
+   "ask": 10.55,
+   "bid": 9.6,
+   "dte": 17,
+   "dte_bucket": "15_30",
+   "expiration": "2025-11-14",
+   "side": "call",
+   "spread": 0.09429,
+   "spread_pct": 0.09429,
+   "strategy_version": "v3_integrity_7_45",
+   "strike": 372.5
+  },
+  "prior_attempts": [
+   {
+    "atm": {
+     "ask": 13.25,
+     "bid": 12.25,
+     "dte": 17,
+     "dte_bucket": "15_30",
+     "expiration": "2025-11-14",
+     "side": "call",
+     "spread": 0.07843,
+     "spread_pct": 0.07843,
+     "strategy_version": "v3_integrity_7_45",
+     "strike": 367.5
+    },
+    "cap": 331458433277.5,
+    "complete": false,
+    "coverage": "entry_rows",
+    "entry": 367.84,
+    "execution_mode": "eod_proxy",
+    "market1": -0.034679959419352424,
+    "market3": -0.06416672133410262,
+    "market5": -0.08341065989932572,
+    "missing_reason": {
+     "atm1": "missing_or_invalid_exit",
+     "atm3": "missing_or_invalid_exit",
+     "atm5": "missing_or_invalid_exit",
+     "otm1": "missing_or_invalid_exit",
+     "otm3": "missing_or_invalid_exit",
+     "otm5": "missing_or_invalid_exit"
+    },
+    "option_rows": {
+     "2025-10-27": 54,
+     "2025-10-28": 52,
+     "2025-10-29": 52,
+     "2025-10-31": 50,
+     "2025-11-04": 48
+    },
+    "otm": {
+     "ask": 10.55,
+     "bid": 9.6,
+     "dte": 17,
+     "dte_bucket": "15_30",
+     "expiration": "2025-11-14",
+     "side": "call",
+     "spread": 0.09429,
+     "spread_pct": 0.09429,
+     "strategy_version": "v3_integrity_7_45",
+     "strike": 372.5
+    },
+    "quote_source": "eod_close",
+    "selection": {
+     "atm": {
+      "near": 9,
+      "quoted": 9,
+      "rows": 52,
+      "side_dte": 52,
+      "wide": 1
+     },
+     "otm": {
+      "near": 8,
+      "quoted": 8,
+      "rows": 52,
+      "side_dte": 52,
+      "wide": 2
+     }
+    },
+    "status": "observed",
+    "stock1": -0.03419965202261854,
+    "stock3": -0.07144410613310126,
+    "stock5": -0.10061439756415835,
+    "strategy_version": "v3_integrity_7_45",
+    "ticker": "UNH",
+    "tries": 1
+   },
+   {
+    "atm": {
+     "ask": 13.25,
+     "bid": 12.25,
+     "dte": 17,
+     "dte_bucket": "15_30",
+     "expiration": "2025-11-14",
+     "side": "call",
+     "spread": 0.07843,
+     "spread_pct": 0.07843,
+     "strategy_version": "v3_integrity_7_45",
+     "strike": 367.5
+    },
+    "cap": 331458433277.5,
+    "complete": false,
+    "coverage": "entry_rows",
+    "entry": 367.84,
+    "execution_mode": "eod_proxy",
+    "market1": -0.034679959419352424,
+    "market3": -0.06416672133410262,
+    "market5": -0.08341065989932572,
+    "missing_reason": {
+     "atm1": "missing_or_invalid_exit",
+     "atm3": "missing_or_invalid_exit",
+     "atm5": "missing_or_invalid_exit",
+     "otm1": "missing_or_invalid_exit",
+     "otm3": "missing_or_invalid_exit",
+     "otm5": "missing_or_invalid_exit"
+    },
+    "option_rows": {
+     "2025-10-27": 54,
+     "2025-10-28": 52,
+     "2025-10-29": 52,
+     "2025-10-31": 50,
+     "2025-11-04": 48
+    },
+    "otm": {
+     "ask": 10.55,
+     "bid": 9.6,
+     "dte": 17,
+     "dte_bucket": "15_30",
+     "expiration": "2025-11-14",
+     "side": "call",
+     "spread": 0.09429,
+     "spread_pct": 0.09429,
+     "strategy_version": "v3_integrity_7_45",
+     "strike": 372.5
+    },
+    "quote_source": "eod_close",
+    "selection": {
+     "atm": {
+      "near": 9,
+      "quoted": 9,
+      "rows": 52,
+      "side_dte": 52,
+      "wide": 1
+     },
+     "otm": {
+      "near": 8,
+      "quoted": 8,
+      "rows": 52,
+      "side_dte": 52,
+      "wide": 2
+     }
+    },
+    "status": "observed",
+    "stock1": -0.03419965202261854,
+    "stock3": -0.07144410613310126,
+    "stock5": -0.10061439756415835,
+    "strategy_version": "v3_integrity_7_45",
+    "ticker": "UNH",
+    "tries": 2
+   }
+  ],
+  "quote_source": "eod_close",
+  "selection": {
+   "atm": {
+    "near": 9,
+    "quoted": 9,
+    "rows": 52,
+    "side_dte": 52,
+    "wide": 1
+   },
+   "otm": {
+    "near": 8,
+    "quoted": 8,
+    "rows": 52,
+    "side_dte": 52,
+    "wide": 2
+   }
+  },
+  "status": "observed",
+  "stock1": -0.03419965202261854,
+  "stock3": -0.07144410613310126,
+  "stock5": -0.10061439756415835,
+  "strategy_version": "v3_integrity_7_45",
+  "ticker": "UNH",
+  "tries": 3
+ },
+ "0000833444-25-000009": {
+  "atm": {
+   "ask": 2.35,
+   "bid": 2.25,
+   "dte": 16,
+   "dte_bucket": "15_30",
+   "expiration": "2025-02-21",
+   "side": "call",
+   "spread": 0.04348,
+   "spread_pct": 0.04348,
+   "strategy_version": "v3_integrity_7_45",
+   "strike": 85.0
+  },
+  "atm1": 0.4838297872340425,
+  "atm3": 0.6965957446808511,
+  "atm5": 0.6114893617021275,
+  "cap": 51180308252.07001,
+  "complete": true,
+  "coverage": "entry_rows",
+  "entry": 86.01,
+  "execution_mode": "eod_proxy",
+  "market1": 0.019661289291630357,
+  "market3": 0.03976654165320226,
+  "market5": 0.03653551888707918,
+  "missing_reason": {},
+  "option_rows": {
+   "2025-02-04": 24,
+   "2025-02-05": 24,
+   "2025-02-06": 26,
+   "2025-02-10": 24,
+   "2025-02-12": 26
+  },
+  "otm": {
+   "ask": 0.55,
+   "bid": 0.45,
+   "dte": 16,
+   "dte_bucket": "15_30",
+   "expiration": "2025-02-21",
+   "side": "call",
+   "spread": 0.2,
+   "spread_pct": 0.2,
+   "strategy_version": "v3_integrity_7_45",
+   "strike": 90.0
+  },
+  "otm1": 0.15818181818181815,
+  "otm3": 0.7945454545454543,
+  "otm5": 0.15818181818181815,
+  "quote_source": "eod_close",
+  "selection": {
+   "atm": {
+    "near": 4,
+    "quoted": 4,
+    "rows": 24,
+    "side_dte": 24,
+    "wide": 1
+   },
+   "otm": {
+    "near": 4,
+    "quoted": 4,
+    "rows": 24,
+    "side_dte": 24,
+    "wide": 1
+   }
+  },
+  "status": "observed",
+  "stock1": 0.023136844552958946,
+  "stock3": 0.040809208231600946,
+  "stock5": 0.035112196256249284,
+  "strategy_version": "v3_integrity_7_45",
+  "ticker": "JCI",
+  "tries": 1
+ },
+ "0000950170-23-034714": {
+  "cap": 4658382069.28,
+  "complete": false,
+  "coverage": "date_absent",
+  "entry": 12.34,
+  "execution_mode": "eod_proxy",
+  "market1": -0.03734294583835818,
+  "market3": -0.025025329857661704,
+  "market5": -0.028400298109151567,
+  "missing_reason": {
+   "atm": "empty_entry_chain",
+   "otm": "empty_entry_chain"
+  },
+  "option_rows": {
+   "2023-07-26": 8,
+   "2023-07-28": 9
+  },
+  "prior_attempts": [
+   {
+    "cap": 4658382069.28,
+    "complete": false,
+    "coverage": "date_absent",
+    "entry": 12.34,
+    "execution_mode": "eod_proxy",
+    "market1": -0.03734294583835818,
+    "market3": -0.025025329857661704,
+    "market5": -0.028400298109151567,
+    "missing_reason": {
+     "atm": "empty_entry_chain",
+     "otm": "empty_entry_chain"
+    },
+    "option_rows": {
+     "2023-07-26": 8,
+     "2023-07-28": 9
+    },
+    "quote_source": "eod_close",
+    "selection": {
+     "atm": {
+      "missing_reason": "empty_entry_chain"
+     },
+     "otm": {
+      "missing_reason": "empty_entry_chain"
+     }
+    },
+    "status": "observed",
+    "stock1": -0.027552674230145846,
+    "stock3": -0.01620745542949753,
+    "stock5": -0.0364667747163695,
+    "strategy_version": "v3_integrity_7_45",
+    "ticker": "WU",
+    "tries": 1
+   },
+   {
+    "cap": 4658382069.28,
+    "complete": false,
+    "coverage": "date_absent",
+    "entry": 12.34,
+    "execution_mode": "eod_proxy",
+    "market1": -0.03734294583835818,
+    "market3": -0.025025329857661704,
+    "market5": -0.028400298109151567,
+    "missing_reason": {
+     "atm": "empty_entry_chain",
+     "otm": "empty_entry_chain"
+    },
+    "option_rows": {
+     "2023-07-26": 8,
+     "2023-07-28": 9
+    },
+    "quote_source": "eod_close",
+    "selection": {
+     "atm": {
+      "missing_reason": "empty_entry_chain"
+     },
+     "otm": {
+      "missing_reason": "empty_entry_chain"
+     }
+    },
+    "status": "observed",
+    "stock1": -0.027552674230145846,
+    "stock3": -0.01620745542949753,
+    "stock5": -0.0364667747163695,
+    "strategy_version": "v3_integrity_7_45",
+    "ticker": "WU",
+    "tries": 2
+   }
+  ],
+  "quote_source": "eod_close",
+  "selection": {
+   "atm": {
+    "missing_reason": "empty_entry_chain"
+   },
+   "otm": {
+    "missing_reason": "empty_entry_chain"
+   }
+  },
+  "status": "observed",
+  "stock1": -0.027552674230145846,
+  "stock3": -0.01620745542949753,
+  "stock5": -0.0364667747163695,
+  "strategy_version": "v3_integrity_7_45",
+  "ticker": "WU",
+  "tries": 3
+ },
+ "0000950170-23-039107": {
+  "cap": 639951863.01,
+  "complete": false,
+  "entry": 17.45,
+  "execution_mode": "eod_proxy",
+  "market1": -0.050048287586498486,
+  "market3": -0.014868426303565108,
+  "market5": -0.03278677638457672,
+  "missing_reason": {
+   "options": "quote_error"
+  },
+  "prior_attempts": [
+   {
+    "cap": 639951863.01,
+    "complete": false,
+    "coverage": "date_absent",
+    "entry": 17.45,
+    "execution_mode": "eod_proxy",
+    "market1": -0.050048287586498486,
+    "market3": -0.014868426303565108,
+    "market5": -0.03278677638457672,
+    "missing_reason": {
+     "atm": "empty_entry_chain",
+     "otm": "empty_entry_chain"
+    },
+    "option_rows": {},
+    "quote_source": "eod_close",
+    "selection": {
+     "atm": {
+      "missing_reason": "empty_entry_chain"
+     },
+     "otm": {
+      "missing_reason": "empty_entry_chain"
+     }
+    },
+    "status": "observed",
+    "stock1": -0.05673352435530077,
+    "stock3": -0.02177650429799416,
+    "stock5": -0.045845272206303744,
+    "strategy_version": "v3_integrity_7_45",
+    "ticker": "MTW",
+    "tries": 1
+   },
+   {
+    "cap": 639951863.01,
+    "complete": false,
+    "coverage": "date_absent",
+    "entry": 17.45,
+    "execution_mode": "eod_proxy",
+    "market1": -0.050048287586498486,
+    "market3": -0.014868426303565108,
+    "market5": -0.03278677638457672,
+    "missing_reason": {
+     "atm": "empty_entry_chain",
+     "otm": "empty_entry_chain"
+    },
+    "option_rows": {},
+    "quote_source": "eod_close",
+    "selection": {
+     "atm": {
+      "missing_reason": "empty_entry_chain"
+     },
+     "otm": {
+      "missing_reason": "empty_entry_chain"
+     }
+    },
+    "status": "observed",
+    "stock1": -0.05673352435530077,
+    "stock3": -0.02177650429799416,
+    "stock5": -0.045845272206303744,
+    "strategy_version": "v3_integrity_7_45",
+    "ticker": "MTW",
+    "tries": 2
+   }
+  ],
+  "quote_error": "ValueError",
+  "quote_source": "eod_close",
+  "status": "observed",
+  "stock1": -0.05673352435530077,
+  "stock3": -0.02177650429799416,
+  "stock5": -0.045845272206303744,
+  "strategy_version": "v3_integrity_7_45",
+  "ticker": "MTW",
+  "tries": 3
+ },
+ "0000950170-24-119022": {
+  "cap": 789383924.26,
+  "complete": false,
+  "coverage": "symbol_absent",
+  "entry": 7.85,
+  "execution_mode": "eod_proxy",
+  "market1": 0.02890042259730663,
+  "market3": 0.07881946062389544,
+  "market5": 0.1512971613576164,
+  "missing_reason": {
+   "atm": "empty_entry_chain",
+   "otm": "empty_entry_chain"
+  },
+  "option_rows": {},
+  "prior_attempts": [
+   {
+    "cap": 789383924.26,
+    "complete": false,
+    "coverage": "probe_error_ValueError",
+    "entry": 7.85,
+    "execution_mode": "eod_proxy",
+    "market1": 0.02890042259730663,
+    "market3": 0.07881946062389544,
+    "market5": 0.1512971613576164,
+    "missing_reason": {
+     "atm": "empty_entry_chain",
+     "otm": "empty_entry_chain"
+    },
+    "option_rows": {},
+    "quote_source": "eod_close",
+    "selection": {
+     "atm": {
+      "missing_reason": "empty_entry_chain"
+     },
+     "otm": {
+      "missing_reason": "empty_entry_chain"
+     }
+    },
+    "status": "observed",
+    "stock1": 0.03312101910828025,
+    "stock3": 0.09299363057324839,
+    "stock5": 0.1987261146496817,
+    "strategy_version": "v3_integrity_7_45",
+    "ticker": "ATEC",
+    "tries": 1
+   },
+   {
+    "cap": 789383924.26,
+    "complete": false,
+    "coverage": "symbol_absent",
+    "entry": 7.85,
+    "execution_mode": "eod_proxy",
+    "market1": 0.02890042259730663,
+    "market3": 0.07881946062389544,
+    "market5": 0.1512971613576164,
+    "missing_reason": {
+     "atm": "empty_entry_chain",
+     "otm": "empty_entry_chain"
+    },
+    "option_rows": {},
+    "quote_source": "eod_close",
+    "selection": {
+     "atm": {
+      "missing_reason": "empty_entry_chain"
+     },
+     "otm": {
+      "missing_reason": "empty_entry_chain"
+     }
+    },
+    "status": "observed",
+    "stock1": 0.03312101910828025,
+    "stock3": 0.09299363057324839,
+    "stock5": 0.1987261146496817,
+    "strategy_version": "v3_integrity_7_45",
+    "ticker": "ATEC",
+    "tries": 2
+   }
+  ],
+  "quote_source": "eod_close",
+  "selection": {
+   "atm": {
+    "missing_reason": "empty_entry_chain"
+   },
+   "otm": {
+    "missing_reason": "empty_entry_chain"
+   }
+  },
+  "status": "observed",
+  "stock1": 0.03312101910828025,
+  "stock3": 0.09299363057324839,
+  "stock5": 0.1987261146496817,
+  "strategy_version": "v3_integrity_7_45",
+  "ticker": "ATEC",
+  "tries": 3
+ },
+ "0000950170-24-123418": {
+  "cap": 335181525.09999996,
+  "complete": true,
+  "entry": 17.11,
+  "execution_mode": "eod_proxy",
+  "missing_reason": {
+   "market": "below cap"
+  },
+  "quote_source": "eod_close",
+  "status": "below cap",
+  "strategy_version": "v3_integrity_7_45",
+  "ticker": "HEAR",
+  "tries": 1
+ },
+ "0000950170-25-065813": {
+  "cap": 516813448.20000005,
+  "complete": false,
+  "coverage": "symbol_absent",
+  "entry": 17.7,
+  "execution_mode": "eod_proxy",
+  "market1": -0.006070431798553155,
+  "market3": 0.012302878290410879,
+  "market5": 0.043184614563205326,
+  "missing_reason": {
+   "atm": "empty_entry_chain",
+   "otm": "empty_entry_chain"
+  },
+  "option_rows": {},
+  "prior_attempts": [
+   {
+    "cap": 516813448.20000005,
+    "complete": false,
+    "coverage": "symbol_absent",
+    "entry": 17.7,
+    "execution_mode": "eod_proxy",
+    "market1": -0.006070431798553155,
+    "market3": 0.012302878290410879,
+    "market5": 0.043184614563205326,
+    "missing_reason": {
+     "atm": "empty_entry_chain",
+     "otm": "empty_entry_chain"
+    },
+    "option_rows": {},
+    "quote_source": "eod_close",
+    "selection": {
+     "atm": {
+      "missing_reason": "empty_entry_chain"
+     },
+     "otm": {
+      "missing_reason": "empty_entry_chain"
+     }
+    },
+    "status": "observed",
+    "stock1": -0.007344632768361503,
+    "stock3": 0.05084745762711873,
+    "stock5": 0.08813559322033915,
+    "strategy_version": "v3_integrity_7_45",
+    "ticker": "MEG",
+    "tries": 1
+   },
+   {
+    "cap": 516813448.20000005,
+    "complete": false,
+    "coverage": "symbol_absent",
+    "entry": 17.7,
+    "execution_mode": "eod_proxy",
+    "market1": -0.006070431798553155,
+    "market3": 0.012302878290410879,
+    "market5": 0.043184614563205326,
+    "missing_reason": {
+     "atm": "empty_entry_chain",
+     "otm": "empty_entry_chain"
+    },
+    "option_rows": {},
+    "quote_source": "eod_close",
+    "selection": {
+     "atm": {
+      "missing_reason": "empty_entry_chain"
+     },
+     "otm": {
+      "missing_reason": "empty_entry_chain"
+     }
+    },
+    "status": "observed",
+    "stock1": -0.007344632768361503,
+    "stock3": 0.05084745762711873,
+    "stock5": 0.08813559322033915,
+    "strategy_version": "v3_integrity_7_45",
+    "ticker": "MEG",
+    "tries": 2
+   }
+  ],
+  "quote_source": "eod_close",
+  "selection": {
+   "atm": {
+    "missing_reason": "empty_entry_chain"
+   },
+   "otm": {
+    "missing_reason": "empty_entry_chain"
+   }
+  },
+  "status": "observed",
+  "stock1": -0.007344632768361503,
+  "stock3": 0.05084745762711873,
+  "stock5": 0.08813559322033915,
+  "strategy_version": "v3_integrity_7_45",
+  "ticker": "MEG",
+  "tries": 3
+ },
+ "0001023024-23-000041": {
+  "complete": true,
+  "entry": 54.32,
+  "execution_mode": "eod_proxy",
+  "market1": -0.030308768907290506,
+  "market3": -0.055877008616747936,
+  "market5": -0.06561471272033437,
+  "missing_reason": {
+   "market": "unknown cap"
+  },
+  "quote_source": "eod_close",
+  "selection": {
+   "atm": {
+    "missing_reason": "empty_entry_chain"
+   },
+   "otm": {
+    "missing_reason": "empty_entry_chain"
+   }
+  },
+  "status": "unknown cap",
+  "stock1": -0.03810751104565535,
+  "stock3": -0.049153166421207706,
+  "stock5": -0.03718703976435944,
+  "strategy_version": "v3_integrity_7_45",
+  "ticker": "ANIP",
+  "tries": 1
+ },
+ "0001069183-25-000176": {
+  "atm": {
+   "ask": 46.6,
+   "bid": 41.2,
+   "dte": 45,
+   "dte_bucket": "31_45",
+   "expiration": "2025-09-19",
+   "side": "call",
+   "spread": 0.12301,
+   "spread_pct": 0.12301,
+   "strategy_version": "v3_integrity_7_45",
+   "strike": 870.0
+  },
+  "cap": 57989512842.56,
+  "complete": false,
+  "coverage": "entry_rows",
+  "entry": 867.12,
+  "execution_mode": "eod_proxy",
+  "market1": -0.011661354502560561,
+  "market3": -0.0430591463831993,
+  "market5": -0.13709269989640294,
+  "missing_reason": {
+   "atm1": "missing_or_invalid_exit",
+   "atm3": "missing_or_invalid_exit",
+   "atm5": "missing_or_invalid_exit",
+   "otm1": "missing_or_invalid_exit",
+   "otm3": "missing_or_invalid_exit",
+   "otm5": "missing_or_invalid_exit"
+  },
+  "option_rows": {
+   "2025-08-04": 46,
+   "2025-08-05": 44,
+   "2025-08-06": 46,
+   "2025-08-08": 45,
+   "2025-08-12": 46
+  },
+  "otm": {
+   "ask": 46.6,
+   "bid": 41.2,
+   "dte": 45,
+   "dte_bucket": "31_45",
+   "expiration": "2025-09-19",
+   "side": "call",
+   "spread": 0.12301,
+   "spread_pct": 0.12301,
+   "strategy_version": "v3_integrity_7_45",
+   "strike": 870.0
+  },
+  "prior_attempts": [
+   {
+    "cap": 57989512842.56,
+    "complete": false,
+    "entry": 867.12,
+    "execution_mode": "eod_proxy",
+    "market1": -0.011661354502560561,
+    "market3": -0.0430591463831993,
+    "market5": -0.13709269989640294,
+    "missing_reason": {
+     "options": "quote_error"
+    },
+    "quote_error": "ValueError",
+    "quote_source": "eod_close",
+    "status": "observed",
+    "stock1": -0.004001752929237101,
+    "stock3": -0.02839284066795833,
+    "stock5": -0.11365208967616935,
+    "strategy_version": "v3_integrity_7_45",
+    "ticker": "AXON",
+    "tries": 1
+   },
+   {
+    "atm": {
+     "ask": 46.6,
+     "bid": 41.2,
+     "dte": 45,
+     "dte_bucket": "31_45",
+     "expiration": "2025-09-19",
+     "side": "call",
+     "spread": 0.12301,
+     "spread_pct": 0.12301,
+     "strategy_version": "v3_integrity_7_45",
+     "strike": 870.0
+    },
+    "cap": 57989512842.56,
+    "complete": false,
+    "coverage": "entry_rows",
+    "entry": 867.12,
+    "execution_mode": "eod_proxy",
+    "market1": -0.011661354502560561,
+    "market3": -0.0430591463831993,
+    "market5": -0.13709269989640294,
+    "missing_reason": {
+     "atm1": "missing_or_invalid_exit",
+     "atm3": "missing_or_invalid_exit",
+     "atm5": "missing_or_invalid_exit",
+     "otm1": "missing_or_invalid_exit",
+     "otm3": "missing_or_invalid_exit",
+     "otm5": "missing_or_invalid_exit"
+    },
+    "option_rows": {
+     "2025-08-04": 46,
+     "2025-08-05": 44,
+     "2025-08-06": 46,
+     "2025-08-08": 45,
+     "2025-08-12": 46
+    },
+    "otm": {
+     "ask": 46.6,
+     "bid": 41.2,
+     "dte": 45,
+     "dte_bucket": "31_45",
+     "expiration": "2025-09-19",
+     "side": "call",
+     "spread": 0.12301,
+     "spread_pct": 0.12301,
+     "strategy_version": "v3_integrity_7_45",
+     "strike": 870.0
+    },
+    "quote_source": "eod_close",
+    "selection": {
+     "atm": {
+      "near": 6,
+      "quoted": 6,
+      "rows": 44,
+      "side_dte": 44,
+      "wide": 3
+     },
+     "otm": {
+      "near": 6,
+      "quoted": 6,
+      "rows": 44,
+      "side_dte": 44,
+      "wide": 3
+     }
+    },
+    "status": "observed",
+    "stock1": -0.004001752929237101,
+    "stock3": -0.02839284066795833,
+    "stock5": -0.11365208967616935,
+    "strategy_version": "v3_integrity_7_45",
+    "ticker": "AXON",
+    "tries": 2
+   }
+  ],
+  "quote_source": "eod_close",
+  "selection": {
+   "atm": {
+    "near": 6,
+    "quoted": 6,
+    "rows": 44,
+    "side_dte": 44,
+    "wide": 3
+   },
+   "otm": {
+    "near": 6,
+    "quoted": 6,
+    "rows": 44,
+    "side_dte": 44,
+    "wide": 3
+   }
+  },
+  "status": "observed",
+  "stock1": -0.004001752929237101,
+  "stock3": -0.02839284066795833,
+  "stock5": -0.11365208967616935,
+  "strategy_version": "v3_integrity_7_45",
+  "ticker": "AXON",
+  "tries": 3
+ },
+ "0001104659-22-034146": {
+  "complete": true,
+  "entry": 16.94,
+  "execution_mode": "eod_proxy",
+  "market1": -0.011920585226761427,
+  "market3": -0.06381581447214135,
+  "market5": 0.051470099992373175,
+  "missing_reason": {
+   "market": "unknown cap"
+  },
+  "quote_source": "eod_close",
+  "selection": {
+   "atm": {
+    "missing_reason": "empty_entry_chain"
+   },
+   "otm": {
+    "missing_reason": "empty_entry_chain"
+   }
+  },
+  "status": "unknown cap",
+  "stock1": 0.0005903187721367775,
+  "stock3": -0.04368358913813475,
+  "stock5": 0.0702479338842974,
+  "strategy_version": "v3_integrity_7_45",
+  "ticker": "BRCC",
+  "tries": 1
+ },
+ "0001104659-22-113967": {
+  "complete": true,
+  "entry": 5.21,
+  "execution_mode": "eod_proxy",
+  "market1": -0.035506386803962786,
+  "market3": -0.06800955900790828,
+  "market5": -0.10029410302457564,
+  "missing_reason": {
+   "market": "unknown cap"
+  },
+  "quote_source": "eod_close",
+  "selection": {
+   "atm": {
+    "missing_reason": "empty_entry_chain"
+   },
+   "otm": {
+    "missing_reason": "empty_entry_chain"
+   }
+  },
+  "status": "unknown cap",
+  "stock1": -0.021113243761996192,
+  "stock3": -0.03838771593090218,
+  "stock5": -0.03646833013435713,
+  "strategy_version": "v3_integrity_7_45",
+  "ticker": "CMPO",
+  "tries": 1
+ },
+ "0001124140-23-000088": {
+  "cap": 11475861571.04,
+  "complete": false,
+  "entry": 62.46,
+  "execution_mode": "eod_proxy",
+  "market1": 0.06388331451620144,
+  "market3": 0.03114557900583148,
+  "market5": -0.052299048510556334,
+  "missing_reason": {
+   "options": "quote_error"
+  },
+  "prior_attempts": [
+   {
+    "cap": 11475861571.04,
+    "complete": false,
+    "coverage": "date_absent",
+    "entry": 62.46,
+    "execution_mode": "eod_proxy",
+    "market1": 0.06388331451620144,
+    "market3": 0.03114557900583148,
+    "market5": -0.052299048510556334,
+    "missing_reason": {
+     "atm": "empty_entry_chain",
+     "otm": "empty_entry_chain"
+    },
+    "option_rows": {},
+    "quote_source": "eod_close",
+    "selection": {
+     "atm": {
+      "missing_reason": "empty_entry_chain"
+     },
+     "otm": {
+      "missing_reason": "empty_entry_chain"
+     }
+    },
+    "status": "observed",
+    "stock1": 0.07300672430355415,
+    "stock3": 0.04546910022414341,
+    "stock5": -0.04514889529298749,
+    "strategy_version": "v3_integrity_7_45",
+    "ticker": "EXAS",
+    "tries": 1
+   },
+   {
+    "cap": 11475861571.04,
+    "complete": false,
+    "coverage": "date_absent",
+    "entry": 62.46,
+    "execution_mode": "eod_proxy",
+    "market1": 0.06388331451620144,
+    "market3": 0.03114557900583148,
+    "market5": -0.052299048510556334,
+    "missing_reason": {
+     "atm": "empty_entry_chain",
+     "otm": "empty_entry_chain"
+    },
+    "option_rows": {},
+    "quote_source": "eod_close",
+    "selection": {
+     "atm": {
+      "missing_reason": "empty_entry_chain"
+     },
+     "otm": {
+      "missing_reason": "empty_entry_chain"
+     }
+    },
+    "status": "observed",
+    "stock1": 0.07300672430355415,
+    "stock3": 0.04546910022414341,
+    "stock5": -0.04514889529298749,
+    "strategy_version": "v3_integrity_7_45",
+    "ticker": "EXAS",
+    "tries": 2
+   }
+  ],
+  "quote_error": "TimeoutError",
+  "quote_source": "eod_close",
+  "status": "observed",
+  "stock1": 0.07300672430355415,
+  "stock3": 0.04546910022414341,
+  "stock5": -0.04514889529298749,
+  "strategy_version": "v3_integrity_7_45",
+  "ticker": "EXAS",
+  "tries": 3
+ },
+ "0001125376-22-000141": {
+  "cap": 4981067361.27,
+  "complete": false,
+  "coverage": "date_absent",
+  "entry": 86.51,
+  "execution_mode": "eod_proxy",
+  "market1": 0.016089056856407602,
+  "market3": 0.04792947354960897,
+  "market5": 0.07839785920629805,
+  "missing_reason": {
+   "atm": "empty_entry_chain",
+   "otm": "empty_entry_chain"
+  },
+  "option_rows": {
+   "2022-10-26": 11,
+   "2022-10-28": 11
+  },
+  "prior_attempts": [
+   {
+    "cap": 4981067361.27,
+    "complete": false,
+    "coverage": "date_absent",
+    "entry": 86.51,
+    "execution_mode": "eod_proxy",
+    "market1": 0.016089056856407602,
+    "market3": 0.04792947354960897,
+    "market5": 0.07839785920629805,
+    "missing_reason": {
+     "atm": "empty_entry_chain",
+     "otm": "empty_entry_chain"
+    },
+    "option_rows": {
+     "2022-10-26": 11,
+     "2022-10-28": 11
+    },
+    "quote_source": "eod_close",
+    "selection": {
+     "atm": {
+      "missing_reason": "empty_entry_chain"
+     },
+     "otm": {
+      "missing_reason": "empty_entry_chain"
+     }
+    },
+    "status": "observed",
+    "stock1": 0.039879782684082654,
+    "stock3": 0.059877470812622624,
+    "stock5": 0.054791353600739834,
+    "strategy_version": "v3_integrity_7_45",
+    "ticker": "ENSG",
+    "tries": 1
+   }
+  ],
+  "quote_source": "eod_close",
+  "selection": {
+   "atm": {
+    "missing_reason": "empty_entry_chain"
+   },
+   "otm": {
+    "missing_reason": "empty_entry_chain"
+   }
+  },
+  "status": "observed",
+  "stock1": 0.039879782684082654,
+  "stock3": 0.059877470812622624,
+  "stock5": 0.054791353600739834,
+  "strategy_version": "v3_integrity_7_45",
+  "ticker": "ENSG",
+  "tries": 2
+ },
+ "0001130310-25-000124": {
+  "atm": {
+   "ask": 0.7,
+   "bid": 0.65,
+   "dte": 17,
+   "dte_bucket": "15_30",
+   "expiration": "2025-10-17",
+   "side": "call",
+   "spread": 0.07407,
+   "spread_pct": 0.07407,
+   "strategy_version": "v3_integrity_7_45",
+   "strike": 39.0
+  },
+  "atm1": -0.5185714285714286,
+  "atm3": -0.23285714285714276,
+  "atm5": 0.12428571428571443,
+  "cap": 25546602676.140003,
+  "complete": true,
+  "coverage": "entry_rows",
+  "entry": 38.8,
+  "execution_mode": "eod_proxy",
+  "market1": -0.019644600867911977,
+  "market3": -0.0030019285212226077,
+  "market5": 0.011823891750256221,
+  "missing_reason": {},
+  "option_rows": {
+   "2025-09-29": 17,
+   "2025-09-30": 17,
+   "2025-10-01": 17,
+   "2025-10-03": 17,
+   "2025-10-07": 16
+  },
+  "otm": {
+   "ask": 0.7,
+   "bid": 0.65,
+   "dte": 17,
+   "dte_bucket": "15_30",
+   "expiration": "2025-10-17",
+   "side": "call",
+   "spread": 0.07407,
+   "spread_pct": 0.07407,
+   "strategy_version": "v3_integrity_7_45",
+   "strike": 39.0
+  },
+  "otm1": -0.5185714285714286,
+  "otm3": -0.23285714285714276,
+  "otm5": 0.12428571428571443,
+  "quote_source": "eod_close",
+  "selection": {
+   "atm": {
+    "near": 2,
+    "quoted": 2,
+    "rows": 17,
+    "side_dte": 17
+   },
+   "otm": {
+    "near": 2,
+    "quoted": 2,
+    "rows": 17,
+    "side_dte": 17,
+    "wide": 1
+   }
+  },
+  "status": "observed",
+  "stock1": -0.016237113402061687,
+  "stock3": 0.001546391752577314,
+  "stock5": 0.01623711340206202,
+  "strategy_version": "v3_integrity_7_45",
+  "ticker": "CNP",
+  "tries": 1
+ },
+ "0001140361-24-034917": {
+  "cap": 18029903767.2,
+  "complete": false,
+  "entry": 278.36,
+  "execution_mode": "eod_proxy",
+  "market1": 0.040493769383186606,
+  "market3": 0.0400716559303369,
+  "market5": 0.055027587178635096,
+  "missing_reason": {
+   "options": "quote_error"
+  },
+  "prior_attempts": [
+   {
+    "cap": 18029903767.2,
+    "complete": false,
+    "coverage": "probe_error_TimeoutError",
+    "entry": 278.36,
+    "execution_mode": "eod_proxy",
+    "market1": 0.040493769383186606,
+    "market3": 0.0400716559303369,
+    "market5": 0.055027587178635096,
+    "missing_reason": {
+     "atm": "empty_entry_chain",
+     "otm": "empty_entry_chain"
+    },
+    "option_rows": {},
+    "quote_source": "eod_close",
+    "selection": {
+     "atm": {
+      "missing_reason": "empty_entry_chain"
+     },
+     "otm": {
+      "missing_reason": "empty_entry_chain"
+     }
+    },
+    "status": "observed",
+    "stock1": 0.026332806437706413,
+    "stock3": -0.020620778847535548,
+    "stock5": -0.003340997269722701,
+    "strategy_version": "v3_integrity_7_45",
+    "ticker": "ESS",
+    "tries": 1
+   }
+  ],
+  "quote_error": "TimeoutError",
+  "quote_source": "eod_close",
+  "status": "observed",
+  "stock1": 0.026332806437706413,
+  "stock3": -0.020620778847535548,
+  "stock5": -0.003340997269722701,
+  "strategy_version": "v3_integrity_7_45",
+  "ticker": "ESS",
+  "tries": 2
+ },
+ "0001157523-22-001688": {
+  "cap": 289772667.0,
+  "complete": true,
+  "entry": 23.75,
+  "execution_mode": "eod_proxy",
+  "missing_reason": {
+   "market": "below cap"
+  },
+  "quote_source": "eod_close",
+  "status": "below cap",
+  "strategy_version": "v3_integrity_7_45",
+  "ticker": "BBW",
+  "tries": 1
+ },
+ "0001193125-26-212023": {
+  "cap": 9326215683.2,
+  "complete": false,
+  "coverage": "entry_rows",
+  "entry": 51.71,
+  "execution_mode": "eod_proxy",
+  "market1": -0.027997959075924395,
+  "market3": -0.008292149387349013,
+  "market5": -0.04774049436549621,
+  "missing_reason": {
+   "atm": "no_close_strike",
+   "otm": "no_close_strike"
+  },
+  "option_rows": {
+   "2026-05-07": 14,
+   "2026-05-08": 14,
+   "2026-05-11": 14,
+   "2026-05-15": 7
+  },
+  "quote_source": "eod_close",
+  "selection": {
+   "atm": {
+    "missing_reason": "no_close_strike",
+    "rows": 14,
+    "side_dte": 14
+   },
+   "otm": {
+    "missing_reason": "no_close_strike",
+    "rows": 14,
+    "side_dte": 14
+   }
+  },
+  "status": "observed",
+  "stock1": -0.02572036356604135,
+  "stock3": -0.0019338619222587505,
+  "stock5": -0.04563914136530656,
+  "strategy_version": "v3_integrity_7_45",
+  "ticker": "AHR",
+  "tries": 1
+ },
+ "0001213900-25-108788": {
+  "cap": 63125389.830000006,
+  "complete": true,
+  "entry": 2.37,
+  "execution_mode": "eod_proxy",
+  "missing_reason": {
+   "market": "below cap"
+  },
+  "quote_source": "eod_close",
+  "status": "below cap",
+  "strategy_version": "v3_integrity_7_45",
+  "ticker": "PODC",
+  "tries": 1
+ },
+ "0001393883-22-000091": {
+  "execution_mode": "eod_proxy",
+  "missing_reason": {
+   "market": "request_error"
+  },
+  "quote_source": "eod_close",
+  "request_error": "TimeoutError",
+  "strategy_version": "v3_integrity_7_45",
+  "tries": 1
+ },
+ "0001459839-23-000058": {
+  "cap": 790675464.0,
+  "complete": false,
+  "entry": 24.22,
+  "execution_mode": "eod_proxy",
+  "market1": 0.008928395558803981,
+  "market3": -0.09477806682504464,
+  "market5": -0.1050910699884493,
+  "missing_reason": {
+   "options": "quote_error"
+  },
+  "quote_error": "TimeoutError",
+  "quote_source": "eod_close",
+  "status": "observed",
+  "stock1": 0.002064409578860449,
+  "stock3": -0.09042113955408748,
+  "stock5": -0.10487200660611062,
+  "strategy_version": "v3_integrity_7_45",
+  "ticker": "SIBN",
+  "tries": 1
+ },
+ "0001564590-22-004009": {
+  "cap": 2450249219.0,
+  "complete": false,
+  "entry": 43.61,
+  "execution_mode": "eod_proxy",
+  "market1": -0.04176065833675158,
+  "market3": -0.015114425532732234,
+  "market5": -0.002601229306815167,
+  "missing_reason": {
+   "options": "quote_error"
+  },
+  "quote_error": "TimeoutError",
+  "quote_source": "eod_close",
+  "status": "observed",
+  "stock1": -0.04998853473973863,
+  "stock3": -0.01972024764962166,
+  "stock5": 0.015822059160742863,
+  "strategy_version": "v3_integrity_7_45",
+  "ticker": "CRNC",
+  "tries": 1
+ }
+}

@@ -1,0 +1,681 @@
+{
+ "0000025445-26-000032": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "CXT",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/25445/000002544526000032/cxt-20260805.htm",
+  "ticker": "CXT"
+ },
+ "0000104169-22-000077": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "WMT",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/104169/000010416922000077/wmt-20221115.htm",
+  "ticker": "WMT"
+ },
+ "0000731766-25-000301": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "UNH",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/731766/000073176625000301/unh-20251028.htm",
+  "ticker": "UNH"
+ },
+ "0000833444-25-000009": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "JCI",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/833444/000083344425000009/jci-20250205.htm",
+  "ticker": "JCI"
+ },
+ "0000888491-22-000003": {
+  "exclusion": "undated_issuance",
+  "freshness": [
+   "undated_issuance"
+  ],
+  "original_ticker": "OHI",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/888491/000088849122000003/ohi-20220202x8k.htm",
+  "ticker": "OHI"
+ },
+ "0000912242-24-000128": {
+  "exclusion": "previously_disclosed",
+  "freshness": [
+   "previously_disclosed"
+  ],
+  "original_ticker": "MAC",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/912242/000091224224000128/mac-20241106.htm",
+  "ticker": "MAC"
+ },
+ "0000947871-24-000984": {
+  "exclusion": "undated_issuance",
+  "freshness": [
+   "undated_issuance"
+  ],
+  "original_ticker": "CHEF",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1517175/000094787124000984/ss4207263_8k.htm",
+  "ticker": "CHEF"
+ },
+ "0000950170-23-034714": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "WU",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1365135/000095017023034714/wu-20230726.htm",
+  "ticker": "WU"
+ },
+ "0000950170-23-039107": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "MTW",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/61986/000095017023039107/mtw-20230807.htm",
+  "ticker": "MTW"
+ },
+ "0000950170-24-119022": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "ATEC",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1350653/000095017024119022/atec-20241029.htm",
+  "ticker": "ATEC"
+ },
+ "0000950170-24-123418": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "TBCH",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1493761/000095017024123418/hear-20241107.htm",
+  "ticker": "HEAR"
+ },
+ "0000950170-25-065813": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "ONT",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1643615/000095017025065813/meg-20250507.htm",
+  "ticker": "MEG"
+ },
+ "0000950170-25-100873": {
+  "exclusion": "undated_issuance",
+  "freshness": [
+   "undated_issuance"
+  ],
+  "original_ticker": "SRBK",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1951276/000095017025100873/srbk-20250731.htm",
+  "ticker": "SRBK"
+ },
+ "0001023024-23-000041": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "ANIP",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1023024/000102302423000041/ani-20231108.htm",
+  "ticker": "ANIP"
+ },
+ "0001032975-24-000072": {
+  "exclusion": "no_unique_stock_symbol",
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "LOGI",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1032975/000103297524000072/logi-20241021.htm",
+  "ticker": null
+ },
+ "0001037868-22-000042": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "AME",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1037868/000103786822000042/ame-20220802.htm",
+  "ticker": "AME"
+ },
+ "0001037868-25-000075": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "AME",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1037868/000103786825000075/ame-20251030.htm",
+  "ticker": "AME"
+ },
+ "0001037868-26-000141": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "AME",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1037868/000103786826000141/ame-20260430.htm",
+  "ticker": "AME"
+ },
+ "0001062993-22-007699": {
+  "exclusion": "no_unique_stock_symbol",
+  "freshness": [
+   "no_stale_cue",
+   "no_stale_cue",
+   "no_stale_cue"
+  ],
+  "original_ticker": null,
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1424404/000106299322007699/form8k.htm",
+  "ticker": null
+ },
+ "0001062993-25-004772": {
+  "exclusion": "stale_date",
+  "freshness": [
+   "stale_date"
+  ],
+  "original_ticker": null,
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1853962/000106299325004772/form8k.htm",
+  "ticker": "IAUX"
+ },
+ "0001069183-25-000176": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "AXON",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1069183/000106918325000176/axon-20250804.htm",
+  "ticker": "AXON"
+ },
+ "0001104659-22-011158": {
+  "audit_error": "ValueError",
+  "exclusion": "audit_error",
+  "tries": 3
+ },
+ "0001104659-22-028709": {
+  "exclusion": "undated_issuance",
+  "freshness": [
+   "undated_issuance"
+  ],
+  "original_ticker": null,
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1487428/000110465922028709/tm228059d1_8k.htm",
+  "ticker": "HRZN"
+ },
+ "0001104659-22-034146": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "BRCC",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1891101/000110465922034146/tm228795d1_8k.htm",
+  "ticker": "BRCC"
+ },
+ "0001104659-22-113967": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "GPGI",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1823144/000110465922113967/tm2229462d1_8k.htm",
+  "ticker": "CMPO"
+ },
+ "0001104659-24-010183": {
+  "exclusion": "stale_date",
+  "freshness": [
+   "stale_date"
+  ],
+  "original_ticker": null,
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1822145/000110465924010183/tm244871d1_8k.htm",
+  "ticker": "PRST"
+ },
+ "0001104659-24-030518": {
+  "exclusion": "stale_date",
+  "freshness": [
+   "stale_date"
+  ],
+  "original_ticker": null,
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1822145/000110465924030518/tm246736d5_8k.htm",
+  "ticker": "PRST"
+ },
+ "0001104659-24-131385": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "AAOI",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1158114/000110465924131385/tm2431223d10_8k.htm",
+  "ticker": "AAOI"
+ },
+ "0001104659-25-036553": {
+  "exclusion": "undated_issuance",
+  "freshness": [
+   "undated_issuance"
+  ],
+  "original_ticker": "GPN",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1123360/000110465925036553/tm2512754d1_8k.htm",
+  "ticker": "GPN"
+ },
+ "0001124140-23-000088": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": null,
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1124140/000112414023000088/exas-20231031.htm",
+  "ticker": "EXAS"
+ },
+ "0001125376-22-000141": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "ENSG",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1125376/000112537622000141/ensg-20221026.htm",
+  "ticker": "ENSG"
+ },
+ "0001130310-25-000124": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "CNP",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1130310/000113031025000124/cnp-20250929.htm",
+  "ticker": "CNP"
+ },
+ "0001140361-24-034917": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "ESS",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/920522/000114036124034917/ef20033063_8k.htm",
+  "ticker": "ESS"
+ },
+ "0001157523-22-001688": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "BBW",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1113809/000115752322001688/a52988975.htm",
+  "ticker": "BBW"
+ },
+ "0001171843-23-005150": {
+  "exclusion": "undated_issuance",
+  "freshness": [
+   "undated_issuance",
+   "undated_issuance",
+   "undated_issuance"
+  ],
+  "original_ticker": null,
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1504619/000117184323005150/f8k_080923.htm",
+  "ticker": "PFLT"
+ },
+ "0001171843-23-006818": {
+  "exclusion": "undated_issuance",
+  "freshness": [
+   "undated_issuance"
+  ],
+  "original_ticker": "CRVS",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1626971/000117184323006818/f8k_110723.htm",
+  "ticker": "CRVS"
+ },
+ "0001193125-22-059862": {
+  "exclusion": "stale_date",
+  "freshness": [
+   "stale_date"
+  ],
+  "original_ticker": null,
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1567514/000119312522059862/d285345d8k.htm",
+  "ticker": "ITCI"
+ },
+ "0001193125-23-111903": {
+  "exclusion": "undated_issuance",
+  "freshness": [
+   "undated_issuance"
+  ],
+  "original_ticker": "VNCE",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1579157/000119312523111903/d492438d8k.htm",
+  "ticker": "VNCE"
+ },
+ "0001193125-23-181336": {
+  "exclusion": "stale_date",
+  "freshness": [
+   "stale_date",
+   "stale_date"
+  ],
+  "original_ticker": null,
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1718108/000119312523181336/d490621d8k.htm",
+  "ticker": "SURF"
+ },
+ "0001193125-23-273650": {
+  "exclusion": "stale_date",
+  "freshness": [
+   "stale_date"
+  ],
+  "original_ticker": null,
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1850262/000119312523273650/d580587d8k.htm",
+  "ticker": "INTE"
+ },
+ "0001193125-26-212023": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "AHR",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1632970/000119312526212023/d146383d8k.htm",
+  "ticker": "AHR"
+ },
+ "0001213900-23-025560": {
+  "exclusion": "undated_issuance",
+  "freshness": [
+   "undated_issuance"
+  ],
+  "original_ticker": null,
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1812360/000121390023025560/ea176254-8k_foxotech.htm",
+  "ticker": "FOXO"
+ },
+ "0001213900-25-072065": {
+  "exclusion": "undated_issuance",
+  "freshness": [
+   "undated_issuance"
+  ],
+  "original_ticker": "FRMM",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1690080/000121390025072065/ea0251165-8k_180life.htm",
+  "ticker": "ATNF"
+ },
+ "0001213900-25-108788": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "PODC",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1940177/000121390025108788/ea0264989-8k_podcast.htm",
+  "ticker": "PODC"
+ },
+ "0001213900-26-040493": {
+  "exclusion": "previously_disclosed",
+  "freshness": [
+   "previously_disclosed"
+  ],
+  "original_ticker": "REBN",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1707910/000121390026040493/ea0285264-8k_reborn.htm",
+  "ticker": "REBN"
+ },
+ "0001213900-26-074962": {
+  "exclusion": "stale_date",
+  "freshness": [
+   "stale_date",
+   "no_stale_cue"
+  ],
+  "original_ticker": "YHC",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1843165/000121390026074962/ea0296975-8k_lqrhouse.htm",
+  "ticker": "YHC"
+ },
+ "0001214659-25-010884": {
+  "exclusion": "non_cash_exchange",
+  "freshness": [
+   "non_cash_exchange",
+   "non_cash_exchange"
+  ],
+  "original_ticker": null,
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/896493/000121465925010884/o7242538k.htm",
+  "ticker": "GPUS"
+ },
+ "0001280784-25-000008": {
+  "exclusion": "undated_issuance",
+  "freshness": [
+   "undated_issuance",
+   "undated_issuance"
+  ],
+  "original_ticker": null,
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1280784/000128078425000008/htgc-20250211.htm",
+  "ticker": "HTGC"
+ },
+ "0001321655-26-000039": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "PLTR",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000039/pltr-20260803.htm",
+  "ticker": "PLTR"
+ },
+ "0001321741-25-000023": {
+  "exclusion": "undated_issuance",
+  "freshness": [
+   "undated_issuance"
+  ],
+  "original_ticker": null,
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1321741/000132174125000023/gain-20251104.htm",
+  "ticker": "GAIN"
+ },
+ "0001393883-22-000091": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "DHX",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1393883/000139388322000091/dhx-20220908.htm",
+  "ticker": "DHX"
+ },
+ "0001408075-23-000017": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "GPK",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1408075/000140807523000017/gpk-20230502.htm",
+  "ticker": "GPK"
+ },
+ "0001437071-24-000013": {
+  "exclusion": "previously_disclosed",
+  "freshness": [
+   "previously_disclosed"
+  ],
+  "original_ticker": null,
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1437071/000143707124000013/ivr-20240507.htm",
+  "ticker": "IVR"
+ },
+ "0001437749-25-027719": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "AMIX",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1617867/000143774925027719/amix20250825_8k.htm",
+  "ticker": "AMIX"
+ },
+ "0001438133-24-000176": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "TNDM",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1438133/000143813324000176/tndm-20240801.htm",
+  "ticker": "TNDM"
+ },
+ "0001459839-23-000058": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "SIBN",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1459839/000145983923000058/sibn-20230501.htm",
+  "ticker": "SIBN"
+ },
+ "0001459839-25-000094": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "SIBN",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1459839/000145983925000094/sibn-20251106.htm",
+  "ticker": "SIBN"
+ },
+ "0001503802-26-000011": {
+  "exclusion": "stale_date",
+  "freshness": [
+   "stale_date"
+  ],
+  "original_ticker": "KPTIQ",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1503802/000150380226000011/kpti-20260327.htm",
+  "ticker": "KPTI"
+ },
+ "0001528287-25-000021": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "NPCE",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1528287/000152828725000021/npce-20250812.htm",
+  "ticker": "NPCE"
+ },
+ "0001558370-24-013100": {
+  "exclusion": "non_cash_exchange",
+  "freshness": [
+   "non_cash_exchange"
+  ],
+  "original_ticker": "HUT",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1964789/000155837024013100/hut-20240927x8k.htm",
+  "ticker": "HUT"
+ },
+ "0001564590-22-004009": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "CRNC",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1768267/000156459022004009/crnc-8k_20220207.htm",
+  "ticker": "CRNC"
+ },
+ "0001575705-22-000041": {
+  "exclusion": "no_unique_stock_symbol",
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": null,
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1070050/000157570522000041/apcx_8k.htm",
+  "ticker": null
+ },
+ "0001628280-22-027589": {
+  "exclusion": "previously_disclosed",
+  "freshness": [
+   "previously_disclosed"
+  ],
+  "original_ticker": null,
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1597313/000162828022027589/vray-20221101.htm",
+  "ticker": "VRAY"
+ },
+ "0001628280-24-033307": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "CR",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1944013/000162828024033307/cr-20240729.htm",
+  "ticker": "CR"
+ },
+ "0001628280-25-046762": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "HURN",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1289848/000162828025046762/hurn-20251028.htm",
+  "ticker": "HURN"
+ },
+ "0001628280-26-005789": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "MITK",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/807863/000162828026005789/mitk-20260205.htm",
+  "ticker": "MITK"
+ },
+ "0001628280-26-014716": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": null,
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1847590/000162828026014716/bwmn-20260304.htm",
+  "ticker": "BWMN"
+ },
+ "0001628280-26-050622": {
+  "exclusion": "previously_disclosed",
+  "freshness": [
+   "previously_disclosed"
+  ],
+  "original_ticker": null,
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1590364/000162828026050622/ftai-20260729.htm",
+  "ticker": "FTAI"
+ },
+ "0001663577-26-000311": {
+  "exclusion": "stale_date",
+  "freshness": [
+   "stale_date"
+  ],
+  "original_ticker": "SWRD",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000311/swrd_8k092326.htm",
+  "ticker": null
+ },
+ "0001764013-22-000139": {
+  "exclusion": "stale_date",
+  "freshness": [
+   "stale_date"
+  ],
+  "original_ticker": "IMVT",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1764013/000176401322000139/imvt-20221104.htm",
+  "ticker": "IMVT"
+ },
+ "0001773751-24-000337": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": "HIMS",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1773751/000177375124000337/hims-20241104.htm",
+  "ticker": "HIMS"
+ },
+ "0001859919-26-000027": {
+  "exclusion": "undated_issuance",
+  "freshness": [
+   "undated_issuance"
+  ],
+  "original_ticker": null,
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1859919/000185991926000027/bdc-20260323.htm",
+  "ticker": null
+ },
+ "0001883085-25-000166": {
+  "exclusion": null,
+  "freshness": [
+   "no_stale_cue"
+  ],
+  "original_ticker": null,
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1883085/000188308525000166/pgy-20250807.htm",
+  "ticker": "PGY"
+ },
+ "0001928446-23-000033": {
+  "exclusion": "non_cash_exchange",
+  "freshness": [
+   "non_cash_exchange"
+  ],
+  "original_ticker": "GRNT",
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1928446/000192844623000033/grnt-20230810.htm",
+  "ticker": "GRNT"
+ },
+ "0001976927-25-000020": {
+  "exclusion": "stale_date",
+  "freshness": [
+   "stale_date"
+  ],
+  "original_ticker": null,
+  "symbol_source": "https://www.sec.gov/Archives/edgar/data/1976927/000197692725000020/incref-20250602.htm",
+  "ticker": null
+ }
+}

@@ -1,0 +1,743 @@
+{
+ "0000025445-26-000032": {
+  "days": {
+   "-1": "2026-08-05",
+   "0": "2026-08-06",
+   "1": "2026-08-07",
+   "3": "2026-08-11",
+   "5": "2026-08-13"
+  },
+  "group": "guidance_text bullish",
+  "period": "holdout",
+  "reason": "eligible",
+  "ticker": "CXT"
+ },
+ "0000104169-22-000077": {
+  "days": {
+   "-1": "2022-11-14",
+   "0": "2022-11-15",
+   "1": "2022-11-16",
+   "3": "2022-11-18",
+   "5": "2022-11-22"
+  },
+  "group": "guidance_text bullish",
+  "period": "discovery",
+  "reason": "eligible",
+  "ticker": "WMT"
+ },
+ "0000731766-25-000301": {
+  "days": {
+   "-1": "2025-10-27",
+   "0": "2025-10-28",
+   "1": "2025-10-29",
+   "3": "2025-10-31",
+   "5": "2025-11-04"
+  },
+  "group": "guidance_text bullish",
+  "period": "validation",
+  "reason": "eligible",
+  "ticker": "UNH"
+ },
+ "0000833444-25-000009": {
+  "days": {
+   "-1": "2025-02-04",
+   "0": "2025-02-05",
+   "1": "2025-02-06",
+   "3": "2025-02-10",
+   "5": "2025-02-12"
+  },
+  "group": "guidance_text bullish",
+  "period": "validation",
+  "reason": "eligible",
+  "ticker": "JCI"
+ },
+ "0000888491-22-000003": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "undated_issuance",
+  "ticker": "OHI"
+ },
+ "0000912242-24-000128": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "previously_disclosed",
+  "ticker": "MAC"
+ },
+ "0000947871-24-000984": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "undated_issuance",
+  "ticker": "CHEF"
+ },
+ "0000950170-23-034714": {
+  "days": {
+   "-1": "2023-07-26",
+   "0": "2023-07-27",
+   "1": "2023-07-28",
+   "3": "2023-08-01",
+   "5": "2023-08-03"
+  },
+  "group": "guidance_text bullish",
+  "period": "discovery",
+  "reason": "eligible",
+  "ticker": "WU"
+ },
+ "0000950170-23-039107": {
+  "days": {
+   "-1": "2023-08-07",
+   "0": "2023-08-08",
+   "1": "2023-08-09",
+   "3": "2023-08-11",
+   "5": "2023-08-15"
+  },
+  "group": "guidance_text bullish",
+  "period": "discovery",
+  "reason": "eligible",
+  "ticker": "MTW"
+ },
+ "0000950170-24-119022": {
+  "days": {
+   "-1": "2024-10-30",
+   "0": "2024-10-31",
+   "1": "2024-11-01",
+   "3": "2024-11-05",
+   "5": "2024-11-07"
+  },
+  "group": "guidance_text bullish",
+  "period": "discovery",
+  "reason": "eligible",
+  "ticker": "ATEC"
+ },
+ "0000950170-24-123418": {
+  "days": {
+   "-1": "2024-11-07",
+   "0": "2024-11-08",
+   "1": "2024-11-11",
+   "3": "2024-11-13",
+   "5": "2024-11-15"
+  },
+  "group": "guidance_text bullish",
+  "period": "discovery",
+  "reason": "eligible",
+  "ticker": "HEAR"
+ },
+ "0000950170-25-065813": {
+  "days": {
+   "-1": "2025-05-07",
+   "0": "2025-05-08",
+   "1": "2025-05-09",
+   "3": "2025-05-13",
+   "5": "2025-05-15"
+  },
+  "group": "guidance_text bullish",
+  "period": "validation",
+  "reason": "eligible",
+  "ticker": "MEG"
+ },
+ "0000950170-25-100873": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "undated_issuance",
+  "ticker": "SRBK"
+ },
+ "0001023024-23-000041": {
+  "days": {
+   "-1": "2023-11-07",
+   "0": "2023-11-08",
+   "1": "2023-11-09",
+   "3": "2023-11-13",
+   "5": "2023-11-15"
+  },
+  "group": "guidance_text bullish",
+  "period": "discovery",
+  "reason": "eligible",
+  "ticker": "ANIP"
+ },
+ "0001032975-24-000072": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "no_unique_stock_symbol",
+  "ticker": null
+ },
+ "0001037868-22-000042": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "intraday",
+  "ticker": "AME"
+ },
+ "0001037868-25-000075": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "intraday",
+  "ticker": "AME"
+ },
+ "0001037868-26-000141": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "intraday",
+  "ticker": "AME"
+ },
+ "0001062993-22-007699": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "no_unique_stock_symbol",
+  "ticker": null
+ },
+ "0001062993-25-004772": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "stale_date",
+  "ticker": "IAUX"
+ },
+ "0001069183-25-000176": {
+  "days": {
+   "-1": "2025-08-04",
+   "0": "2025-08-05",
+   "1": "2025-08-06",
+   "3": "2025-08-08",
+   "5": "2025-08-12"
+  },
+  "group": "guidance_text bullish",
+  "period": "validation",
+  "reason": "eligible",
+  "ticker": "AXON"
+ },
+ "0001104659-22-011158": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "audit_error",
+  "ticker": null
+ },
+ "0001104659-22-028709": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "undated_issuance",
+  "ticker": "HRZN"
+ },
+ "0001104659-22-034146": {
+  "days": {
+   "-1": "2022-03-15",
+   "0": "2022-03-16",
+   "1": "2022-03-17",
+   "3": "2022-03-21",
+   "5": "2022-03-23"
+  },
+  "group": "guidance_text bullish",
+  "period": "discovery",
+  "reason": "eligible",
+  "ticker": "BRCC"
+ },
+ "0001104659-22-113967": {
+  "days": {
+   "-1": "2022-11-02",
+   "0": "2022-11-03",
+   "1": "2022-11-04",
+   "3": "2022-11-08",
+   "5": "2022-11-10"
+  },
+  "group": "guidance_text bullish",
+  "period": "discovery",
+  "reason": "eligible",
+  "ticker": "CMPO"
+ },
+ "0001104659-24-010183": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "stale_date",
+  "ticker": "PRST"
+ },
+ "0001104659-24-030518": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "stale_date",
+  "ticker": "PRST"
+ },
+ "0001104659-24-131385": {
+  "days": {
+   "-1": "2024-12-23",
+   "0": "2024-12-24",
+   "1": "2024-12-26",
+   "3": "2024-12-30",
+   "5": "2025-01-02"
+  },
+  "group": "shares bearish",
+  "period": "discovery",
+  "reason": "period boundary",
+  "ticker": "AAOI"
+ },
+ "0001104659-25-036553": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "undated_issuance",
+  "ticker": "GPN"
+ },
+ "0001124140-23-000088": {
+  "days": {
+   "-1": "2023-11-01",
+   "0": "2023-11-02",
+   "1": "2023-11-03",
+   "3": "2023-11-07",
+   "5": "2023-11-09"
+  },
+  "group": "guidance_text bullish",
+  "period": "discovery",
+  "reason": "eligible",
+  "ticker": "EXAS"
+ },
+ "0001125376-22-000141": {
+  "days": {
+   "-1": "2022-10-26",
+   "0": "2022-10-27",
+   "1": "2022-10-28",
+   "3": "2022-11-01",
+   "5": "2022-11-03"
+  },
+  "group": "guidance_text bullish",
+  "period": "discovery",
+  "reason": "eligible",
+  "ticker": "ENSG"
+ },
+ "0001130310-25-000124": {
+  "days": {
+   "-1": "2025-09-29",
+   "0": "2025-09-30",
+   "1": "2025-10-01",
+   "3": "2025-10-03",
+   "5": "2025-10-07"
+  },
+  "group": "guidance_text bullish",
+  "period": "validation",
+  "reason": "eligible",
+  "ticker": "CNP"
+ },
+ "0001140361-24-034917": {
+  "days": {
+   "-1": "2024-07-30",
+   "0": "2024-07-31",
+   "1": "2024-08-01",
+   "3": "2024-08-05",
+   "5": "2024-08-07"
+  },
+  "group": "guidance_text bullish",
+  "period": "discovery",
+  "reason": "eligible",
+  "ticker": "ESS"
+ },
+ "0001157523-22-001688": {
+  "days": {
+   "-1": "2022-11-29",
+   "0": "2022-11-30",
+   "1": "2022-12-01",
+   "3": "2022-12-05",
+   "5": "2022-12-07"
+  },
+  "group": "guidance_text bullish",
+  "period": "discovery",
+  "reason": "eligible",
+  "ticker": "BBW"
+ },
+ "0001171843-23-005150": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "undated_issuance",
+  "ticker": "PFLT"
+ },
+ "0001171843-23-006818": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "undated_issuance",
+  "ticker": "CRVS"
+ },
+ "0001193125-22-059862": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "stale_date",
+  "ticker": "ITCI"
+ },
+ "0001193125-23-111903": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "undated_issuance",
+  "ticker": "VNCE"
+ },
+ "0001193125-23-181336": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "stale_date",
+  "ticker": "SURF"
+ },
+ "0001193125-23-273650": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "stale_date",
+  "ticker": "INTE"
+ },
+ "0001193125-26-212023": {
+  "days": {
+   "-1": "2026-05-07",
+   "0": "2026-05-08",
+   "1": "2026-05-11",
+   "3": "2026-05-13",
+   "5": "2026-05-15"
+  },
+  "group": "guidance_text bullish",
+  "period": "holdout",
+  "reason": "eligible",
+  "ticker": "AHR"
+ },
+ "0001213900-23-025560": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "undated_issuance",
+  "ticker": "FOXO"
+ },
+ "0001213900-25-072065": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "undated_issuance",
+  "ticker": "ATNF"
+ },
+ "0001213900-25-108788": {
+  "days": {
+   "-1": "2025-11-11",
+   "0": "2025-11-12",
+   "1": "2025-11-13",
+   "3": "2025-11-17",
+   "5": "2025-11-19"
+  },
+  "group": "guidance_text bullish",
+  "period": "validation",
+  "reason": "eligible",
+  "ticker": "PODC"
+ },
+ "0001213900-26-040493": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "previously_disclosed",
+  "ticker": "REBN"
+ },
+ "0001213900-26-074962": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "stale_date",
+  "ticker": "YHC"
+ },
+ "0001214659-25-010884": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "non_cash_exchange",
+  "ticker": "GPUS"
+ },
+ "0001280784-25-000008": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "undated_issuance",
+  "ticker": "HTGC"
+ },
+ "0001321655-26-000039": {
+  "days": {
+   "-1": "2026-08-03",
+   "0": "2026-08-04",
+   "1": "2026-08-05",
+   "3": "2026-08-07",
+   "5": "2026-08-11"
+  },
+  "group": "guidance_text bullish",
+  "period": "holdout",
+  "reason": "eligible",
+  "ticker": "PLTR"
+ },
+ "0001321741-25-000023": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "undated_issuance",
+  "ticker": "GAIN"
+ },
+ "0001393883-22-000091": {
+  "days": {
+   "-1": "2022-09-08",
+   "0": "2022-09-09",
+   "1": "2022-09-12",
+   "3": "2022-09-14",
+   "5": "2022-09-16"
+  },
+  "group": "guidance_text bullish",
+  "period": "discovery",
+  "reason": "eligible",
+  "ticker": "DHX"
+ },
+ "0001408075-23-000017": {
+  "days": {
+   "-1": "2023-05-01",
+   "0": "2023-05-02",
+   "1": "2023-05-03",
+   "3": "2023-05-05",
+   "5": "2023-05-09"
+  },
+  "group": "guidance_text bullish",
+  "period": "discovery",
+  "reason": "eligible",
+  "ticker": "GPK"
+ },
+ "0001437071-24-000013": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "previously_disclosed",
+  "ticker": "IVR"
+ },
+ "0001437749-25-027719": {
+  "days": {
+   "-1": "2025-08-25",
+   "0": "2025-08-26",
+   "1": "2025-08-27",
+   "3": "2025-08-29",
+   "5": "2025-09-03"
+  },
+  "group": "shares bearish",
+  "period": "validation",
+  "reason": "eligible",
+  "ticker": "AMIX"
+ },
+ "0001438133-24-000176": {
+  "days": {
+   "-1": "2024-08-01",
+   "0": "2024-08-02",
+   "1": "2024-08-05",
+   "3": "2024-08-07",
+   "5": "2024-08-09"
+  },
+  "group": "guidance_text bullish",
+  "period": "discovery",
+  "reason": "eligible",
+  "ticker": "TNDM"
+ },
+ "0001459839-23-000058": {
+  "days": {
+   "-1": "2023-05-01",
+   "0": "2023-05-02",
+   "1": "2023-05-03",
+   "3": "2023-05-05",
+   "5": "2023-05-09"
+  },
+  "group": "guidance_text bullish",
+  "period": "discovery",
+  "reason": "eligible",
+  "ticker": "SIBN"
+ },
+ "0001459839-25-000094": {
+  "days": {
+   "-1": "2025-11-10",
+   "0": "2025-11-11",
+   "1": "2025-11-12",
+   "3": "2025-11-14",
+   "5": "2025-11-18"
+  },
+  "group": "guidance_text bullish",
+  "period": "validation",
+  "reason": "eligible",
+  "ticker": "SIBN"
+ },
+ "0001503802-26-000011": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "stale_date",
+  "ticker": "KPTI"
+ },
+ "0001528287-25-000021": {
+  "days": {
+   "-1": "2025-08-12",
+   "0": "2025-08-13",
+   "1": "2025-08-14",
+   "3": "2025-08-18",
+   "5": "2025-08-20"
+  },
+  "group": "guidance_text bullish",
+  "period": "validation",
+  "reason": "eligible",
+  "ticker": "NPCE"
+ },
+ "0001558370-24-013100": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "non_cash_exchange",
+  "ticker": "HUT"
+ },
+ "0001564590-22-004009": {
+  "days": {
+   "-1": "2022-02-04",
+   "0": "2022-02-07",
+   "1": "2022-02-08",
+   "3": "2022-02-10",
+   "5": "2022-02-14"
+  },
+  "group": "guidance_text bearish",
+  "period": "discovery",
+  "reason": "eligible",
+  "ticker": "CRNC"
+ },
+ "0001575705-22-000041": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "no_unique_stock_symbol",
+  "ticker": null
+ },
+ "0001628280-22-027589": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "previously_disclosed",
+  "ticker": "VRAY"
+ },
+ "0001628280-24-033307": {
+  "days": {
+   "-1": "2024-07-29",
+   "0": "2024-07-30",
+   "1": "2024-07-31",
+   "3": "2024-08-02",
+   "5": "2024-08-06"
+  },
+  "group": "guidance_text bullish",
+  "period": "discovery",
+  "reason": "eligible",
+  "ticker": "CR"
+ },
+ "0001628280-25-046762": {
+  "days": {
+   "-1": "2025-10-28",
+   "0": "2025-10-29",
+   "1": "2025-10-30",
+   "3": "2025-11-03",
+   "5": "2025-11-05"
+  },
+  "group": "guidance_text bullish",
+  "period": "validation",
+  "reason": "eligible",
+  "ticker": "HURN"
+ },
+ "0001628280-26-005789": {
+  "days": {
+   "-1": "2026-02-05",
+   "0": "2026-02-06",
+   "1": "2026-02-09",
+   "3": "2026-02-11",
+   "5": "2026-02-13"
+  },
+  "group": "guidance_text bullish",
+  "period": "holdout",
+  "reason": "eligible",
+  "ticker": "MITK"
+ },
+ "0001628280-26-014716": {
+  "days": {
+   "-1": "2026-03-04",
+   "0": "2026-03-05",
+   "1": "2026-03-06",
+   "3": "2026-03-10",
+   "5": "2026-03-12"
+  },
+  "group": "guidance_text bullish",
+  "period": "holdout",
+  "reason": "eligible",
+  "ticker": "BWMN"
+ },
+ "0001628280-26-050622": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "previously_disclosed",
+  "ticker": "FTAI"
+ },
+ "0001663577-26-000311": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "stale_date",
+  "ticker": null
+ },
+ "0001764013-22-000139": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "stale_date",
+  "ticker": "IMVT"
+ },
+ "0001773751-24-000337": {
+  "days": {
+   "-1": "2024-11-04",
+   "0": "2024-11-05",
+   "1": "2024-11-06",
+   "3": "2024-11-08",
+   "5": "2024-11-12"
+  },
+  "group": "guidance_text bullish",
+  "period": "discovery",
+  "reason": "eligible",
+  "ticker": "HIMS"
+ },
+ "0001859919-26-000027": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "undated_issuance",
+  "ticker": null
+ },
+ "0001883085-25-000166": {
+  "days": {
+   "-1": "2025-08-06",
+   "0": "2025-08-07",
+   "1": "2025-08-08",
+   "3": "2025-08-12",
+   "5": "2025-08-14"
+  },
+  "group": "guidance_text bullish",
+  "period": "validation",
+  "reason": "eligible",
+  "ticker": "PGY"
+ },
+ "0001928446-23-000033": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "non_cash_exchange",
+  "ticker": "GRNT"
+ },
+ "0001976927-25-000020": {
+  "days": null,
+  "group": null,
+  "period": null,
+  "reason": "stale_date",
+  "ticker": null
+ }
+}
