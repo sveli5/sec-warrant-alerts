@@ -1,4 +1,21 @@
 {
+ "017ace7e410abfd73ce49907bb8788bdb362fb69ab911b19bc98d08e24b57a71": {
+  "delivered": {},
+  "form": "424B3",
+  "issuer": "1114446",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-22T23:26:11.850110+00:00",
+  "published": "2026-12-22T22:11:42+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "AMUB/MLPB",
+  "url": "https://www.sec.gov/Archives/edgar/data/1114446/000183988226061244/0001839882-26-061244-index.htm",
+  "version": 1
+ },
  "02a1f893d2fcabc668a1030b217072082ee83b49583af10d658bb9b74ab16774": {
   "delivered": {},
   "form": "8-K",
@@ -16,6 +33,162 @@
   "url": "https://www.sec.gov/Archives/edgar/data/2030617/000143774926040408/0001437749-26-040408-index.htm",
   "version": 1
  },
+ "088a29a9cbffb9b079d878692d4067ec10eee6e90bd18feee23037172e42ef7e": {
+  "delivered": {
+   "financing-alerts": "2026-12-23T03:27:56.681160+00:00"
+  },
+  "form": "6-K",
+  "issuer": "1784930",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-23T03:27:56.438496+00:00",
+  "published": "2026-12-22T22:30:16+00:00",
+  "rejected": 1,
+  "rows": [
+   {
+    "analysis": "The C$403.2 million upfront purchase amount for the gold stream is offset by a simultaneous equity subscription, resulting in no net cash flow impact.",
+    "bias": "neutral",
+    "channel": "financing-alerts",
+    "event_date": "2026-12-22",
+    "evidence": "The Company does not anticipate any net cash impact to Mako in respect of the Upfront Purchase Amount or the Subscription Amount",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Mako Mining Announces C$403.2 Million Gold Stream and Back-to-Back Financing",
+    "risk": "Execution relies on mutual cross-directions and closing conditions under the definitive agreements.",
+    "score": 75,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [
+   "financing-alerts"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "MAKO",
+  "url": "https://www.sec.gov/Archives/edgar/data/1784930/000106299326006662/0001062993-26-006662-index.htm",
+  "version": 1
+ },
+ "0c15ad1de191a912a38c312d6e1611869ed4490b20daf438df652e42772580c3": {
+  "delivered": {
+   "material-events": "2026-12-23T03:27:56.152650+00:00"
+  },
+  "form": "424B3",
+  "issuer": "1835632",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-23T03:27:55.840600+00:00",
+  "published": "2026-12-22T21:26:02+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Marvell Technology and Lumentum Holdings filed a joint proxy statement/prospectus detailing special meeting dates to vote on the proposed acquisition.",
+    "bias": "mixed",
+    "channel": "material-events",
+    "event_date": "2027-02-09",
+    "evidence": "Marvell\u2019s special meeting of stockholders (the \u201cMarvell Stockholders Meeting\u201d) will be held virtually on February 9, 2027",
+    "features": {
+     "evidence_score": 0,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": true
+    },
+    "headline": "Marvell and Lumentum Set Shareholder Meetings for Proposed Merger",
+    "risk": "Merger completion is subject to regulatory approvals, financing conditions, and approval by stockholders of both companies.",
+    "score": 85,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [
+   "material-events"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "MRVL",
+  "url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926140110/0001104659-26-140110-index.htm",
+  "version": 1
+ },
+ "0c3ca5d70f9448ef7ff2b7a08e76239c6698da4544e81924a7ce76c695a644b8": {
+  "delivered": {},
+  "form": "EFFECT",
+  "issuer": "1709819",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-23T03:27:55.824670+00:00",
+  "published": "2026-12-22T05:15:15+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "SEC issued a notice of effectiveness for Form F-6 registration, which is a routine administrative filing for American Depositary Shares.",
+    "bias": "neutral",
+    "channel": "regulatory-alerts",
+    "event_date": "2026-12-21",
+    "evidence": "Effectiveness Date: December 21, 2026 9:00 A.M. Form: F-6 CIK: 0001709819 Company Name: Four Seasons Education (Cayman) Inc.",
+    "features": {
+     "evidence_score": 0,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": true
+    },
+    "headline": "Notice of Effectiveness for Four Seasons Education (Cayman) Inc.",
+    "risk": "Standard administrative filing carrying no direct fundamental or financial risk impact.",
+    "score": 20,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "FEDU",
+  "url": "https://www.sec.gov/Archives/edgar/data/1709819/999999999526003913/9999999995-26-003913-index.htm",
+  "version": 1
+ },
+ "18a20c09b3edaffa70bf57aacbf1a77b406af78af519af23b4e20dcb8a4424a3": {
+  "delivered": {},
+  "form": "8-K",
+  "issuer": "2085659",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-22T18:27:44.866677+00:00",
+  "published": "2026-12-22T18:20:18+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Disclosed financing terms and convertible note details for the upcoming business combination with EigenQ.",
+    "bias": "neutral",
+    "channel": "financing-alerts",
+    "event_date": "2026-12-22",
+    "evidence": "up to $44.45M aggregate principal of senior secured convertible notes issued at a 10% original issue discount",
+    "features": {
+     "evidence_score": 45,
+     "freshness": 30,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": false
+    },
+    "headline": "Silicon Valley Acquisition Corp. Updates Business Combination Financing",
+    "risk": "Dilution from note conversion, warrant coverage, and failure to satisfy closing conditions.",
+    "score": 60,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "SVAQ/SVAQU/SVAQW",
+  "url": "https://www.sec.gov/Archives/edgar/data/2085659/000121390026131785/0001213900-26-131785-index.htm",
+  "version": 1
+ },
  "1ac1d52b090e63bca5a7ffaafdd42a8089dcf1e29f22fb2b858a29e2dbb0a2d6": {
   "delivered": {},
   "filtered": true,
@@ -27,6 +200,60 @@
   "source": "SEC",
   "ticker": "XBP/XBPEW",
   "url": "https://www.sec.gov/Archives/edgar/data/1839530/000110465926139732/0001104659-26-139732-index.htm",
+  "version": 1
+ },
+ "1b8c3ed47311012edeb39f8e04405a7b4b2ffaa0db7bc9894c331fc5f03627a1": {
+  "delivered": {},
+  "form": "",
+  "issuer": "",
+  "metrics": [],
+  "model": "Federal Register",
+  "observed": "2026-12-22T18:27:44.555687+00:00",
+  "published": "2026-12-22T00:00:00+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "OFAC updated identifying information for a person on the Specially Designated Nationals and Blocked Persons List.",
+    "bias": "neutral",
+    "channel": "regulatory-alerts",
+    "event_date": "2026-12-22",
+    "evidence": "The U.S. Department of the Treasury's Office of Foreign Assets Control (OFAC) is publishing updates to the identifying information of one person currently included on OFAC's Specially Designated Nationals and Blocked Persons List",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Notice of OFAC Sanctions Action",
+    "risk": "Regulatory and compliance risks for entities dealing with designated individuals.",
+    "score": 30,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [],
+  "source": "Federal Register",
+  "threshold": 70,
+  "ticker": "",
+  "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26077/notice-of-ofac-sanctions-action",
+  "version": 1
+ },
+ "1fa2096c7ca7e5af5e2425a14b642fe3f077970e88308d921cb3c2a43f4365b0": {
+  "delivered": {},
+  "form": "8-K",
+  "issuer": "1782303",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-23T03:27:51.546981+00:00",
+  "published": "2026-12-22T22:17:24+00:00",
+  "rejected": 2,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "BOLD",
+  "url": "https://www.sec.gov/Archives/edgar/data/1782303/000119312526507016/0001193125-26-507016-index.htm",
   "version": 1
  },
  "20adef57320e71e4517b68a93f42c8fe0dbdb9759571db9e16febe237b4b71f0": {
@@ -60,6 +287,60 @@
   "ticker": "BHLL",
   "version": 1
  },
+ "229d67dd3d3e4452bde17b3ec5d811017ac777d9139de520670711de64acad37": {
+  "delivered": {
+   "warrant-alerts": "2026-12-22T18:27:36.185022+00:00"
+  },
+  "form": "424B5",
+  "issuer": "1944902",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-22T18:27:35.659653+00:00",
+  "published": "2026-12-22T14:15:14+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Registered offering of units comprising shares or pre-funded warrants alongside ordinary warrants, raising approx $8M gross proceeds before additional allocations.",
+    "bias": "mixed",
+    "channel": "warrant-alerts",
+    "event_date": "2026-12-21",
+    "evidence": "Up to 15,999,996 Units, and additional 15,999,996 Units (for the Additional Allocation), each consisting of one Class A Ordinary Share, or, in lieu thereof, one Pre-Funded Warrant",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Ohmyswift Ltd Unit Offering Featuring Pre-Funded and Ordinary Warrants",
+    "risk": "Potential significant dilution to existing shareholders upon warrant exercise and additional allocation offerings.",
+    "score": 75,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [
+   "warrant-alerts"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "OMSW/OMH",
+  "url": "https://www.sec.gov/Archives/edgar/data/1944902/000121390026131671/0001213900-26-131671-index.htm",
+  "version": 1
+ },
+ "24cad003c8e3f61efc994d1bea7c5c6d5d6088a59f1059e16a0c6a90d14e7c97": {
+  "delivered": {},
+  "filtered": true,
+  "form": "10-Q",
+  "observed": "2026-12-23T03:27:40.252032+00:00",
+  "published": "2026-12-22T21:04:52+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "MFDB",
+  "url": "https://www.sec.gov/Archives/edgar/data/2152813/000110465926140070/0001104659-26-140070-index.htm",
+  "version": 1
+ },
  "2760c9a2121918821387bac1c151b0957c1be86c39ac599b65376238621e5431": {
   "delivered": {},
   "observed": "2026-12-17T01:39:16.430739+00:00",
@@ -89,6 +370,43 @@
   ],
   "source": "legacy",
   "ticker": "CTSO",
+  "version": 1
+ },
+ "2e65ca0cd40ae7b86c9f349c8b1528b478b5c2a61d21324e632774bdcf932ab9": {
+  "delivered": {},
+  "form": "S-3",
+  "issuer": "1728117",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-23T03:27:51.076733+00:00",
+  "published": "2026-12-22T21:02:24+00:00",
+  "rejected": 1,
+  "rows": [
+   {
+    "analysis": "Registration statement covers resale of up to 20,855,091 shares issuable upon exercise of pre-funded and FDA approval warrants.",
+    "bias": "neutral",
+    "channel": "warrant-alerts",
+    "event_date": "2026-12-22",
+    "evidence": "This prospectus relates to the proposed resale or other disposition by the selling securityholders identified in this prospectus of up to 20,855,091 shares of our common stock",
+    "features": {
+     "evidence_score": 20,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": false
+    },
+    "headline": "Gossamer Bio Files Resale Prospectus for Common Stock Issuable Upon Warrant Exercises",
+    "risk": "Potential dilution upon the exercise of warrants and subsequent resale of underlying shares by selling securityholders.",
+    "score": 45,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "GOSS",
+  "url": "https://www.sec.gov/Archives/edgar/data/1728117/000172811726000134/0001728117-26-000134-index.htm",
   "version": 1
  },
  "2ea4889a72b31c269abae896059483619d4ddbf9e21aca12a3a0d4cfd6bb14cd": {
@@ -128,6 +446,19 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1560293/999999999526003900/9999999995-26-003900-index.htm",
   "version": 1
  },
+ "39c26de8e7e21e88f2e8ff2092a6c9c4b27d689021854ed74ab4f4e9ac43cdf4": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2026-12-22T23:25:59.394575+00:00",
+  "published": "2026-12-22T22:21:21+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "MTZ",
+  "url": "https://www.sec.gov/Archives/edgar/data/15615/000119312526507024/0001193125-26-507024-index.htm",
+  "version": 1
+ },
  "3a4713eb6acaaf242c9a064b5e4b473505b42ecf88f44703ae2441a1f3bd91b8": {
   "delivered": {},
   "form": "",
@@ -165,6 +496,43 @@
   "url": "https://www.federalregister.gov/documents/2026/12/21/2026-25960/certain-freight-rail-couplers-and-parts-thereof-from-mexico-preliminary-results-and-rescission-in",
   "version": 1
  },
+ "3ec35a29ad5fdb8a1f3c1b277999d203a1b298043d16cfedea93631d84d8d878": {
+  "delivered": {},
+  "form": "S-1",
+  "issuer": "2140859",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-22T18:27:36.232852+00:00",
+  "published": "2026-12-22T14:23:51+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Resale prospectus filed covering shares issued via PIPE, pre-merger holdings, and sponsor shares following business combination.",
+    "bias": "neutral",
+    "channel": "material-events",
+    "event_date": "",
+    "evidence": "offer and sale from time to time by the selling securityholders named in this prospectus or their permitted transferees of up to an aggregate of 36,684,278 shares of common stock",
+    "features": {
+     "evidence_score": 15,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": true
+    },
+    "headline": "Talawar Tx Files Resale Prospectus for Up to 36.68M Shares",
+    "risk": "Large volume of registered shares eligible for future resale could exert downward pressure on market price.",
+    "score": 60,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "TLWR",
+  "url": "https://www.sec.gov/Archives/edgar/data/2140859/000119312526506235/0001193125-26-506235-index.htm",
+  "version": 1
+ },
  "4b085d96386689f430eb9f29934dd9391afa3bb67f84013e676fd5115ee9eb3d": {
   "delivered": {},
   "filtered": true,
@@ -176,6 +544,43 @@
   "source": "SEC",
   "ticker": "MMA",
   "url": "https://www.sec.gov/Archives/edgar/data/1981519/000149315226057700/0001493152-26-057700-index.htm",
+  "version": 1
+ },
+ "4b18848f0482d641343276cdce5946b52704df5d999c2811bb16f5a564283da3": {
+  "delivered": {},
+  "form": "S-3",
+  "issuer": "1828673",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-22T18:27:36.206423+00:00",
+  "published": "2026-12-22T13:01:08+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Filed a universal shelf registration statement allowing for the offering of up to $100 million of various securities from time to time.",
+    "bias": "neutral",
+    "channel": "financing-alerts",
+    "event_date": "2026-12-22",
+    "evidence": "From time to time, we may offer up to $100 million aggregate dollar amount of shares of our common stock or preferred stock, debt securities, warrants",
+    "features": {
+     "evidence_score": 15,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": true
+    },
+    "headline": "HCW Biologics Files $100M Mixed Shelf Registration Statement",
+    "risk": "Future takedowns under the shelf registration may result in equity dilution or debt obligations.",
+    "score": 60,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "HCWB",
+  "url": "https://www.sec.gov/Archives/edgar/data/1828673/000149315226057782/0001493152-26-057782-index.htm",
   "version": 1
  },
  "4d59ec771d4f38c9b204f6d20c256275919ed26886c80226ef894a313154ebb9": {
@@ -253,6 +658,45 @@
   "ticker": "EGHT",
   "version": 1
  },
+ "6204254e264f2e70fcb5edbeb5e1d77c5af57df3a9a71b08907a32ac53b97e38": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2026-12-23T03:27:46.507666+00:00",
+  "published": "2026-12-22T22:16:15+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "VST",
+  "url": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126049274/0001140361-26-049274-index.htm",
+  "version": 1
+ },
+ "6a1db288c25ae0e488397573a8b889c0e9fa04252e5be7492823a7641640ea9d": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2026-12-22T23:26:01.376588+00:00",
+  "published": "2026-12-22T22:19:32+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "CEG",
+  "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000134/0001868275-26-000134-index.htm",
+  "version": 1
+ },
+ "6fc8d786c6063c8f0d4112fbe50d563b4cd8dde9804b63373c2d5aa10fb9c80c": {
+  "delivered": {},
+  "filtered": true,
+  "form": "6-K",
+  "observed": "2026-12-23T03:27:37.019660+00:00",
+  "published": "2026-12-22T22:22:25+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "EXK",
+  "url": "https://www.sec.gov/Archives/edgar/data/1277866/000106299326006661/0001062993-26-006661-index.htm",
+  "version": 1
+ },
  "796684382874669abf8a9eb64f77b2e1b7ab5792b53351f15856659080efa3d3": {
   "delivered": {
    "financing-alerts": "2026-12-22T02:28:59.303897+00:00"
@@ -292,6 +736,93 @@
   "threshold": 70,
   "ticker": "SANA",
   "url": "https://www.sec.gov/Archives/edgar/data/1770121/000119312526505312/0001193125-26-505312-index.htm",
+  "version": 1
+ },
+ "7aee0d7393f679fba3ec6a05d77fda5a89a107ef20f3bbc6f1aad39f734e22bd": {
+  "delivered": {},
+  "filtered": true,
+  "form": "6-K",
+  "observed": "2026-12-22T23:25:55.277992+00:00",
+  "published": "2026-12-22T22:27:04+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "EXK",
+  "url": "https://www.sec.gov/Archives/edgar/data/1277866/000117184326008233/0001171843-26-008233-index.htm",
+  "version": 1
+ },
+ "880e3117644682f6b19d50d0221a16d7a32257b2c10b1597c300cb8f550c0e9e": {
+  "delivered": {},
+  "form": "",
+  "issuer": "",
+  "metrics": [],
+  "model": "Federal Register",
+  "observed": "2026-12-22T23:26:11.808626+00:00",
+  "published": "2026-12-22T00:00:00+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "The Department of State published a notice regarding the removal of one entity from the OFAC SDN list.",
+    "bias": "neutral",
+    "channel": "regulatory-alerts",
+    "event_date": "2026-12-22",
+    "evidence": "The U.S. Department of State is publishing the name of one entity that has been removed from the Department of the Treasury's List of Specially Designated Nationals and Blocked Persons",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Department of State Sanctions Action Notice",
+    "risk": "Regulatory and sanctions status changes can impact specific counterparties, though entity specifics are omitted here.",
+    "score": 40,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [],
+  "source": "Federal Register",
+  "threshold": 70,
+  "ticker": "",
+  "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26075/notice-of-department-of-state-sanctions-action",
+  "version": 1
+ },
+ "8a47dd149ea0614138195906ca017d07dfd21c4f47fe14574d16a10d74fce0ea": {
+  "delivered": {},
+  "form": "8-K",
+  "issuer": "315374",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-22T18:27:44.570088+00:00",
+  "published": "2026-12-22T18:23:35+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Hurco Companies extended its credit facility maturity date with Bank of America by one year to December 31, 2027.",
+    "bias": "bullish",
+    "channel": "financing-alerts",
+    "event_date": "2026-12-18",
+    "evidence": "extend the scheduled maturity date under the Credit Agreement from December 31, 2026 to December 31, 2027",
+    "features": {
+     "evidence_score": 0,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": true
+    },
+    "headline": "Hurco Enters First Amendment to Credit Agreement Extending Maturity",
+    "risk": "Credit agreement covenants and future refinancing requirements.",
+    "score": 65,
+    "status": "intraday"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "HURC",
+  "url": "https://www.sec.gov/Archives/edgar/data/315374/000110465926140016/0001104659-26-140016-index.htm",
   "version": 1
  },
  "8b01ee87fb8ea7f1ee02a13ba65d6dedee5d5bbfd522d1e4d274e0c37b5d2ecb": {
@@ -365,6 +896,36 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1872292/000149315226057698/0001493152-26-057698-index.htm",
   "version": 1
  },
+ "9b72800c0d515266371292b884ca28f953e67c9cf6d2e30331d2cc7eadd21fa5": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2026-12-23T03:27:37.786261+00:00",
+  "published": "2026-12-22T22:19:32+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "",
+  "url": "https://www.sec.gov/Archives/edgar/data/1168165/000186827526000134/0001868275-26-000134-index.htm",
+  "version": 1
+ },
+ "a3ff63b77e8a86c392662e467be4b48f218930f0f93fd73b17fdc1ea81577378": {
+  "delivered": {},
+  "form": "8-K",
+  "issuer": "1119190",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-22T23:26:11.822863+00:00",
+  "published": "2026-12-22T22:20:46+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "RWAX",
+  "url": "https://www.sec.gov/Archives/edgar/data/1119190/000149315226057930/0001493152-26-057930-index.htm",
+  "version": 1
+ },
  "a8bbbdddf8eb3dbd0878ce908bdb6473f93b0960d9b336a1e86eb8c5f59a387e": {
   "delivered": {},
   "observed": "2026-12-17T21:24:06.984272+00:00",
@@ -394,6 +955,43 @@
   ],
   "source": "legacy",
   "ticker": "RITE",
+  "version": 1
+ },
+ "a9791ca85ed811e4cbae26683529b4bf1f4ae132e6c75946d55373d3b5511aa3": {
+  "delivered": {},
+  "form": "S-1",
+  "issuer": "2171217",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-23T03:27:51.561897+00:00",
+  "published": "2026-12-22T12:30:17+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Registering 2,000,000 common shares at a fixed price of $0.70 to raise up to $1.4 million in gross proceeds on a best-efforts basis.",
+    "bias": "neutral",
+    "channel": "financing-alerts",
+    "event_date": "2026-12-22",
+    "evidence": "In this public offering, we are offering 2,000,000 shares of our common stock at a fixed price of $0.70 per share on a self-underwritten, best-efforts basis.",
+    "features": {
+     "evidence_score": 20,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": false
+    },
+    "headline": "Yijia Holdings Files Form S-1 for $1.4M Best-Efforts Direct Public Offering",
+    "risk": "Going concern warning, minimal historical revenue, negative working capital, and complete reliance on CEO support.",
+    "score": 40,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "",
+  "url": "https://www.sec.gov/Archives/edgar/data/2171217/000217121726000002/0002171217-26-000002-index.htm",
   "version": 1
  },
  "aeac17cd34610a23169fe065b70df779121d558635a05af41c285b228e218aec": {
@@ -427,6 +1025,32 @@
   "ticker": "BB",
   "version": 1
  },
+ "b03fb361b2ae52fa9a44448123c44c41744a10c290d0f02a74165f9fd697ec71": {
+  "delivered": {},
+  "filtered": true,
+  "form": "10-Q",
+  "observed": "2026-12-22T18:27:15.130124+00:00",
+  "published": "2026-12-22T18:04:16+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "MDXR",
+  "url": "https://www.sec.gov/Archives/edgar/data/2001249/000121390026131781/0001213900-26-131781-index.htm",
+  "version": 1
+ },
+ "c52c85cf3c289bb869122f53539ae6769c53f58252d55092d390799a3e11044b": {
+  "delivered": {},
+  "filtered": true,
+  "form": "10-Q",
+  "observed": "2026-12-22T23:25:49.960631+00:00",
+  "published": "2026-12-22T21:15:41+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "ITP",
+  "url": "https://www.sec.gov/Archives/edgar/data/1358190/000121390026131941/0001213900-26-131941-index.htm",
+  "version": 1
+ },
  "c6f05095bc5c38328a556375a0e825b5a6c975692fff920e18977287d626ed6e": {
   "delivered": {},
   "observed": "2026-12-19T00:45:15.294623+00:00",
@@ -458,6 +1082,47 @@
   "ticker": "CPRT",
   "version": 1
  },
+ "ca1bb5980b50ea07a80a45e0b66df11ad5e57ff5d43098ea563b84a72f0f51c5": {
+  "delivered": {
+   "financing-alerts": "2026-12-23T03:27:51.531500+00:00"
+  },
+  "form": "424B5",
+  "issuer": "2033383",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-23T03:27:51.092549+00:00",
+  "published": "2026-12-22T21:29:18+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Entered ATM sales agreement for up to $1.9 million of common stock, requiring 33% of net proceeds to repay outstanding Notes.",
+    "bias": "bearish",
+    "channel": "financing-alerts",
+    "event_date": "2026-12-22",
+    "evidence": "We have entered into a sales agreement dated as of December 22, 2026, or the Sales Agreement, with Roth Capital Partners, LLC",
+    "features": {
+     "evidence_score": 30,
+     "freshness": 30,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Fusemachines Enters $1.9M ATM Sales Agreement and Notes Repayment Terms",
+    "risk": "Severe going concern doubts, recurring losses, low cash reserves of $1.45M, and Nasdaq delisting risks.",
+    "score": 75,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [
+   "financing-alerts"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "FUSE/FUSEW",
+  "url": "https://www.sec.gov/Archives/edgar/data/2033383/000149315226057894/0001493152-26-057894-index.htm",
+  "version": 1
+ },
  "d10d8569d86815a49ce360fd4cacbb43b3a0cb4e32b7a949ff95e1e429aa9075": {
   "delivered": {},
   "observed": "2026-12-17T21:24:06.984272+00:00",
@@ -487,6 +1152,64 @@
   ],
   "source": "legacy",
   "ticker": "LAES",
+  "version": 1
+ },
+ "d59d0357bb042d659806047f0965f681310e72755d7055391ded08a967536ca7": {
+  "delivered": {
+   "material-events": "2026-12-22T18:27:44.852129+00:00"
+  },
+  "form": "8-K",
+  "issuer": "1861795",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-22T18:27:44.583048+00:00",
+  "published": "2026-12-21T22:25:29+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Definitive Healthcare entered into a merger agreement with affiliates of Advent International.",
+    "bias": "bullish",
+    "channel": "material-events",
+    "event_date": "2026-12-21",
+    "evidence": "entered into an Agreement and Plan of Merger",
+    "features": {
+     "evidence_score": 30,
+     "freshness": 30,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Definitive Healthcare Enters Agreement and Plan of Merger",
+    "risk": "Closing conditions including regulatory approvals and potential material adverse effects.",
+    "score": 85,
+    "status": "intraday"
+   }
+  ],
+  "sent": [
+   "material-events"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "DH",
+  "url": "https://www.sec.gov/Archives/edgar/data/1861795/000119312526505713/0001193125-26-505713-index.htm",
+  "version": 1
+ },
+ "da1bc15f7d5232581351d52f88733c6c638aaafec04528c4c35f3feb9d029a74": {
+  "delivered": {},
+  "form": "424B5",
+  "issuer": "22701",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-22T23:26:06.887509+00:00",
+  "published": "2026-12-22T22:30:07+00:00",
+  "rejected": 2,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "SUNE",
+  "url": "https://www.sec.gov/Archives/edgar/data/22701/000121390026132000/0001213900-26-132000-index.htm",
   "version": 1
  },
  "dc6f32a60ae42b647b6640ca3f62b2260828037c800763e07e53cbcb1766fc36": {
@@ -526,6 +1249,64 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000423/0001663577-26-000423-index.htm",
   "version": 1
  },
+ "de6e648971e5ca939f8d17ab361981bc6e88a1dd40d2c488fb4ac2c1543ff139": {
+  "delivered": {},
+  "form": "S-1",
+  "issuer": "1553788",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-22T23:26:06.872661+00:00",
+  "published": "2026-12-22T21:09:45+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "EDVA",
+  "url": "https://www.sec.gov/Archives/edgar/data/1553788/000173112226001541/0001731122-26-001541-index.htm",
+  "version": 1
+ },
+ "deffe20ceab9c2f46959fb35afc4cfeed45bba5470568cd70750e0d2c115f7c9": {
+  "delivered": {
+   "regulatory-alerts": "2026-12-23T03:27:56.422692+00:00"
+  },
+  "form": "8-K",
+  "issuer": "1787306",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-23T03:27:56.168641+00:00",
+  "published": "2026-12-22T22:25:30+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Arcutis Biotherapeutics filed a patent infringement complaint asserting 17 Orange Book patents for ZORYVE cream 0.15% and 0.3% following Paragraph IV notices.",
+    "bias": "neutral",
+    "channel": "regulatory-alerts",
+    "event_date": "2026-12-22",
+    "evidence": "On December 22, 2026, in response to Padagis\u2019s Paragraph IV notice letters, the Company filed a new complaint against Padagis in the U.S. District Court",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Arcutis Files Patent Infringement Lawsuit Against Padagis",
+    "risk": "Litigation outcomes are uncertain and could potentially impact exclusivity and generic entry timing for ZORYVE products.",
+    "score": 75,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [
+   "regulatory-alerts"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "ARQT",
+  "url": "https://www.sec.gov/Archives/edgar/data/1787306/000162828026080962/0001628280-26-080962-index.htm",
+  "version": 1
+ },
  "e521918f74d8f8df6f970501c5254295562fd78c4d2cc93095b1665c8e6074c6": {
   "delivered": {},
   "observed": "2026-12-17T01:39:16.430739+00:00",
@@ -555,6 +1336,56 @@
   ],
   "source": "legacy",
   "ticker": "ORKA",
+  "version": 1
+ },
+ "e64788ad019e05addf40f8a58c754c18277130942a64c3544fb6b49d9cd9a691": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2026-12-22T23:26:02.351954+00:00",
+  "published": "2026-12-22T22:17:55+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "MSS",
+  "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390026131988/0001213900-26-131988-index.htm",
+  "version": 1
+ },
+ "e6b772d7c339b89c87fef864af0dde3a255832bbbb651d08c37761f2efbe07f9": {
+  "delivered": {},
+  "form": "S-3",
+  "issuer": "1583648",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-22T23:26:06.901189+00:00",
+  "published": "2026-12-22T21:46:27+00:00",
+  "rejected": 1,
+  "rows": [
+   {
+    "analysis": "Palvella Therapeutics filed a routine Form S-3 shelf registration statement with the SEC.",
+    "bias": "neutral",
+    "channel": "upcoming-catalysts",
+    "event_date": "2026-12-22",
+    "evidence": "As filed with the Securities and Exchange Commission on December 22, 2026 Registration No. 333-",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Palvella Therapeutics Files Form S-3 Registration Statement",
+    "risk": "Capital market volatility, macroeconomic pressures, and regulatory approval risks.",
+    "score": 50,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "PVLA",
+  "url": "https://www.sec.gov/Archives/edgar/data/1583648/000110465926140144/0001104659-26-140144-index.htm",
   "version": 1
  },
  "e7870ce64f0cda015b1f17a55351399c0960ff3e939cf7d77e627b3febc8c650": {
@@ -588,6 +1419,80 @@
   "ticker": "DMRA",
   "version": 1
  },
+ "e99d4b17ff6f2094f743538ac1dae4557e845eb7c559998853fe7a927beaefeb": {
+  "delivered": {},
+  "form": "EFFECT",
+  "issuer": "1946563",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-22T18:27:36.219707+00:00",
+  "published": "2026-12-22T05:15:18+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "SEC Notice of Effectiveness issued for Form S-1 registration statement, enabling potential future sales by securityholders.",
+    "bias": "neutral",
+    "channel": "warrant-alerts",
+    "event_date": "2026-12-21",
+    "evidence": "Effectiveness Date: December 21, 2026 5:15 P.M. Form: S-1 CIK: 0001946563 Company Name: 60 DEGREES PHARMACEUTICALS, INC. File Number: 333-300580",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Notice of Effectiveness for 60 Degrees Pharmaceuticals S-1",
+    "risk": "Effectiveness permits selling but does not indicate immediate actual issuance or market selling activity.",
+    "score": 65,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "SXTP/SXTPW",
+  "url": "https://www.sec.gov/Archives/edgar/data/1946563/999999999526003915/9999999995-26-003915-index.htm",
+  "version": 1
+ },
+ "f37e6b68f7576eb77a060bc1ea4319bde10788d24ba310b85a397b39de891f0a": {
+  "delivered": {},
+  "form": "EFFECT",
+  "issuer": "1756064",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-22T23:26:06.914458+00:00",
+  "published": "2026-12-22T05:15:17+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "The SEC issued a notice of effectiveness for Our Bond, Inc.'s Form S-1 registration statement.",
+    "bias": "neutral",
+    "channel": "warrant-alerts",
+    "event_date": "2026-12-21",
+    "evidence": "Effectiveness Date: December 21, 2026 5:00 P.M. Form: S-1 CIK: 0001756064 Company Name: Our Bond, Inc. File Number: 333-300570",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "SEC Notice of Effectiveness Issued for Our Bond, Inc. Form S-1",
+    "risk": "Effectiveness does not imply an immediate offering or sale by stockholders.",
+    "score": 40,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "OBAI",
+  "url": "https://www.sec.gov/Archives/edgar/data/1756064/999999999526003914/9999999995-26-003914-index.htm",
+  "version": 1
+ },
  "f6596b5b6c5f54aec762b4f5d92bead1323bbd85c1c0c5a5b283365ddc905e4c": {
   "delivered": {},
   "observed": "2026-12-16T20:31:20.364232+00:00",
@@ -619,6 +1524,23 @@
   "ticker": "",
   "version": 1
  },
+ "f68ad52c3f2013eb4b9fbde85d7b41ac6d6416bb7a6610a72ec610e1a7e59092": {
+  "delivered": {},
+  "form": "8-K",
+  "issuer": "1844417",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-22T23:26:11.836633+00:00",
+  "published": "2026-12-22T22:29:08+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "ESLA/ESLAW",
+  "url": "https://www.sec.gov/Archives/edgar/data/1844417/000121390026131998/0001213900-26-131998-index.htm",
+  "version": 1
+ },
  "fdd922f6ca48b8bb5482da05ad0224abfba1c5398ed03a3cfc78812d310529a2": {
   "delivered": {},
   "form": "8-K",
@@ -634,6 +1556,19 @@
   "threshold": 70,
   "ticker": "BOXL",
   "url": "https://www.sec.gov/Archives/edgar/data/1624512/000143774926040494/0001437749-26-040494-index.htm",
+  "version": 1
+ },
+ "ffc95cfc2c9eae2d79d429d9c515fe84abebb559a7a377b42101b793049b5ed3": {
+  "delivered": {},
+  "filtered": true,
+  "form": "6-K",
+  "observed": "2026-12-22T18:27:16.543294+00:00",
+  "published": "2026-12-22T16:51:41+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "SFWL",
+  "url": "https://www.sec.gov/Archives/edgar/data/1863218/000121390026131751/0001213900-26-131751-index.htm",
   "version": 1
  }
 }
