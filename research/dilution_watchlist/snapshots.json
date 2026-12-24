@@ -24,10 +24,10 @@
         "raw": 20.0
       },
       "market_conditions": {
-        "factor": "Market: 5d -0.5%, 20d +3.4%, vol 1.9x",
+        "factor": "Market: 5d +2.1%, 20d +2.7%, vol 1.2x",
         "max": 10.0,
-        "points": 1.0,
-        "raw": 1.0
+        "points": 0.0,
+        "raw": 0.0
       }
     },
     "data_version": 1,
@@ -51,7 +51,7 @@
       "Cash runway unavailable (missing financial data)",
       "Recent prospectus filed (remaining capacity unknown)",
       "424B3 resale prospectus 3d (announced)",
-      "Market: 5d -0.5%, 20d +3.4%, vol 1.9x"
+      "Market: 5d +2.1%, 20d +2.7%, vol 1.2x"
     ],
     "filing_ids": [
       "0001213900-26-131325"
@@ -70,11 +70,11 @@
       "docs_checked": 2,
       "financial_age_days": null,
       "financial_as_of_filed": null,
-      "market_age_days": 2,
-      "market_date": "2026-12-22",
+      "market_age_days": 1,
+      "market_date": "2026-12-23",
       "stale_financials": false,
       "stale_market": false,
-      "submissions_fetched_at": "2026-12-24T03:21:45.325790Z"
+      "submissions_fetched_at": "2026-12-24T19:30:35.917032Z"
     },
     "incomplete": true,
     "liquidity": null,
@@ -91,8 +91,8 @@
     "next_trigger": "Next 10-Q/10-K XBRL update (financial data incomplete)",
     "outcome": null,
     "predictive": true,
-    "price": 44.09,
-    "price_date": "2026-12-22",
+    "price": 44.7,
+    "price_date": "2026-12-23",
     "registration": {
       "primary": null,
       "registrations": [],
@@ -102,7 +102,7 @@
     "registration_stage": "none",
     "runway_months": null,
     "runway_status": "missing",
-    "score": 27.0,
+    "score": 26.0,
     "sec_links": [
       "https://www.sec.gov/Archives/edgar/data/1230869/000121390026131325/0001213900-26-131325-index.htm",
       "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001230869&type=&dateb=&owner=include&count=40"
@@ -111,7 +111,7 @@
     "snapshot_id": "2026-12-24:1230869",
     "status": "ON RADAR",
     "ticker": "ASA",
-    "timestamp": "2026-12-24T03:21:45.325790Z",
+    "timestamp": "2026-12-24T19:30:35.917032Z",
     "uncertainties": []
   },
   {
@@ -139,7 +139,7 @@
         "raw": 20.0
       },
       "market_conditions": {
-        "factor": "Market: 5d +3.7%, 20d -2.6%, vol 0.3x",
+        "factor": "Market: 5d +4.9%, 20d -0.9%, vol 0.7x",
         "max": 10.0,
         "points": 1.0,
         "raw": 1.0
@@ -164,7 +164,7 @@
       "Cash runway unavailable (missing financial data)",
       "Recent prospectus filed (remaining capacity unknown)",
       "424B3 resale prospectus 6d (announced)",
-      "Market: 5d +3.7%, 20d -2.6%, vol 0.3x"
+      "Market: 5d +4.9%, 20d -0.9%, vol 0.7x"
     ],
     "filing_ids": [
       "0001213900-26-130929"
@@ -183,15 +183,15 @@
       "docs_checked": 1,
       "financial_age_days": null,
       "financial_as_of_filed": null,
-      "market_age_days": 2,
-      "market_date": "2026-12-22",
+      "market_age_days": 1,
+      "market_date": "2026-12-23",
       "stale_financials": false,
       "stale_market": false,
-      "submissions_fetched_at": "2026-12-24T03:21:45.325790Z"
+      "submissions_fetched_at": "2026-12-24T19:30:35.917032Z"
     },
     "incomplete": true,
     "liquidity": null,
-    "market_cap": 14602674857.76,
+    "market_cap": 14926890551.76,
     "missing": [
       "cash",
       "operating_cash_flow",
@@ -202,8 +202,8 @@
     "next_trigger": "Next 10-Q/10-K XBRL update (financial data incomplete)",
     "outcome": null,
     "predictive": true,
-    "price": 11.26,
-    "price_date": "2026-12-22",
+    "price": 11.51,
+    "price_date": "2026-12-23",
     "registration": {
       "primary": null,
       "registrations": [],
@@ -222,7 +222,7 @@
     "snapshot_id": "2026-12-24:1345099",
     "status": "ON RADAR",
     "ticker": "MESO",
-    "timestamp": "2026-12-24T03:21:45.325790Z",
+    "timestamp": "2026-12-24T19:30:35.917032Z",
     "uncertainties": []
   },
   {
@@ -311,7 +311,7 @@
       "market_date": null,
       "stale_financials": false,
       "stale_market": true,
-      "submissions_fetched_at": "2026-12-24T03:21:45.325790Z"
+      "submissions_fetched_at": "2026-12-24T19:30:35.917032Z"
     },
     "incomplete": true,
     "liquidity": 25494000.0,
@@ -532,7 +532,7 @@
     "snapshot_id": "2026-12-24:1385818",
     "status": "ON RADAR",
     "ticker": "AYTU",
-    "timestamp": "2026-12-24T03:21:45.325790Z",
+    "timestamp": "2026-12-24T19:30:35.917032Z",
     "uncertainties": [
       "S-1/A shelf capacity unknown",
       "S-3/A shelf capacity unknown",
@@ -619,7 +619,7 @@
       "market_date": null,
       "stale_financials": false,
       "stale_market": true,
-      "submissions_fetched_at": "2026-12-24T03:21:45.325790Z"
+      "submissions_fetched_at": "2026-12-24T19:30:35.917032Z"
     },
     "incomplete": true,
     "liquidity": 277547.0,
@@ -628,7 +628,6 @@
       "post_balance_proceeds_unverified",
       "price",
       "market_cap",
-      "doc_text",
       "price_history"
     ],
     "next_trigger": "SEC EFFECT decision on 333-275773",
@@ -667,7 +666,7 @@
         "index_url": "https://www.sec.gov/Archives/edgar/data/1700844/000149315226057960/0001493152-26-057960-index.htm",
         "key": "333-275773",
         "offering_count": 0,
-        "offering_mode": "unknown",
+        "offering_mode": "primary",
         "shelf_capacity": null,
         "shelf_capacity_confidence": "unknown",
         "shelf_capacity_quote": null,
@@ -721,7 +720,7 @@
           "index_url": "https://www.sec.gov/Archives/edgar/data/1700844/000149315226057960/0001493152-26-057960-index.htm",
           "key": "333-275773",
           "offering_count": 0,
-          "offering_mode": "unknown",
+          "offering_mode": "primary",
           "shelf_capacity": null,
           "shelf_capacity_confidence": "unknown",
           "shelf_capacity_quote": null,
@@ -799,299 +798,10 @@
     "snapshot_id": "2026-12-24:1700844",
     "status": "WARMING UP",
     "ticker": "EVOH",
-    "timestamp": "2026-12-24T03:21:45.325790Z",
+    "timestamp": "2026-12-24T19:30:35.917032Z",
     "uncertainties": [
       "S-1/A shelf capacity unknown",
       "market data served from stale cache"
-    ]
-  },
-  {
-    "already_announced": true,
-    "caveat": "Underlying stock returns are descriptive, not a trading expectancy claim.",
-    "cik": "1795851",
-    "company": "Stewards, Inc.",
-    "components": {
-      "financial_urgency": {
-        "factor": "Estimated runway 2.1 mo",
-        "max": 30.0,
-        "points": 27.0,
-        "raw": 27
-      },
-      "financing_capacity": {
-        "factor": "S-1/A effective (shelf capacity unknown)",
-        "max": 25.0,
-        "points": 20.0,
-        "raw": 20
-      },
-      "financing_intent": {
-        "factor": "8-K public_equity 9d (filed); +3.0 corroboration from S-1 pending 3d",
-        "max": 35.0,
-        "points": 35.0,
-        "raw": 35.0
-      },
-      "market_conditions": {
-        "factor": "Market: 5d +5.7%, 20d +110.5%, vol 1.4x, price $2.40",
-        "max": 10.0,
-        "points": 5.0,
-        "raw": 5.0
-      }
-    },
-    "data_version": 1,
-    "date": "2026-12-24",
-    "detection_type": "already_announced",
-    "eligibility": {
-      "eligible": true,
-      "max_runway_months": 9.0,
-      "min_display_score": 25.0,
-      "min_market_cap": 500000000.0,
-      "reasons": []
-    },
-    "eligibility_reasons": [],
-    "factors": [
-      "Estimated runway 2.1 mo",
-      "S-1/A effective (shelf capacity unknown)",
-      "8-K public_equity 9d (filed); +3.0 corroboration from S-1 pending 3d",
-      "Market: 5d +5.7%, 20d +110.5%, vol 1.4x, price $2.40"
-    ],
-    "filing_ids": [
-      "0001663577-26-000423",
-      "0001663577-26-000420",
-      "0001663577-26-000418",
-      "0001663577-26-000402",
-      "0001663577-26-000385",
-      "0001663577-26-000387",
-      "0001663577-26-000199",
-      "0001663577-26-000400",
-      "0001663577-26-000363"
-    ],
-    "filings": [
-      {
-        "accession": "0001663577-26-000423",
-        "file_number": "333-300732",
-        "filing_date": "2026-12-21",
-        "form": "S-1",
-        "index_url": "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000423/0001663577-26-000423-index.htm"
-      },
-      {
-        "accession": "0001663577-26-000420",
-        "file_number": "333-291586",
-        "filing_date": "2026-12-15",
-        "form": "424B3",
-        "index_url": "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000420/0001663577-26-000420-index.htm"
-      },
-      {
-        "accession": "0001663577-26-000418",
-        "file_number": "333-300319",
-        "filing_date": "2026-12-15",
-        "form": "424B3",
-        "index_url": "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000418/0001663577-26-000418-index.htm"
-      },
-      {
-        "accession": "0001663577-26-000402",
-        "file_number": "001-43473",
-        "filing_date": "2026-12-15",
-        "form": "8-K",
-        "index_url": "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000402/0001663577-26-000402-index.htm"
-      },
-      {
-        "accession": "0001663577-26-000385",
-        "file_number": "001-43473",
-        "filing_date": "2026-12-09",
-        "form": "8-K",
-        "index_url": "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000385/0001663577-26-000385-index.htm"
-      }
-    ],
-    "freshness": {
-      "balance_date": "2026-09-30",
-      "docs_checked": 7,
-      "financial_age_days": 38,
-      "financial_as_of_filed": "2026-11-16",
-      "market_age_days": 2,
-      "market_date": "2026-12-22",
-      "stale_financials": false,
-      "stale_market": false,
-      "submissions_fetched_at": "2026-12-24T03:21:45.325790Z"
-    },
-    "incomplete": false,
-    "liquidity": 1952000.0,
-    "market_cap": 527563982.4,
-    "missing": [
-      "post_balance_proceeds_unverified"
-    ],
-    "next_trigger": "SEC EFFECT decision on 333-300732",
-    "outcome": null,
-    "predictive": false,
-    "price": 2.4,
-    "price_date": "2026-12-22",
-    "registration": {
-      "primary": {
-        "acceptance": "2026-12-21T22:19:07Z",
-        "accession": "0001663577-26-000423",
-        "age_days": 3,
-        "amendments": [],
-        "auto_effective": false,
-        "base_form": "S-1",
-        "document_url": "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000423/swrd_s1envy.htm",
-        "effect_accessions": [],
-        "effective_date": null,
-        "estimated_used_capacity": null,
-        "exhausted_estimate": false,
-        "expired_estimate": false,
-        "file_number": "333-300732",
-        "filing_date": "2026-12-21",
-        "form": "S-1",
-        "index_url": "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000423/0001663577-26-000423-index.htm",
-        "key": "333-300732",
-        "offering_count": 0,
-        "offering_mode": "resale",
-        "shelf_capacity": null,
-        "shelf_capacity_confidence": "unknown",
-        "shelf_capacity_quote": null,
-        "shelf_capacity_source": null,
-        "status": "pending",
-        "status_detail": "Pending effectiveness",
-        "status_uncertain": false,
-        "superseded_accessions": [],
-        "superseded_estimate": false,
-        "withdrawal_accessions": []
-      },
-      "registrations": [
-        {
-          "acceptance": "2026-12-21T22:19:07Z",
-          "accession": "0001663577-26-000423",
-          "age_days": 3,
-          "amendments": [],
-          "auto_effective": false,
-          "base_form": "S-1",
-          "document_url": "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000423/swrd_s1envy.htm",
-          "effect_accessions": [],
-          "effective_date": null,
-          "estimated_used_capacity": null,
-          "exhausted_estimate": false,
-          "expired_estimate": false,
-          "file_number": "333-300732",
-          "filing_date": "2026-12-21",
-          "form": "S-1",
-          "index_url": "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000423/0001663577-26-000423-index.htm",
-          "key": "333-300732",
-          "offering_count": 0,
-          "offering_mode": "resale",
-          "shelf_capacity": null,
-          "shelf_capacity_confidence": "unknown",
-          "shelf_capacity_quote": null,
-          "shelf_capacity_source": null,
-          "status": "pending",
-          "status_detail": "Pending effectiveness",
-          "status_uncertain": false,
-          "superseded_accessions": [],
-          "superseded_estimate": false,
-          "withdrawal_accessions": []
-        },
-        {
-          "acceptance": "2026-12-09T20:09:31Z",
-          "accession": "0001663577-26-000387",
-          "age_days": 15,
-          "amendments": [
-            "0001663577-26-000387"
-          ],
-          "auto_effective": false,
-          "base_form": "S-1",
-          "document_url": "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000387/swrd_s1a1.htm",
-          "effect_accessions": [
-            "9999999995-26-003810"
-          ],
-          "effective_date": "2026-12-11",
-          "estimated_used_capacity": null,
-          "exhausted_estimate": false,
-          "expired_estimate": false,
-          "file_number": "333-300319",
-          "filing_date": "2026-12-09",
-          "form": "S-1/A",
-          "index_url": "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000387/0001663577-26-000387-index.htm",
-          "key": "333-300319",
-          "offering_count": 2,
-          "offering_mode": "resale",
-          "shelf_capacity": null,
-          "shelf_capacity_confidence": "unknown",
-          "shelf_capacity_quote": null,
-          "shelf_capacity_source": null,
-          "status": "effective",
-          "status_detail": "EFFECT notice matched by file number",
-          "status_uncertain": true,
-          "superseded_accessions": [
-            "0001663577-26-000370"
-          ],
-          "superseded_estimate": false,
-          "withdrawal_accessions": []
-        },
-        {
-          "acceptance": "2026-07-01T01:31:07Z",
-          "accession": "0001663577-26-000199",
-          "age_days": 176,
-          "amendments": [
-            "0001663577-26-000027",
-            "0001663577-26-000119",
-            "0001663577-26-000181",
-            "0001663577-26-000189",
-            "0001663577-26-000199"
-          ],
-          "auto_effective": false,
-          "base_form": "S-1",
-          "document_url": "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000199/swrd_s1a5.htm",
-          "effect_accessions": [
-            "9999999995-26-002287"
-          ],
-          "effective_date": "2026-07-14",
-          "estimated_used_capacity": null,
-          "exhausted_estimate": false,
-          "expired_estimate": false,
-          "file_number": "333-291586",
-          "filing_date": "2026-07-01",
-          "form": "S-1/A",
-          "index_url": "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000199/0001663577-26-000199-index.htm",
-          "key": "333-291586",
-          "offering_count": 15,
-          "offering_mode": "unknown",
-          "shelf_capacity": null,
-          "shelf_capacity_confidence": "unknown",
-          "shelf_capacity_quote": null,
-          "shelf_capacity_source": null,
-          "status": "effective",
-          "status_detail": "EFFECT notice matched by file number",
-          "status_uncertain": true,
-          "superseded_accessions": [
-            "0001663577-25-000334",
-            "0001663577-26-000027",
-            "0001663577-26-000119",
-            "0001663577-26-000181",
-            "0001663577-26-000189"
-          ],
-          "superseded_estimate": false,
-          "withdrawal_accessions": []
-        }
-      ],
-      "stage": "pending_effective",
-      "stage_label": "S-1 pending effectiveness"
-    },
-    "registration_stage": "pending_effective",
-    "runway_months": 2.12713403559753,
-    "runway_status": "estimated_negative_ocf",
-    "score": 87.0,
-    "sec_links": [
-      "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000423/0001663577-26-000423-index.htm",
-      "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000420/0001663577-26-000420-index.htm",
-      "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000418/0001663577-26-000418-index.htm",
-      "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000402/0001663577-26-000402-index.htm",
-      "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000385/0001663577-26-000385-index.htm"
-    ],
-    "shares_outstanding": 219818326.0,
-    "snapshot_id": "2026-12-24:1795851",
-    "status": "HOT / IMMINENT",
-    "ticker": "SWRD",
-    "timestamp": "2026-12-24T03:21:45.325790Z",
-    "uncertainties": [
-      "S-1/A shelf capacity unknown",
-      "S-1/A shelf capacity unknown"
     ]
   },
   {
@@ -1119,10 +829,10 @@
         "raw": 0.0
       },
       "market_conditions": {
-        "factor": "Market: 5d -6.6%, 20d -10.8%, vol 0.4x, price $1.41",
+        "factor": "Market: 5d -9.1%, 20d -14.1%, vol 2.8x, price $1.34",
         "max": 10.0,
-        "points": 1.0,
-        "raw": 1.0
+        "points": 3.0,
+        "raw": 3.0
       }
     },
     "data_version": 1,
@@ -1150,7 +860,7 @@
       "Cash runway unavailable (missing financial data)",
       "No active registration or financing facility",
       "No recent registration or equity-financing intent signal",
-      "Market: 5d -6.6%, 20d -10.8%, vol 0.4x, price $1.41"
+      "Market: 5d -9.1%, 20d -14.1%, vol 2.8x, price $1.34"
     ],
     "filing_ids": [],
     "filings": [],
@@ -1159,11 +869,11 @@
       "docs_checked": 0,
       "financial_age_days": null,
       "financial_as_of_filed": null,
-      "market_age_days": 2,
-      "market_date": "2026-12-22",
+      "market_age_days": 1,
+      "market_date": "2026-12-23",
       "stale_financials": false,
       "stale_market": false,
-      "submissions_fetched_at": "2026-12-24T03:21:45.325790Z"
+      "submissions_fetched_at": "2026-12-24T19:30:35.917032Z"
     },
     "incomplete": true,
     "liquidity": null,
@@ -1180,8 +890,8 @@
     "next_trigger": "Next 10-Q/10-K XBRL update (financial data incomplete)",
     "outcome": null,
     "predictive": true,
-    "price": 1.41,
-    "price_date": "2026-12-22",
+    "price": 1.345,
+    "price_date": "2026-12-23",
     "registration": {
       "primary": null,
       "registrations": [],
@@ -1191,7 +901,7 @@
     "registration_stage": "none",
     "runway_months": null,
     "runway_status": "missing",
-    "score": 1.0,
+    "score": 3.0,
     "sec_links": [
       "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001993097&type=&dateb=&owner=include&count=40"
     ],
@@ -1199,7 +909,7 @@
     "snapshot_id": "2026-12-24:1993097",
     "status": "LOW PRIORITY",
     "ticker": "MASK",
-    "timestamp": "2026-12-24T03:21:45.325790Z",
+    "timestamp": "2026-12-24T19:30:35.917032Z",
     "uncertainties": []
   },
   {
@@ -1227,10 +937,10 @@
         "raw": 34.7
       },
       "market_conditions": {
-        "factor": "Market: 5d +14.2%, vol 0.0x, price $0.36",
+        "factor": "Market: 5d -11.6%, vol 0.0x, price $0.35",
         "max": 10.0,
-        "points": 4.0,
-        "raw": 4.0
+        "points": 1.0,
+        "raw": 1.0
       }
     },
     "data_version": 1,
@@ -1252,7 +962,7 @@
       "Estimated runway 0.0 mo",
       "S-1/A effective (shelf capacity unknown)",
       "S-1/A pending 2d; +2.7 corroboration from 8-K unverified_financing 31d (completed_or_unregistered_sale)",
-      "Market: 5d +14.2%, vol 0.0x, price $0.36"
+      "Market: 5d -11.6%, vol 0.0x, price $0.35"
     ],
     "filing_ids": [
       "0001213900-26-131647",
@@ -1297,11 +1007,11 @@
       "docs_checked": 7,
       "financial_age_days": 38,
       "financial_as_of_filed": "2026-11-16",
-      "market_age_days": 2,
-      "market_date": "2026-12-22",
+      "market_age_days": 1,
+      "market_date": "2026-12-23",
       "stale_financials": false,
       "stale_market": false,
-      "submissions_fetched_at": "2026-12-24T03:21:45.325790Z"
+      "submissions_fetched_at": "2026-12-24T19:30:35.917032Z"
     },
     "incomplete": true,
     "liquidity": 1525.0,
@@ -1315,8 +1025,8 @@
     "next_trigger": "SEC EFFECT decision on 333-300545",
     "outcome": null,
     "predictive": false,
-    "price": 0.3605,
-    "price_date": "2026-12-22",
+    "price": 0.3499,
+    "price_date": "2026-12-23",
     "registration": {
       "primary": {
         "acceptance": "2026-12-22T12:27:38Z",
@@ -1339,7 +1049,7 @@
         "index_url": "https://www.sec.gov/Archives/edgar/data/2016221/000121390026131647/0001213900-26-131647-index.htm",
         "key": "333-300545",
         "offering_count": 0,
-        "offering_mode": "unknown",
+        "offering_mode": "resale",
         "shelf_capacity": null,
         "shelf_capacity_confidence": "unknown",
         "shelf_capacity_quote": null,
@@ -1375,7 +1085,7 @@
           "index_url": "https://www.sec.gov/Archives/edgar/data/2016221/000121390026131647/0001213900-26-131647-index.htm",
           "key": "333-300545",
           "offering_count": 0,
-          "offering_mode": "unknown",
+          "offering_mode": "resale",
           "shelf_capacity": null,
           "shelf_capacity_confidence": "unknown",
           "shelf_capacity_quote": null,
@@ -1433,7 +1143,7 @@
     "registration_stage": "pending_effective",
     "runway_months": 0.031140455365347312,
     "runway_status": "estimated_negative_ocf",
-    "score": 88.7,
+    "score": 85.7,
     "sec_links": [
       "https://www.sec.gov/Archives/edgar/data/2016221/000121390026131647/0001213900-26-131647-index.htm",
       "https://www.sec.gov/Archives/edgar/data/2016221/000121390026106542/0001213900-26-106542-index.htm",
@@ -1445,7 +1155,7 @@
     "snapshot_id": "2026-12-24:2016221",
     "status": "HOT / IMMINENT",
     "ticker": "EVRL",
-    "timestamp": "2026-12-24T03:21:45.325790Z",
+    "timestamp": "2026-12-24T19:30:35.917032Z",
     "uncertainties": [
       "S-1/A shelf capacity unknown"
     ]
@@ -1475,10 +1185,10 @@
         "raw": 35.0
       },
       "market_conditions": {
-        "factor": "Market: 5d +8.6%, 20d -9.1%, vol 2.9x",
+        "factor": "Market: 5d +12.5%, 20d -9.8%, vol 1.6x",
         "max": 10.0,
-        "points": 5.0,
-        "raw": 5.0
+        "points": 4.0,
+        "raw": 4.0
       }
     },
     "data_version": 1,
@@ -1496,7 +1206,7 @@
       "Estimated runway 0.0 mo (financials stale 846d; penalty x0.75)",
       "S-3ASR effective (shelf capacity unknown)",
       "S-3/A pending 1d; +3.0 corroboration from S-3ASR auto-effective 35d",
-      "Market: 5d +8.6%, 20d -9.1%, vol 2.9x"
+      "Market: 5d +12.5%, 20d -9.8%, vol 1.6x"
     ],
     "filing_ids": [
       "0001193125-26-508558",
@@ -1517,11 +1227,11 @@
       "docs_checked": 3,
       "financial_age_days": 846,
       "financial_as_of_filed": "2024-08-30",
-      "market_age_days": 2,
-      "market_date": "2026-12-22",
+      "market_age_days": 1,
+      "market_date": "2026-12-23",
       "stale_financials": true,
       "stale_market": false,
-      "submissions_fetched_at": "2026-12-24T03:21:45.325790Z"
+      "submissions_fetched_at": "2026-12-24T19:30:35.917032Z"
     },
     "incomplete": false,
     "liquidity": 100000.0,
@@ -1533,7 +1243,7 @@
     "outcome": null,
     "predictive": true,
     "price": 14.53,
-    "price_date": "2026-12-22",
+    "price_date": "2026-12-23",
     "registration": {
       "primary": {
         "acceptance": "2026-12-23T21:09:25Z",
@@ -1691,7 +1401,7 @@
     "registration_stage": "pending_effective",
     "runway_months": 0.0006321811831270842,
     "runway_status": "estimated_negative_ocf",
-    "score": 82.5,
+    "score": 81.5,
     "sec_links": [
       "https://www.sec.gov/Archives/edgar/data/2020455/000119312526508558/0001193125-26-508558-index.htm",
       "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002020455&type=&dateb=&owner=include&count=40"
@@ -1700,7 +1410,7 @@
     "snapshot_id": "2026-12-24:2020455",
     "status": "HOT / IMMINENT",
     "ticker": "ETH",
-    "timestamp": "2026-12-24T03:21:45.325790Z",
+    "timestamp": "2026-12-24T19:30:35.917032Z",
     "uncertainties": [
       "S-3ASR shelf capacity unknown",
       "S-1/A shelf capacity unknown"
@@ -1731,7 +1441,7 @@
         "raw": 0.0
       },
       "market_conditions": {
-        "factor": "Market: 5d +12.2%, 20d +33.3%, vol 0.5x",
+        "factor": "Market: 5d +9.1%, 20d +38.0%, vol 0.9x",
         "max": 10.0,
         "points": 5.0,
         "raw": 5.0
@@ -1762,7 +1472,7 @@
       "Cash runway unavailable (missing financial data)",
       "No active registration or financing facility",
       "No recent registration or equity-financing intent signal",
-      "Market: 5d +12.2%, 20d +33.3%, vol 0.5x"
+      "Market: 5d +9.1%, 20d +38.0%, vol 0.9x"
     ],
     "filing_ids": [],
     "filings": [],
@@ -1771,11 +1481,11 @@
       "docs_checked": 0,
       "financial_age_days": null,
       "financial_as_of_filed": null,
-      "market_age_days": 2,
-      "market_date": "2026-12-22",
+      "market_age_days": 1,
+      "market_date": "2026-12-23",
       "stale_financials": false,
       "stale_market": false,
-      "submissions_fetched_at": "2026-12-24T03:21:45.325790Z"
+      "submissions_fetched_at": "2026-12-24T19:30:35.917032Z"
     },
     "incomplete": true,
     "liquidity": null,
@@ -1792,8 +1502,8 @@
     "next_trigger": "Next 10-Q/10-K XBRL update (financial data incomplete)",
     "outcome": null,
     "predictive": true,
-    "price": 10.0,
-    "price_date": "2026-12-22",
+    "price": 10.145,
+    "price_date": "2026-12-23",
     "registration": {
       "primary": null,
       "registrations": [],
@@ -1811,245 +1521,8 @@
     "snapshot_id": "2026-12-24:2098395",
     "status": "LOW PRIORITY",
     "ticker": "IMC",
-    "timestamp": "2026-12-24T03:21:45.325790Z",
+    "timestamp": "2026-12-24T19:30:35.917032Z",
     "uncertainties": []
-  },
-  {
-    "already_announced": true,
-    "caveat": "Underlying stock returns are descriptive, not a trading expectancy claim.",
-    "cik": "2102713",
-    "company": "NTH CYCLE HOLDINGS, INC.",
-    "components": {
-      "financial_urgency": {
-        "factor": "Estimated runway 21.9 mo",
-        "max": 30.0,
-        "points": 2.0,
-        "raw": 2
-      },
-      "financing_capacity": {
-        "factor": "S-1 effective (shelf capacity unknown)",
-        "max": 25.0,
-        "points": 20.0,
-        "raw": 20
-      },
-      "financing_intent": {
-        "factor": "S-1 pending 2d; +2.2 corroboration from 424B3 resale prospectus 31d (announced)",
-        "max": 35.0,
-        "points": 34.25,
-        "raw": 34.25
-      },
-      "market_conditions": {
-        "factor": "Market: 5d +33.8%, vol 0.5x, price $2.97",
-        "max": 10.0,
-        "points": 6.0,
-        "raw": 6.0
-      }
-    },
-    "data_version": 1,
-    "date": "2026-12-24",
-    "detection_type": "already_announced",
-    "eligibility": {
-      "eligible": false,
-      "max_runway_months": 9.0,
-      "min_display_score": 25.0,
-      "min_market_cap": 500000000.0,
-      "reasons": [
-        "market_cap_unavailable",
-        "runway_not_below_limit"
-      ]
-    },
-    "eligibility_reasons": [
-      "market_cap_unavailable",
-      "runway_not_below_limit"
-    ],
-    "factors": [
-      "Estimated runway 21.9 mo",
-      "S-1 effective (shelf capacity unknown)",
-      "S-1 pending 2d; +2.2 corroboration from 424B3 resale prospectus 31d (announced)",
-      "Market: 5d +33.8%, vol 0.5x, price $2.97"
-    ],
-    "filing_ids": [
-      "0001193125-26-505865",
-      "0001193125-26-472339",
-      "0001193125-26-455477",
-      "0001193125-26-492234",
-      "0001193125-26-039436"
-    ],
-    "filings": [
-      {
-        "accession": "0001193125-26-505865",
-        "file_number": "333-300736",
-        "filing_date": "2026-12-22",
-        "form": "S-1",
-        "index_url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526505865/0001193125-26-505865-index.htm"
-      },
-      {
-        "accession": "0001193125-26-472339",
-        "file_number": "333-298998",
-        "filing_date": "2026-11-23",
-        "form": "424B3",
-        "index_url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526472339/0001193125-26-472339-index.htm"
-      },
-      {
-        "accession": "0001193125-26-455477",
-        "file_number": "333-298998",
-        "filing_date": "2026-11-10",
-        "form": "424B3",
-        "index_url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526455477/0001193125-26-455477-index.htm"
-      },
-      {
-        "accession": "0001193125-26-492234",
-        "file_number": "001-43176",
-        "filing_date": "2026-12-09",
-        "form": "8-K",
-        "index_url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526492234/0001193125-26-492234-index.htm"
-      }
-    ],
-    "freshness": {
-      "balance_date": "2026-09-30",
-      "docs_checked": 6,
-      "financial_age_days": 38,
-      "financial_as_of_filed": "2026-11-16",
-      "market_age_days": 2,
-      "market_date": "2026-12-22",
-      "stale_financials": false,
-      "stale_market": false,
-      "submissions_fetched_at": "2026-12-24T03:21:45.325790Z"
-    },
-    "incomplete": true,
-    "liquidity": 1571029.0,
-    "market_cap": null,
-    "missing": [
-      "post_balance_proceeds_unverified",
-      "shares_outstanding",
-      "market_cap",
-      "doc_text"
-    ],
-    "next_trigger": "SEC EFFECT decision on 333-300736",
-    "outcome": null,
-    "predictive": false,
-    "price": 2.97,
-    "price_date": "2026-12-22",
-    "registration": {
-      "primary": {
-        "acceptance": "2026-12-21T23:30:29Z",
-        "accession": "0001193125-26-505865",
-        "age_days": 2,
-        "amendments": [],
-        "auto_effective": false,
-        "base_form": "S-1",
-        "document_url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526505865/nth-20261221.htm",
-        "effect_accessions": [],
-        "effective_date": null,
-        "estimated_used_capacity": null,
-        "exhausted_estimate": false,
-        "expired_estimate": false,
-        "file_number": "333-300736",
-        "filing_date": "2026-12-22",
-        "form": "S-1",
-        "index_url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526505865/0001193125-26-505865-index.htm",
-        "key": "333-300736",
-        "offering_count": 0,
-        "offering_mode": "unknown",
-        "shelf_capacity": null,
-        "shelf_capacity_confidence": "unknown",
-        "shelf_capacity_quote": null,
-        "shelf_capacity_source": null,
-        "status": "pending",
-        "status_detail": "Pending effectiveness",
-        "status_uncertain": false,
-        "superseded_accessions": [],
-        "superseded_estimate": false,
-        "withdrawal_accessions": []
-      },
-      "registrations": [
-        {
-          "acceptance": "2026-12-21T23:30:29Z",
-          "accession": "0001193125-26-505865",
-          "age_days": 2,
-          "amendments": [],
-          "auto_effective": false,
-          "base_form": "S-1",
-          "document_url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526505865/nth-20261221.htm",
-          "effect_accessions": [],
-          "effective_date": null,
-          "estimated_used_capacity": null,
-          "exhausted_estimate": false,
-          "expired_estimate": false,
-          "file_number": "333-300736",
-          "filing_date": "2026-12-22",
-          "form": "S-1",
-          "index_url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526505865/0001193125-26-505865-index.htm",
-          "key": "333-300736",
-          "offering_count": 0,
-          "offering_mode": "unknown",
-          "shelf_capacity": null,
-          "shelf_capacity_confidence": "unknown",
-          "shelf_capacity_quote": null,
-          "shelf_capacity_source": null,
-          "status": "pending",
-          "status_detail": "Pending effectiveness",
-          "status_uncertain": false,
-          "superseded_accessions": [],
-          "superseded_estimate": false,
-          "withdrawal_accessions": []
-        },
-        {
-          "acceptance": "2026-02-05T21:19:12Z",
-          "accession": "0001193125-26-039436",
-          "age_days": 322,
-          "amendments": [],
-          "auto_effective": false,
-          "base_form": "S-1",
-          "document_url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526039436/d782940ds1.htm",
-          "effect_accessions": [
-            "9999999995-26-000708"
-          ],
-          "effective_date": "2026-03-03",
-          "estimated_used_capacity": null,
-          "exhausted_estimate": false,
-          "expired_estimate": false,
-          "file_number": "333-293233",
-          "filing_date": "2026-02-05",
-          "form": "S-1",
-          "index_url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526039436/0001193125-26-039436-index.htm",
-          "key": "333-293233",
-          "offering_count": 1,
-          "offering_mode": "unknown",
-          "shelf_capacity": null,
-          "shelf_capacity_confidence": "unknown",
-          "shelf_capacity_quote": null,
-          "shelf_capacity_source": null,
-          "status": "effective",
-          "status_detail": "EFFECT notice matched by file number",
-          "status_uncertain": true,
-          "superseded_accessions": [],
-          "superseded_estimate": false,
-          "withdrawal_accessions": []
-        }
-      ],
-      "stage": "pending_effective",
-      "stage_label": "S-1 pending effectiveness"
-    },
-    "registration_stage": "pending_effective",
-    "runway_months": 21.942154416283355,
-    "runway_status": "estimated_negative_ocf",
-    "score": 62.2,
-    "sec_links": [
-      "https://www.sec.gov/Archives/edgar/data/2102713/000119312526505865/0001193125-26-505865-index.htm",
-      "https://www.sec.gov/Archives/edgar/data/2102713/000119312526472339/0001193125-26-472339-index.htm",
-      "https://www.sec.gov/Archives/edgar/data/2102713/000119312526455477/0001193125-26-455477-index.htm",
-      "https://www.sec.gov/Archives/edgar/data/2102713/000119312526492234/0001193125-26-492234-index.htm",
-      "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002102713&type=&dateb=&owner=include&count=40"
-    ],
-    "shares_outstanding": null,
-    "snapshot_id": "2026-12-24:2102713",
-    "status": "WARMING UP",
-    "ticker": "NTH",
-    "timestamp": "2026-12-24T03:21:45.325790Z",
-    "uncertainties": [
-      "S-1 shelf capacity unknown"
-    ]
   },
   {
     "already_announced": false,
@@ -2126,7 +1599,7 @@
       "market_date": null,
       "stale_financials": false,
       "stale_market": true,
-      "submissions_fetched_at": "2026-12-24T03:21:45.325790Z"
+      "submissions_fetched_at": "2026-12-24T19:30:35.917032Z"
     },
     "incomplete": true,
     "liquidity": null,
@@ -2140,7 +1613,6 @@
       "price",
       "shares_outstanding",
       "market_cap",
-      "doc_text",
       "price_history"
     ],
     "next_trigger": "SEC EFFECT decision on 333-296656",
@@ -2240,7 +1712,7 @@
     "snapshot_id": "2026-12-24:2111009",
     "status": "ON RADAR",
     "ticker": "AVAC",
-    "timestamp": "2026-12-24T03:21:45.325790Z",
+    "timestamp": "2026-12-24T19:30:35.917032Z",
     "uncertainties": [
       "market data served from stale cache"
     ]
@@ -2270,10 +1742,10 @@
         "raw": 35.0
       },
       "market_conditions": {
-        "factor": "Market: 5d -4.5%, 20d -28.5%, vol 0.5x",
+        "factor": "Market: 5d +11.7%, 20d -16.9%, vol 2.8x",
         "max": 10.0,
-        "points": 0.0,
-        "raw": 0.0
+        "points": 5.0,
+        "raw": 5.0
       }
     },
     "data_version": 1,
@@ -2295,7 +1767,7 @@
       "Estimated runway 1.1 mo",
       "S-1/A effective (shelf capacity unknown)",
       "S-1 pending 1d; +3.0 corroboration from 424B4 priced/announced 50d (public_equity)",
-      "Market: 5d -4.5%, 20d -28.5%, vol 0.5x"
+      "Market: 5d +11.7%, 20d -16.9%, vol 2.8x"
     ],
     "filing_ids": [
       "0001193125-26-508731",
@@ -2331,11 +1803,11 @@
       "docs_checked": 5,
       "financial_age_days": 38,
       "financial_as_of_filed": "2026-11-16",
-      "market_age_days": 2,
-      "market_date": "2026-12-22",
+      "market_age_days": 1,
+      "market_date": "2026-12-23",
       "stale_financials": false,
       "stale_market": false,
-      "submissions_fetched_at": "2026-12-24T03:21:45.325790Z"
+      "submissions_fetched_at": "2026-12-24T19:30:35.917032Z"
     },
     "incomplete": true,
     "liquidity": 183405.0,
@@ -2349,8 +1821,8 @@
     "next_trigger": "SEC EFFECT decision on 333-300801",
     "outcome": null,
     "predictive": false,
-    "price": 8.84,
-    "price_date": "2026-12-22",
+    "price": 10.6,
+    "price_date": "2026-12-23",
     "registration": {
       "primary": {
         "acceptance": "2026-12-23T21:51:15Z",
@@ -2461,7 +1933,7 @@
     "registration_stage": "pending_effective",
     "runway_months": 1.052797241601004,
     "runway_status": "estimated_negative_ocf",
-    "score": 85.0,
+    "score": 90.0,
     "sec_links": [
       "https://www.sec.gov/Archives/edgar/data/2118032/000119312526508731/0001193125-26-508731-index.htm",
       "https://www.sec.gov/Archives/edgar/data/2118032/000119312526447320/0001193125-26-447320-index.htm",
@@ -2472,7 +1944,7 @@
     "snapshot_id": "2026-12-24:2118032",
     "status": "HOT / IMMINENT",
     "ticker": "RACC",
-    "timestamp": "2026-12-24T03:21:45.325790Z",
+    "timestamp": "2026-12-24T19:30:35.917032Z",
     "uncertainties": [
       "S-1/A shelf capacity unknown"
     ]
@@ -2552,7 +2024,7 @@
       "market_date": null,
       "stale_financials": false,
       "stale_market": true,
-      "submissions_fetched_at": "2026-12-24T03:21:45.325790Z"
+      "submissions_fetched_at": "2026-12-24T19:30:35.917032Z"
     },
     "incomplete": true,
     "liquidity": null,
@@ -2670,7 +2142,7 @@
     "snapshot_id": "2026-12-24:2141583",
     "status": "ON RADAR",
     "ticker": "RZRA",
-    "timestamp": "2026-12-24T03:21:45.325790Z",
+    "timestamp": "2026-12-24T19:30:35.917032Z",
     "uncertainties": [
       "market data served from stale cache"
     ]
@@ -2700,7 +2172,7 @@
         "raw": 10.0
       },
       "market_conditions": {
-        "factor": "Market: 5d +11.2%, 20d -0.1%, vol 0.8x",
+        "factor": "Market: 5d +9.5%, 20d +0.5%, vol 0.9x",
         "max": 10.0,
         "points": 3.0,
         "raw": 3.0
@@ -2729,7 +2201,7 @@
       "Cash runway unavailable (missing financial data)",
       "Recent prospectus filed (remaining capacity unknown)",
       "424B3 resale prospectus 69d (announced)",
-      "Market: 5d +11.2%, 20d -0.1%, vol 0.8x"
+      "Market: 5d +9.5%, 20d +0.5%, vol 0.9x"
     ],
     "filing_ids": [
       "0001193125-26-424199"
@@ -2748,11 +2220,11 @@
       "docs_checked": 1,
       "financial_age_days": null,
       "financial_as_of_filed": null,
-      "market_age_days": 2,
-      "market_date": "2026-12-22",
+      "market_age_days": 1,
+      "market_date": "2026-12-23",
       "stale_financials": false,
       "stale_market": false,
-      "submissions_fetched_at": "2026-12-24T03:21:45.325790Z"
+      "submissions_fetched_at": "2026-12-24T19:30:35.917032Z"
     },
     "incomplete": true,
     "liquidity": null,
@@ -2770,8 +2242,8 @@
     "next_trigger": "Next 10-Q/10-K XBRL update (financial data incomplete)",
     "outcome": null,
     "predictive": true,
-    "price": 19.99,
-    "price_date": "2026-12-22",
+    "price": 19.98,
+    "price_date": "2026-12-23",
     "registration": {
       "primary": null,
       "registrations": [],
@@ -2790,7 +2262,7 @@
     "snapshot_id": "2026-12-24:2152859",
     "status": "LOW PRIORITY",
     "ticker": "NVGS",
-    "timestamp": "2026-12-24T03:21:45.325790Z",
+    "timestamp": "2026-12-24T19:30:35.917032Z",
     "uncertainties": []
   },
   {
@@ -2868,7 +2340,7 @@
       "market_date": null,
       "stale_financials": false,
       "stale_market": true,
-      "submissions_fetched_at": "2026-12-24T03:21:45.325790Z"
+      "submissions_fetched_at": "2026-12-24T19:30:35.917032Z"
     },
     "incomplete": true,
     "liquidity": null,
@@ -2978,7 +2450,197 @@
     "snapshot_id": "2026-12-24:2152921",
     "status": "ON RADAR",
     "ticker": "RAFX",
-    "timestamp": "2026-12-24T03:21:45.325790Z",
+    "timestamp": "2026-12-24T19:30:35.917032Z",
+    "uncertainties": [
+      "market data served from stale cache"
+    ]
+  },
+  {
+    "already_announced": false,
+    "caveat": "Underlying stock returns are descriptive, not a trading expectancy claim.",
+    "cik": "2158471",
+    "company": "Winklevoss Zcash ETF",
+    "components": {
+      "financial_urgency": {
+        "factor": "Cash runway unavailable (missing financial data)",
+        "max": 30.0,
+        "points": 0.0,
+        "raw": 0.0
+      },
+      "financing_capacity": {
+        "factor": "S-1/A pending effectiveness",
+        "max": 25.0,
+        "points": 11.0,
+        "raw": 11
+      },
+      "financing_intent": {
+        "factor": "S-1/A pending 1d",
+        "max": 35.0,
+        "points": 32.0,
+        "raw": 32.0
+      },
+      "market_conditions": {
+        "factor": "Price history unavailable",
+        "max": 10.0,
+        "points": 0.0,
+        "raw": 0.0
+      }
+    },
+    "data_version": 1,
+    "date": "2026-12-24",
+    "detection_type": "predictive_preevent",
+    "eligibility": {
+      "eligible": false,
+      "max_runway_months": 9.0,
+      "min_display_score": 25.0,
+      "min_market_cap": 500000000.0,
+      "reasons": [
+        "market_cap_unavailable",
+        "runway_unavailable"
+      ]
+    },
+    "eligibility_reasons": [
+      "market_cap_unavailable",
+      "runway_unavailable"
+    ],
+    "factors": [
+      "Cash runway unavailable (missing financial data)",
+      "S-1/A pending effectiveness",
+      "S-1/A pending 1d",
+      "Price history unavailable"
+    ],
+    "filing_ids": [
+      "0001104659-26-140643"
+    ],
+    "filings": [
+      {
+        "accession": "0001104659-26-140643",
+        "file_number": "333-299316",
+        "filing_date": "2026-12-23",
+        "form": "S-1/A",
+        "index_url": "https://www.sec.gov/Archives/edgar/data/2158471/000110465926140643/0001104659-26-140643-index.htm"
+      }
+    ],
+    "freshness": {
+      "balance_date": null,
+      "docs_checked": 2,
+      "financial_age_days": null,
+      "financial_as_of_filed": null,
+      "market_age_days": null,
+      "market_date": null,
+      "stale_financials": false,
+      "stale_market": true,
+      "submissions_fetched_at": "2026-12-24T19:30:35.917032Z"
+    },
+    "incomplete": true,
+    "liquidity": null,
+    "market_cap": null,
+    "missing": [
+      "cash",
+      "operating_cash_flow",
+      "liquidity",
+      "runway",
+      "post_balance_proceeds_unchecked",
+      "price",
+      "shares_outstanding",
+      "market_cap",
+      "doc_text",
+      "price_history"
+    ],
+    "next_trigger": "SEC EFFECT decision on 333-299316",
+    "outcome": null,
+    "predictive": true,
+    "price": null,
+    "price_date": null,
+    "registration": {
+      "primary": {
+        "acceptance": "2026-12-23T21:42:48Z",
+        "accession": "0001104659-26-140643",
+        "age_days": 1,
+        "amendments": [
+          "0001104659-26-140643"
+        ],
+        "auto_effective": false,
+        "base_form": "S-1",
+        "document_url": "https://www.sec.gov/Archives/edgar/data/2158471/000110465926140643/tm2626975-2_s1a.htm",
+        "effect_accessions": [],
+        "effective_date": null,
+        "estimated_used_capacity": null,
+        "exhausted_estimate": false,
+        "expired_estimate": false,
+        "file_number": "333-299316",
+        "filing_date": "2026-12-23",
+        "form": "S-1/A",
+        "index_url": "https://www.sec.gov/Archives/edgar/data/2158471/000110465926140643/0001104659-26-140643-index.htm",
+        "key": "333-299316",
+        "offering_count": 0,
+        "offering_mode": "unknown",
+        "shelf_capacity": null,
+        "shelf_capacity_confidence": "unknown",
+        "shelf_capacity_quote": null,
+        "shelf_capacity_source": null,
+        "status": "pending",
+        "status_detail": "Pending effectiveness",
+        "status_uncertain": false,
+        "superseded_accessions": [
+          "0001104659-26-113940"
+        ],
+        "superseded_estimate": false,
+        "withdrawal_accessions": []
+      },
+      "registrations": [
+        {
+          "acceptance": "2026-12-23T21:42:48Z",
+          "accession": "0001104659-26-140643",
+          "age_days": 1,
+          "amendments": [
+            "0001104659-26-140643"
+          ],
+          "auto_effective": false,
+          "base_form": "S-1",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/2158471/000110465926140643/tm2626975-2_s1a.htm",
+          "effect_accessions": [],
+          "effective_date": null,
+          "estimated_used_capacity": null,
+          "exhausted_estimate": false,
+          "expired_estimate": false,
+          "file_number": "333-299316",
+          "filing_date": "2026-12-23",
+          "form": "S-1/A",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/2158471/000110465926140643/0001104659-26-140643-index.htm",
+          "key": "333-299316",
+          "offering_count": 0,
+          "offering_mode": "unknown",
+          "shelf_capacity": null,
+          "shelf_capacity_confidence": "unknown",
+          "shelf_capacity_quote": null,
+          "shelf_capacity_source": null,
+          "status": "pending",
+          "status_detail": "Pending effectiveness",
+          "status_uncertain": false,
+          "superseded_accessions": [
+            "0001104659-26-113940"
+          ],
+          "superseded_estimate": false,
+          "withdrawal_accessions": []
+        }
+      ],
+      "stage": "pending_effective",
+      "stage_label": "S-1/A pending effectiveness"
+    },
+    "registration_stage": "pending_effective",
+    "runway_months": null,
+    "runway_status": "missing",
+    "score": 43.0,
+    "sec_links": [
+      "https://www.sec.gov/Archives/edgar/data/2158471/000110465926140643/0001104659-26-140643-index.htm",
+      "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002158471&type=&dateb=&owner=include&count=40"
+    ],
+    "shares_outstanding": null,
+    "snapshot_id": "2026-12-24:2158471",
+    "status": "ON RADAR",
+    "ticker": "WINK",
+    "timestamp": "2026-12-24T19:30:35.917032Z",
     "uncertainties": [
       "market data served from stale cache"
     ]
