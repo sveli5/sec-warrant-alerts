@@ -33,6 +33,23 @@
   "url": "https://www.sec.gov/Archives/edgar/data/2030617/000143774926040408/0001437749-26-040408-index.htm",
   "version": 1
  },
+ "031f0f61a331b84c43eaf9d048a80d6c0d2309c501d9b5c9269b572629d08e54": {
+  "delivered": {},
+  "form": "8-K",
+  "issuer": "1558569",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-24T03:32:32.582785+00:00",
+  "published": "2026-12-23T22:16:51+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "ISPC",
+  "url": "https://www.sec.gov/Archives/edgar/data/1558569/000121390026132611/0001213900-26-132611-index.htm",
+  "version": 1
+ },
  "088a29a9cbffb9b079d878692d4067ec10eee6e90bd18feee23037172e42ef7e": {
   "delivered": {
    "financing-alerts": "2026-12-23T03:27:56.681160+00:00"
@@ -152,6 +169,47 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1709819/999999999526003913/9999999995-26-003913-index.htm",
   "version": 1
  },
+ "147f59753fc9515792630f25fd5fe9463eae4fa8aa3bd9e2984daa11528ed536": {
+  "delivered": {
+   "earnings-guidance": "2026-12-23T23:21:29.725798+00:00"
+  },
+  "form": "8-K",
+  "issuer": "1851484",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-23T23:21:29.317704+00:00",
+  "published": "2026-12-23T22:20:14+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Citius Oncology reported FY 2026 revenue of $9.2 million for LYMPHIR alongside $7.0 million raised via registered direct offering and term loan.",
+    "bias": "mixed",
+    "channel": "earnings-guidance",
+    "event_date": "2026-12-23",
+    "evidence": "Available beginning December 2025, LYMPHIR generated $9.2 million in revenue in less than one full year on the market.",
+    "features": {
+     "evidence_score": 20,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": false
+    },
+    "headline": "Citius Oncology Reports Fiscal Year 2026 Financial Results and LYMPHIR Sales",
+    "risk": "Substantial doubt about going concern; available funds are expected to fund operations only through March 2027 without additional capital.",
+    "score": 80,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [
+   "earnings-guidance"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "CTOR",
+  "url": "https://www.sec.gov/Archives/edgar/data/1851484/000121390026132617/0001213900-26-132617-index.htm",
+  "version": 1
+ },
  "18a20c09b3edaffa70bf57aacbf1a77b406af78af519af23b4e20dcb8a4424a3": {
   "delivered": {},
   "form": "8-K",
@@ -239,6 +297,19 @@
   "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26077/notice-of-ofac-sanctions-action",
   "version": 1
  },
+ "1f2cc749ef150a11b3552befdec52c0816d47e047592f25c87c3ac4567062f51": {
+  "delivered": {},
+  "filtered": true,
+  "form": "6-K",
+  "observed": "2026-12-23T18:21:45.684090+00:00",
+  "published": "2026-12-23T17:16:37+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "SMDS",
+  "url": "https://www.sec.gov/Archives/edgar/data/2145470/000165495426010806/0001654954-26-010806-index.htm",
+  "version": 1
+ },
  "1fa2096c7ca7e5af5e2425a14b642fe3f077970e88308d921cb3c2a43f4365b0": {
   "delivered": {},
   "form": "8-K",
@@ -285,6 +356,19 @@
   ],
   "source": "legacy",
   "ticker": "BHLL",
+  "version": 1
+ },
+ "20d0f43d4bcf8a3e80a656990d5be69e2067c8bc531095e02a58cd6ccb36c072": {
+  "delivered": {},
+  "filtered": true,
+  "form": "6-K",
+  "observed": "2026-12-23T18:21:50.695084+00:00",
+  "published": "2026-12-23T16:40:32+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "WETO",
+  "url": "https://www.sec.gov/Archives/edgar/data/1941158/000121390026132240/0001213900-26-132240-index.htm",
   "version": 1
  },
  "229d67dd3d3e4452bde17b3ec5d811017ac777d9139de520670711de64acad37": {
@@ -372,6 +456,56 @@
   "ticker": "CTSO",
   "version": 1
  },
+ "297d1d9d69a8d6cb788558476f29fbffba4853cabee431b636e849a61ba300d7": {
+  "delivered": {},
+  "filtered": true,
+  "form": "6-K",
+  "observed": "2026-12-23T18:21:43.148840+00:00",
+  "published": "2026-12-23T17:29:36+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "BMA",
+  "url": "https://www.sec.gov/Archives/edgar/data/1347426/000110465926140488/0001104659-26-140488-index.htm",
+  "version": 1
+ },
+ "2ae197ab88a0d199c2af6a384955a4f58e9e4479e1d4e5c7cab99da5caf48d94": {
+  "delivered": {},
+  "form": "EFFECT",
+  "issuer": "1835632",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-23T23:21:28.533950+00:00",
+  "published": "2026-12-23T05:15:11+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "The SEC has declared effective the Form S-4 registration statement for Marvell Technology, Inc.",
+    "bias": "neutral",
+    "channel": "regulatory-alerts",
+    "event_date": "2026-12-22",
+    "evidence": "Notice of Effectiveness Effectiveness Date: December 22, 2026 4:00 P.M. Form: S-4 CIK: 0001835632 Company Name: Marvell Technology, Inc. File Number: 333-300349",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Marvell Technology S-4 Registration Statement Declared Effective",
+    "risk": "Effectiveness of a registration statement does not indicate immediate share issuance, offering completion, or direction of selling pressure.",
+    "score": 50,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "MRVL",
+  "url": "https://www.sec.gov/Archives/edgar/data/1835632/999999999526003922/9999999995-26-003922-index.htm",
+  "version": 1
+ },
  "2e65ca0cd40ae7b86c9f349c8b1528b478b5c2a61d21324e632774bdcf932ab9": {
   "delivered": {},
   "form": "S-3",
@@ -444,6 +578,129 @@
   "threshold": 70,
   "ticker": "TNON/TNONW",
   "url": "https://www.sec.gov/Archives/edgar/data/1560293/999999999526003900/9999999995-26-003900-index.htm",
+  "version": 1
+ },
+ "3039e99548036a6a95e8941725792d27db7c4c6ed684a16eecad4bf62c07c43a": {
+  "delivered": {},
+  "form": "424B3",
+  "issuer": "70502",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-24T03:32:38.643109+00:00",
+  "published": "2026-12-23T18:11:43+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Pricing supplement for Series D Medium-Term Notes carrying a 4.79% interest rate maturing December 15, 2027.",
+    "bias": "neutral",
+    "channel": "financing-alerts",
+    "event_date": "2026-12-22",
+    "evidence": "Principal Amount $150,000.00",
+    "features": {
+     "evidence_score": 15,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": true
+    },
+    "headline": "NRUCF Prices $150,000 Medium-Term Notes Due 2027",
+    "risk": "Interest rate and credit risk typical of corporate debt securities.",
+    "score": 35,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "NRUC",
+  "url": "https://www.sec.gov/Archives/edgar/data/70502/000007050226000900/0000070502-26-000900-index.htm",
+  "version": 1
+ },
+ "31147aacda54b35d4a439aef3d0c02881aaba9cea93501e6417d915baa8a7e69": {
+  "delivered": {
+   "regulatory-alerts": "2026-12-23T23:21:29.305175+00:00"
+  },
+  "form": "8-K",
+  "issuer": "1962011",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-23T23:21:28.557838+00:00",
+  "published": "2026-12-23T22:25:14+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Kairos Pharma reported receiving a notice from NYSE American regarding stockholders' equity falling below continued listing standards.",
+    "bias": "bearish",
+    "channel": "regulatory-alerts",
+    "daily": {
+     "days": [
+      "2026-12-24",
+      "2026-12-28",
+      "2026-12-30"
+     ],
+     "fee": 1.3
+    },
+    "event_date": "2026-12-21",
+    "evidence": "Pursuant to the Initial Notice, the Company has until January 8, 2027 to submit a plan (the \u201cPlan of Compliance\u201d or \u201cPlan\u201d) to the Exchange",
+    "features": {
+     "evidence_score": 0,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": true
+    },
+    "headline": "Kairos Pharma Receives NYSE American Stockholders Equity Deficiency Notice",
+    "risk": "Failure to submit an acceptable compliance plan or regain compliance by June 8, 2028 will result in the commencement of delisting proceedings.",
+    "score": 75,
+    "status": "eligible"
+   }
+  ],
+  "sent": [
+   "regulatory-alerts"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "KAPA",
+  "url": "https://www.sec.gov/Archives/edgar/data/1962011/000149315226058235/0001493152-26-058235-index.htm",
+  "version": 1
+ },
+ "34c8164e91b973b8b8ce7c69e9932e586adb537f339556a34e71e6a5d1a4728f": {
+  "delivered": {},
+  "form": "",
+  "issuer": "",
+  "metrics": [],
+  "model": "Federal Register",
+  "observed": "2026-12-23T18:22:10.134936+00:00",
+  "published": "2026-12-23T00:00:00+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "The Department of Commerce issued preliminary results in an antidumping duty administrative review concerning circular welded non-alloy steel pipe from Korea.",
+    "bias": "bearish",
+    "channel": "regulatory-alerts",
+    "event_date": "2026-12-23",
+    "evidence": "The U.S. Department of Commerce (Commerce) preliminarily determines that Hyundai Steel Pipe Co., Ltd. (HSP) and Husteel Co., Ltd. (Husteel) made sales of subject merchandise at less than normal value",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Commerce Preliminarily Determines Steel Pipe Dumping",
+    "risk": "Preliminary determinations are subject to change before final administrative review conclusions.",
+    "score": 55,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [],
+  "source": "Federal Register",
+  "threshold": 70,
+  "ticker": "",
+  "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26207/circular-welded-non-alloy-steel-pipe-from-the-republic-of-korea-preliminary-results-and-rescission",
   "version": 1
  },
  "39c26de8e7e21e88f2e8ff2092a6c9c4b27d689021854ed74ab4f4e9ac43cdf4": {
@@ -533,6 +790,56 @@
   "url": "https://www.sec.gov/Archives/edgar/data/2140859/000119312526506235/0001193125-26-506235-index.htm",
   "version": 1
  },
+ "3f1938878d094931e012c5eb61e670978c6e32bb85c3431b2cc0d3aede72e033": {
+  "delivered": {},
+  "filtered": true,
+  "form": "6-K",
+  "observed": "2026-12-23T18:21:44.172557+00:00",
+  "published": "2026-12-23T17:29:32+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "PHAR",
+  "url": "https://www.sec.gov/Archives/edgar/data/1828316/000182831626000057/0001828316-26-000057-index.htm",
+  "version": 1
+ },
+ "438d15d42ccac024cc0c9c5068ee82fa454f585066126f4e4bef43ccffce0e34": {
+  "delivered": {},
+  "form": "EFFECT",
+  "issuer": "2098395",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-23T18:22:10.122965+00:00",
+  "published": "2026-12-23T05:15:12+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "IMC Rare Earths Ltd received a Notice of Effectiveness from the SEC for its Form F-1 registration statement.",
+    "bias": "bullish",
+    "channel": "warrant-alerts",
+    "event_date": "2026-12-22",
+    "evidence": "Effectiveness Date: December 22, 2026 4:00 P.M. Form: F-1 CIK: 0002098395 Company Name: IMC Rare Earths Ltd",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "IMC Rare Earths Secures SEC Form F-1 Effectiveness",
+    "risk": "Effectiveness does not indicate immediate selling or guaranteed market liquidity.",
+    "score": 50,
+    "status": "intraday"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "IMC",
+  "url": "https://www.sec.gov/Archives/edgar/data/2098395/999999999526003923/9999999995-26-003923-index.htm",
+  "version": 1
+ },
  "4b085d96386689f430eb9f29934dd9391afa3bb67f84013e676fd5115ee9eb3d": {
   "delivered": {},
   "filtered": true,
@@ -583,6 +890,19 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1828673/000149315226057782/0001493152-26-057782-index.htm",
   "version": 1
  },
+ "4b424a1bef4a05e21e69340454394bcde6dd016fdd67fd4f2f7eb9cf6002642d": {
+  "delivered": {},
+  "filtered": true,
+  "form": "6-K",
+  "observed": "2026-12-23T18:21:35.762827+00:00",
+  "published": "2026-12-23T18:12:13+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "HSBC/HBCYF",
+  "url": "https://www.sec.gov/Archives/edgar/data/1089113/000165495426010809/0001654954-26-010809-index.htm",
+  "version": 1
+ },
  "4d59ec771d4f38c9b204f6d20c256275919ed26886c80226ef894a313154ebb9": {
   "delivered": {},
   "observed": "2026-12-15T19:13:38.385937+00:00",
@@ -612,6 +932,117 @@
   ],
   "source": "legacy",
   "ticker": "BHIC",
+  "version": 1
+ },
+ "4e625047ec4febf1510fad3d774eeea86acb359a8ecb2488690e4c36e5bbb624": {
+  "delivered": {},
+  "form": "S-1",
+  "issuer": "2118032",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-24T03:32:38.280053+00:00",
+  "published": "2026-12-23T21:51:15+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Resale prospectus covers up to 30.6 million shares including PIPE shares issued December 23, 2026, and business combination shares.",
+    "bias": "mixed",
+    "channel": "financing-alerts",
+    "event_date": "2026-12-23",
+    "evidence": "up to 30,635,312 shares of common stock",
+    "features": {
+     "evidence_score": 20,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": false
+    },
+    "headline": "Oak Hill Bio Files Resale Prospectus for Common Stock",
+    "risk": "Potential downward pressure on share price from secondary offering and resale volume.",
+    "score": 55,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "RACC",
+  "url": "https://www.sec.gov/Archives/edgar/data/2118032/000119312526508731/0001193125-26-508731-index.htm",
+  "version": 1
+ },
+ "4f16dc48a46eca408cb0f748666d3f4c1083c17cc50d3823b6952903e72c65e1": {
+  "delivered": {},
+  "form": "424B5",
+  "issuer": "1806904",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-23T18:22:10.109638+00:00",
+  "published": "2026-12-23T17:14:05+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "EZGO filed a prospectus supplement for an offering of up to 1.5 million ordinary shares or pre-funded warrants alongside ordinary warrants.",
+    "bias": "bearish",
+    "channel": "warrant-alerts",
+    "event_date": "2026-12-22",
+    "evidence": "Aggregate gross proceeds at closing will be up to US$3,000,000, reduced by US$0.001 for each Pre-Funded Warrant sold.",
+    "features": {
+     "evidence_score": 45,
+     "freshness": 30,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": false
+    },
+    "headline": "EZGO Technologies Announces Up to $3M Registered Offering",
+    "risk": "High dilution risk from zero price exercise features and immediate warrant exercisability.",
+    "score": 65,
+    "status": "intraday"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "EZGO",
+  "url": "https://www.sec.gov/Archives/edgar/data/1806904/000121390026132267/0001213900-26-132267-index.htm",
+  "version": 1
+ },
+ "51819d3c26c4451e5ac673e515ab5af6d04ebe027ccc74c24d9b3f11c80ab142": {
+  "delivered": {},
+  "form": "S-1",
+  "issuer": "1763950",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-23T23:21:26.004524+00:00",
+  "published": "2026-12-23T22:15:32+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Files for resale of common stock underlying purchase warrants and placement agent warrants issued in a September 30, 2026 private placement.",
+    "bias": "neutral",
+    "channel": "warrant-alerts",
+    "event_date": "2026-09-30",
+    "evidence": "The selling stockholders identified in this prospectus may from time to time sell up to 3,853,210 shares of our common stock, representing shares issuable upon the exercise of warrants",
+    "features": {
+     "evidence_score": 15,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": true
+    },
+    "headline": "Lantern Pharma Files S-1 for Resale of Warrant Shares",
+    "risk": "Reported event is older than 14 days; freshness and market pricing unknown. Going concern warnings highlighted; potential future overhang if warrants are exercised and shares are sold.",
+    "score": 40,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "LTRN",
+  "url": "https://www.sec.gov/Archives/edgar/data/1763950/000149315226058221/0001493152-26-058221-index.htm",
   "version": 1
  },
  "51bd4f6a92b2446239d080cc39c0a98002757556b62a6f9128661c93ecfcf4f1": {
@@ -658,6 +1089,32 @@
   "ticker": "EGHT",
   "version": 1
  },
+ "5a19c0e730a4ad07e7f57b3ce6bb2df1163757715177e2f8bf145250fe95a953": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2026-12-24T03:32:28.628603+00:00",
+  "published": "2026-12-23T22:17:58+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "DJCO",
+  "url": "https://www.sec.gov/Archives/edgar/data/783412/000143774926040702/0001437749-26-040702-index.htm",
+  "version": 1
+ },
+ "60ceb130ccd43b0e13994d2d17cd19744d14b014695182c190ded3791665bbac": {
+  "delivered": {},
+  "filtered": true,
+  "form": "10-Q",
+  "observed": "2026-12-23T23:21:17.936758+00:00",
+  "published": "2026-12-23T22:21:38+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "OPTT",
+  "url": "https://www.sec.gov/Archives/edgar/data/1378140/000149315226058232/0001493152-26-058232-index.htm",
+  "version": 1
+ },
  "6204254e264f2e70fcb5edbeb5e1d77c5af57df3a9a71b08907a32ac53b97e38": {
   "delivered": {},
   "filtered": true,
@@ -684,6 +1141,43 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000134/0001868275-26-000134-index.htm",
   "version": 1
  },
+ "6d0e59e6c11bf217db1c9a4c2aa69ac96842162e8b796e6a6040ef9e17c3a8fc": {
+  "delivered": {},
+  "form": "424B3",
+  "issuer": "947263",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-23T23:21:28.546545+00:00",
+  "published": "2026-12-23T16:54:31+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Toronto-Dominion Bank filed a preliminary pricing supplement for callable contingent interest barrier notes linked to three major equity indices.",
+    "bias": "neutral",
+    "channel": "financing-alerts",
+    "event_date": "",
+    "evidence": "The Toronto-Dominion Bank $\u2022 Callable Contingent Interest Barrier Notes Linked to the Least Performing of the Dow Jones Industrial Average \u00ae , the Nasdaq-100 Index \u00ae and the Russell 2000 \u00ae Index Due on or about December 20, 2029",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Toronto-Dominion Bank Offers Callable Contingent Interest Barrier Notes",
+    "risk": "Estimated value of the notes is expected to be less than the public offering price; subject to market conditions and issuer call risk.",
+    "score": 55,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "TD/TDBCP",
+  "url": "https://www.sec.gov/Archives/edgar/data/947263/000114036126049390/0001140361-26-049390-index.htm",
+  "version": 1
+ },
  "6fc8d786c6063c8f0d4112fbe50d563b4cd8dde9804b63373c2d5aa10fb9c80c": {
   "delivered": {},
   "filtered": true,
@@ -695,6 +1189,106 @@
   "source": "SEC",
   "ticker": "EXK",
   "url": "https://www.sec.gov/Archives/edgar/data/1277866/000106299326006661/0001062993-26-006661-index.htm",
+  "version": 1
+ },
+ "728e25123c07e570abd85d5234f0b50fa1e7584da234c8c743991f1e6e64e19b": {
+  "delivered": {},
+  "form": "424B3",
+  "issuer": "831001",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-23T18:22:10.092917+00:00",
+  "published": "2026-12-23T16:58:10+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Citigroup Global Markets Holdings filed an amended pricing supplement regarding its medium-term senior notes linked to a custom index.",
+    "bias": "neutral",
+    "channel": "financing-alerts",
+    "event_date": "2026-12-23",
+    "evidence": "This Amended and Restated Pricing Supplement No. 2026-USNCH35393 is being filed to revise the maximum underwriting fee.",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Citigroup Files Revised Pricing Supplement for Senior Notes",
+    "risk": "Debt securities are unsecured, do not pay interest, and do not guarantee principal repayment.",
+    "score": 40,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "C/C-PN/C-PR/DWTS/UWTU",
+  "url": "https://www.sec.gov/Archives/edgar/data/831001/000095010326019712/0000950103-26-019712-index.htm",
+  "version": 1
+ },
+ "7476b0a7acd7b6fe33d0a9cdcad3d8dda398323561047038e0abf9fc488b32cb": {
+  "delivered": {},
+  "form": "424B3",
+  "issuer": "876343",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-24T03:32:32.608121+00:00",
+  "published": "2026-12-23T22:15:20+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Lineage Cell Therapeutics registered the resale of over 2.1 million common shares issued for the acquisition of NeuroAirmid Therapeutics.",
+    "bias": "neutral",
+    "channel": "material-events",
+    "event_date": "2026-12-22",
+    "evidence": "The selling shareholders acquired the shares offered by this prospectus in connection with our acquisition of NeuroAirmid Therapeutics, Inc.",
+    "features": {
+     "evidence_score": 0,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": true
+    },
+    "headline": "Lineage Cell Therapeutics Files Resale Prospectus for NeuroAirmid Acquisition Shares",
+    "risk": "Resale of shares by selling shareholders could create downward pressure on the market price of common shares.",
+    "score": 50,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "LCTX",
+  "url": "https://www.sec.gov/Archives/edgar/data/876343/000119312526508812/0001193125-26-508812-index.htm",
+  "version": 1
+ },
+ "74ef6b52f478a6ef7ed0f50cfa6a736423f47ed87ea297f1373573090e3505ee": {
+  "delivered": {},
+  "filtered": true,
+  "form": "6-K",
+  "observed": "2026-12-23T18:21:46.790746+00:00",
+  "published": "2026-12-23T17:02:45+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "E/EIPAF",
+  "url": "https://www.sec.gov/Archives/edgar/data/1002242/000117494726001060/0001174947-26-001060-index.htm",
+  "version": 1
+ },
+ "754355456d19dc2ba3b02bd8e5ae5be70ec45e5ebeeaac8b3ce2dab7ce186d11": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2026-12-24T03:32:26.950018+00:00",
+  "published": "2026-12-23T22:18:34+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "SUIG",
+  "url": "https://www.sec.gov/Archives/edgar/data/1425355/000114036126049475/0001140361-26-049475-index.htm",
   "version": 1
  },
  "796684382874669abf8a9eb64f77b2e1b7ab5792b53351f15856659080efa3d3": {
@@ -749,6 +1343,68 @@
   "source": "SEC",
   "ticker": "EXK",
   "url": "https://www.sec.gov/Archives/edgar/data/1277866/000117184326008233/0001171843-26-008233-index.htm",
+  "version": 1
+ },
+ "82b9567d310ec2bb44d0e7e1d4f4438b3dae227f1aeb8897b9fe92deb05bba8e": {
+  "delivered": {
+   "material-events": "2026-12-24T03:32:32.571061+00:00"
+  },
+  "form": "S-3",
+  "issuer": "2042022",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-24T03:32:32.369732+00:00",
+  "published": "2026-12-23T21:20:43+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "WhiteFiber received $200 million for its NC-1 data center but slashed cloud services guidance and contracted values due to tightening credit.",
+    "bias": "bearish",
+    "channel": "material-events",
+    "daily": {
+     "days": [
+      "2026-12-24",
+      "2026-12-28",
+      "2026-12-30"
+     ],
+     "fee": 1.3
+    },
+    "event_date": "2026-12-23",
+    "evidence": "In light of tightening credit markets and evolving regulatory requirements, we expect Cloud Services total contracted value to be materially below previously disclosed amounts.",
+    "features": {
+     "evidence_score": 0,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": true
+    },
+    "headline": "WhiteFiber Announces NC-1 Project Funding and Cloud Services Guidance Reduction",
+    "risk": "Potential inability to modify or terminate customer agreements could leave the company obligated to perform under unfavorable terms.",
+    "score": 85,
+    "status": "eligible"
+   }
+  ],
+  "sent": [
+   "material-events"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "WYFI",
+  "url": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026132493/0001213900-26-132493-index.htm",
+  "version": 1
+ },
+ "86cb07b657846c5355f228e9842f814c33386f67bc6a49d3fd01e81a64622a94": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2026-12-23T18:21:36.735973+00:00",
+  "published": "2026-12-23T18:03:15+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "LGVT",
+  "url": "https://www.sec.gov/Archives/edgar/data/787496/000182912626013768/0001829126-26-013768-index.htm",
   "version": 1
  },
  "880e3117644682f6b19d50d0221a16d7a32257b2c10b1597c300cb8f550c0e9e": {
@@ -866,6 +1522,56 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1410428/000110465926139730/0001104659-26-139730-index.htm",
   "version": 1
  },
+ "8d1474cfe8a09471ad986e2c82854a48ac216c28af832f28fe1f78a5abb12666": {
+  "delivered": {},
+  "form": "EFFECT",
+  "issuer": "934563",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-24T03:32:38.268393+00:00",
+  "published": "2026-12-23T05:15:10+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "SEC notice of effectiveness issued for Form N-14 relating to fund reorganization and ETF share classes.",
+    "bias": "neutral",
+    "channel": "regulatory-alerts",
+    "event_date": "2026-12-22",
+    "evidence": "Effectiveness Date: December 22, 2026",
+    "features": {
+     "evidence_score": 0,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": true
+    },
+    "headline": "Notice of Effectiveness for HC Capital Trust Form N-14",
+    "risk": "Standard regulatory filing process with minimal direct market impact.",
+    "score": 40,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "",
+  "url": "https://www.sec.gov/Archives/edgar/data/934563/999999999526003921/9999999995-26-003921-index.htm",
+  "version": 1
+ },
+ "8eec735adef31ef9c25c883b28157437ca831674abdadf177b723e46134c2f83": {
+  "delivered": {},
+  "filtered": true,
+  "form": "10-Q",
+  "observed": "2026-12-23T18:21:37.158755+00:00",
+  "published": "2026-12-23T18:00:14+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "CLEV",
+  "url": "https://www.sec.gov/Archives/edgar/data/1414382/000147793226007705/0001477932-26-007705-index.htm",
+  "version": 1
+ },
  "92e7e1d800d39e48ad6a36923fa186d9fae4d17256c8940b1e25455e4db868dc": {
   "delivered": {},
   "form": "8-K",
@@ -909,6 +1615,45 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1168165/000186827526000134/0001868275-26-000134-index.htm",
   "version": 1
  },
+ "9c1bb6c7dd940664f3ff2b0bc147549a4f20eeba991a533caca709fa6fc8c141": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2026-12-23T18:21:41.960391+00:00",
+  "published": "2026-12-23T17:49:35+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "CHDN",
+  "url": "https://www.sec.gov/Archives/edgar/data/20212/000002021226000093/0000020212-26-000093-index.htm",
+  "version": 1
+ },
+ "9cd594b20578fe2685f14ec94f1b7ba02d9437f58d6780e28cdf8ecee40dc237": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2026-12-23T23:21:18.691192+00:00",
+  "published": "2026-12-23T22:21:13+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "ALCO",
+  "url": "https://www.sec.gov/Archives/edgar/data/3545/000119312526508828/0001193125-26-508828-index.htm",
+  "version": 1
+ },
+ "9df373a176e7ded346d7bba284a522d0075754ef8257e47163e4d138be1e57b7": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2026-12-23T23:21:15.223182+00:00",
+  "published": "2026-12-23T22:25:27+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "LGCY",
+  "url": "https://www.sec.gov/Archives/edgar/data/1836754/000149315226058236/0001493152-26-058236-index.htm",
+  "version": 1
+ },
  "a3ff63b77e8a86c392662e467be4b48f218930f0f93fd73b17fdc1ea81577378": {
   "delivered": {},
   "form": "8-K",
@@ -924,6 +1669,19 @@
   "threshold": 70,
   "ticker": "RWAX",
   "url": "https://www.sec.gov/Archives/edgar/data/1119190/000149315226057930/0001493152-26-057930-index.htm",
+  "version": 1
+ },
+ "a842a7256433ae450a2823e58d34080ebf088348d199fbd27a4c2cf417f252c1": {
+  "delivered": {},
+  "filtered": true,
+  "form": "6-K",
+  "observed": "2026-12-23T18:21:44.926548+00:00",
+  "published": "2026-12-23T17:25:01+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "AKO-A/AKO-B",
+  "url": "https://www.sec.gov/Archives/edgar/data/925261/000110465926140485/0001104659-26-140485-index.htm",
   "version": 1
  },
  "a8bbbdddf8eb3dbd0878ce908bdb6473f93b0960d9b336a1e86eb8c5f59a387e": {
@@ -994,6 +1752,49 @@
   "url": "https://www.sec.gov/Archives/edgar/data/2171217/000217121726000002/0002171217-26-000002-index.htm",
   "version": 1
  },
+ "aa7f438684c24e4ddfc10bde1558bdf9bb6dad6acd51835781fff560b5bd0cd7": {
+  "delivered": {},
+  "filtered": true,
+  "form": "10-Q",
+  "observed": "2026-12-24T03:32:20.455811+00:00",
+  "published": "2026-12-23T22:09:25+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "GSHD",
+  "url": "https://www.sec.gov/Archives/edgar/data/1726978/000172697826000101/0001726978-26-000101-index.htm",
+  "version": 1
+ },
+ "ae5a70347532796710ce31339fb24196fa354ac9786909d82f5a68c627215bf9": {
+  "delivered": {},
+  "filtered": true,
+  "form": "10-Q",
+  "observed": "2026-12-23T23:21:06.366101+00:00",
+  "published": "2026-12-23T22:31:12+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "SRCO",
+  "url": "https://www.sec.gov/Archives/edgar/data/318299/000149315226058237/0001493152-26-058237-index.htm",
+  "version": 1
+ },
+ "aea98856b9c7256e5ad8b4d404e69777b589ee4bd7d986b8ce5118fbb6a3391f": {
+  "delivered": {},
+  "form": "424B5",
+  "issuer": "1949257",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-24T03:32:32.593374+00:00",
+  "published": "2026-12-23T22:16:46+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "RADX/RDPTF",
+  "url": "https://www.sec.gov/Archives/edgar/data/1949257/000121390026132610/0001213900-26-132610-index.htm",
+  "version": 1
+ },
  "aeac17cd34610a23169fe065b70df779121d558635a05af41c285b228e218aec": {
   "delivered": {},
   "observed": "2026-12-18T00:51:11.703506+00:00",
@@ -1025,6 +1826,23 @@
   "ticker": "BB",
   "version": 1
  },
+ "af1a274ddc051db7a8b4b03578d995ef1064c7f830d3c97794df9206919146a5": {
+  "delivered": {},
+  "form": "424B3",
+  "issuer": "1411690",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-23T23:21:25.992736+00:00",
+  "published": "2026-12-23T22:30:18+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "BNGO",
+  "url": "https://www.sec.gov/Archives/edgar/data/1411690/000141169026000072/0001411690-26-000072-index.htm",
+  "version": 1
+ },
  "b03fb361b2ae52fa9a44448123c44c41744a10c290d0f02a74165f9fd697ec71": {
   "delivered": {},
   "filtered": true,
@@ -1036,6 +1854,55 @@
   "source": "SEC",
   "ticker": "MDXR",
   "url": "https://www.sec.gov/Archives/edgar/data/2001249/000121390026131781/0001213900-26-131781-index.htm",
+  "version": 1
+ },
+ "b8115a61c2e01ba147789afd488763d1859315ee9eb451b99a98bae57669129e": {
+  "delivered": {
+   "earnings-guidance": "2026-12-24T03:32:38.631315+00:00"
+  },
+  "form": "8-K",
+  "issuer": "1506251",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-24T03:32:38.290915+00:00",
+  "published": "2026-12-23T22:20:14+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Reported full year 2026 results highlighting $9.2 million in revenues from LYMPHIR and going concern warning noting funds sufficient only through March 2027.",
+    "bias": "bearish",
+    "channel": "earnings-guidance",
+    "daily": {
+     "days": [
+      "2026-12-24",
+      "2026-12-28",
+      "2026-12-30"
+     ],
+     "fee": 1.3
+    },
+    "event_date": "2026-12-23",
+    "evidence": "Net loss applicable to common stockholders was $48.2 million, or $(1.98) per share, in fiscal 2026",
+    "features": {
+     "evidence_score": 20,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": false
+    },
+    "headline": "Citius Pharmaceuticals Reports FY 2026 Financial Results",
+    "risk": "Substantial doubt about ability to continue as a going concern and requirement for additional capital.",
+    "score": 75,
+    "status": "eligible"
+   }
+  ],
+  "sent": [
+   "earnings-guidance"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "CTXR",
+  "url": "https://www.sec.gov/Archives/edgar/data/1506251/000121390026132618/0001213900-26-132618-index.htm",
   "version": 1
  },
  "c52c85cf3c289bb869122f53539ae6769c53f58252d55092d390799a3e11044b": {
@@ -1454,6 +2321,40 @@
   "threshold": 70,
   "ticker": "SXTP/SXTPW",
   "url": "https://www.sec.gov/Archives/edgar/data/1946563/999999999526003915/9999999995-26-003915-index.htm",
+  "version": 1
+ },
+ "ee31e88ab76a378a453f30889f75b9432d66864e7e9f1dc5bf76aadf6fd66314": {
+  "delivered": {},
+  "form": "424B5",
+  "issuer": "1981662",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-23T23:21:26.015432+00:00",
+  "published": "2026-12-23T22:25:36+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "NIVF/NIVFW",
+  "url": "https://www.sec.gov/Archives/edgar/data/1981662/000121390026132634/0001213900-26-132634-index.htm",
+  "version": 1
+ },
+ "f121d39351d9ef0cea5cc6020128fa1f4f46aee8e2b75013801d308d291c37d8": {
+  "delivered": {},
+  "form": "S-3",
+  "issuer": "1615165",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-23T23:21:26.029813+00:00",
+  "published": "2026-12-23T22:02:00+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "VERI",
+  "url": "https://www.sec.gov/Archives/edgar/data/1615165/000119312526508765/0001193125-26-508765-index.htm",
   "version": 1
  },
  "f37e6b68f7576eb77a060bc1ea4319bde10788d24ba310b85a397b39de891f0a": {
