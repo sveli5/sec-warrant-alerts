@@ -5,8 +5,8 @@
 Repository: https://github.com/sveli5/sec-warrant-alerts
 Owner: sveli5
 Last known deployment: December 21, 2026
-Last known merged PR: #10
-Last known main commit: f0f79b8
+Last known merged PR: #13
+Last known main commit (watchlist feature base): c1a39b2
 Phase 1 base on main: 23f4380
 Runtime: Python 3.11
 Infrastructure: GitHub Actions, GitHub data branches, Discord webhooks
@@ -59,6 +59,163 @@ This section supersedes earlier plans for the covered diagnostics.
   as mutually exclusive funnel stages. Missing outcomes stay unpriced.
 - Validate the final priced sample independently. Correcting a ticker cannot
   recover a missing market date. A partial run cannot establish profitability.
+
+## Dilution Proximity Watchlist · 2026-12-23
+
+Research-only proactive screen appended to the existing daily pre-market
+Discord webhook. It does not change live T1/T2/T3 alert selection, scoring, or
+formatting. Deterministic scores are unvalidated heuristics, not probabilities
+or a trade signal.
+
+### Files and workflows
+
+- `dilution_watchlist.py` — discovery, SEC/XBRL analysis, deterministic score,
+  Discord embed, point-in-time store, outcome resolver, CLI, and research
+  export. It reuses `catalyst_scanner.fetch`/`Page`/`sec_events` and
+  `prices.query`; it makes no Gemini/LLM calls and adds no dependencies.
+- `scanner.py` — existing pre-market scan is unchanged. `send_discord` now
+  accepts optional `embeds`; `watchlist_embeds_safe()` catches all watchlist
+  failures and returns `[]` so live alerts always send. The daily webhook still
+  posts one payload even when there are no new live alerts, now appending the
+  watchlist embed. If Discord rejects the embed, the content alert is retried
+  without embeds.
+- `.github/workflows/morning_scan.yml` — passes `SEC_USER_AGENT` to
+  `scanner.py`, restores/saves `.catalyst-state` cache under prefix
+  `dilution-watchlist-v1-`, and has a separate failure-isolated
+  `archive-watchlist` job that exports snapshots/outcomes to
+  `research/dilution_watchlist/` on `catalyst-data` only.
+- `test_dilution_watchlist.py` — unittest coverage (run without pytest via
+  `python3 -m unittest discover -q`; full suite 140 tests OK as of this
+  change).
+- `.gitignore` — ignores runtime `.catalyst-state/`.
+
+Default persistent store: `.catalyst-state/dilution_watchlist.json`
+(override with `DILUTION_WATCHLIST_FILE` or `--store`). Runtime state never
+goes on `catalyst-data`; only exported point-in-time research does.
+
+### Screening rules (`DEFAULT_CONFIG`)
+
+- Default minimum market cap `$500M` (`DILUTION_WATCHLIST_MIN_MARKET_CAP`,
+  `--min-market-cap`). Watchlist-only; live alerts are unaffected.
+- Estimated cash runway below `9` months (`DILUTION_WATCHLIST_MAX_RUNWAY_MONTHS`,
+  `--max-runway-months`). Runway = unrestricted cash + liquid short-term
+  investments / average monthly operating cash burn. It prefers the latest two
+  standalone fiscal quarters, derives standalone quarters from YTD differences,
+  handles alternative XBRL tags, amendments and fiscal-year starts without
+  mixing years, never double-counts overlapping cash/investment tags, and
+  classifies positive OCF separately (not as burn). Reliable post-balance-sheet
+  gross proceeds from priced/completed primary offerings are added with source
+  and date; announced-only, "up to", debt, and ambiguous figures are excluded.
+  Missing values remain missing with machine-readable reasons; incomplete
+  companies are flagged and retained rather than permanently excluded.
+- Registration intelligence parses S-1/S-1/A/S-3/S-3/A/S-3ASR/S-3ASR/A,
+  EFFECT, RW, 424B variants and financing 8-Ks. EFFECT is matched to a
+  registration strictly by SEC file number; S-3ASR is marked auto-effective on
+  filing; withdrawals, expiry estimates, likely exhaustion from reliable
+  offering sizes, amendments, primary vs resale, ATM/registered direct/equity
+  line/convertible/warrant/public equity/private placement, and announced vs
+  priced/completed stages are tracked with uncertainty fields. Recent resale
+  only prospectuses are distinguished from primary new-share dilution.
+- Existing 8-K debt-only financings and debt-only 424B2 prospectuses are
+  excluded after document inspection. At least one active/pending equity
+  registration or recent non-debt financing/prospectus filing is required for
+  watchlist eligibility, alongside market cap, runway, and score thresholds.
+
+### Score (0–100, configurable weights)
+
+Components: financial urgency 30, financing capacity 25, financing intent 35,
+market conditions 10. Each component scales linearly if weights change.
+Correlated signals (e.g. offering 424B5 plus financing 8-K plus related shelf)
+are grouped/limited rather than added without bound. Bands: `HOT / IMMINENT`
+80–100, `WARMING UP` 50–79, `ON RADAR` 25–49, `LOW PRIORITY` 0–24. Output
+includes component points/factors and a deterministic `next_trigger`.
+Candidates are labelled `PREDICTIVE` (pre-announcement setup) or
+`ALREADY ANNOUNCED` (recent offering/financing filing); both remain separable
+in the store/export.
+
+### Discovery, caching, and efficiency
+
+- Discovers CIKs from recent SEC current-filing Atom feeds (`S-1/S-3/424B/
+  EFFECT/RW/8-K` forms) over `discovery_hours=96`; no whole-market financial
+  scan. A cheap `dei:EntityCommonStockSharesOutstanding` companyconcept check
+  pre-filters small caps before larger calls; rough below-half-cap names are
+  skipped.
+- Persistent store caches submissions (12h), shares (7d), companyfacts (7d or
+  when a new 10-K/10-Q appears), parsed document metadata (14d, not full text),
+  market closes (12h), sparse market history, and snapshots/outcomes.
+  Third-party JSON cache stores only trimmed submissions fields and parsed text
+  metadata. Existing non-feed candidates are carried forward and refreshed
+  every 72h (`existing_refresh_hours`) rather than fetched daily; new filings
+  re-enter through the feeds immediately. A bounded discovery backlog keeps
+  deferred CIKs for up to 14 days (`backlog_max_age_days`) and processes up to
+  60 profiles per run (`max_profiles_per_run`), rotating transient failures by
+  attempt count.
+- Bounded per-run budgets: `max_companyfacts_per_run=35`,
+  `max_doc_inspections=40`, `max_runtime_seconds=540`, and a submission
+  circuit breaker after 5 consecutive errors. Deferred financial/data requests
+  stay flagged `financials_pending` for the next run. Market closes/history and
+  outcome bars use batched exact-date queries (avoiding DoltHub range-scan
+  timeouts) with graceful stale-cache/no-data degradation; market failures never
+  block the run or live alerts.
+- Snapshot outcome tracking skips snapshots younger than 12h, processes pending
+  snapshots incrementally, and uses events strictly after the snapshot
+  timestamp (same-day date-only filings ignored conservatively). Tracks
+  qualifying primary equity offerings within 7/14/30 days, lead time, financing
+  type/size and size-to-market-cap (when available), plus underlying stock
+  returns at 1/3/5 trading days using only daily closes whose session close is
+  strictly after the snapshot timestamp and entry price date (even when the
+  snapshot price is stale). A no-offering final decision requires submissions
+  fetched after the window closed. Returns are descriptive only; no options
+  expectancy claim is made.
+
+### Discord embed
+
+One embed appended to the daily scanner payload; all candidates sorted by
+score and deduped by ticker. Displays up to 10 eligible candidates with
+ticker, market cap, score/status, predictive/already-announced flag, runway,
+registration stage, top factors, next trigger, and SEC links. Enforces content
+≤2,000 chars, field name/value limits, ≤25 fields, description ≤4,096 chars,
+and ≤6,000 aggregate embed chars; lower-priority entries are trimmed (compact
+form first, then dropped) and never padded with ineligible/low-quality names.
+If there are no eligible candidates, the embed says so explicitly.
+
+### Final real-data dry run (2026-12-23/24 UTC, no Discord post)
+
+Dry run against live SEC feeds and DoltHub with a fresh store:
+213 feed events, 178 feed CIKs, 60 profiles selected (47 relevant profiles),
+118 deferred to backlog, 19 candidates evaluated/stored, 2 eligible/displayed,
+15 point-in-time snapshots, 0 outcome records (all snapshots fresh <12h).
+No feed, market, or history errors. Pending evaluation budget: 23/35
+companyfacts requests and 40 document inspections used. Runtime ~269s total
+(discovery 17.3s, submissions 32.0s, market latest 104.9s, profile evaluation
+71.0s, market history 44.4s) within the 540s budget.
+
+Example output (embed 1,478 chars / 2 fields): SWRD — HOT / IMMINENT (87/100)
+[ALREADY ANNOUNCED], MCap $527.6M, runway 2.1 mo, S-1 pending, 8-K
+public_equity factor; ETH — HOT / IMMINENT (82.5/100) [PREDICTIVE], MCap
+$1.40B, estimated runway 0.0 mo (stale financials flagged), S-3/A pending.
+Both have SEC links and next triggers. Other stored names were ineligible due
+to high runway, positive OCF, or missing market cap; incomplete names (e.g.
+EVOH, RACC, AVAC) were retained with missing reasons instead of dropped.
+
+### Known limitations / next evaluation
+
+- Scores, runway, shelf capacity, expiry/exhaustion estimates and financing
+  stage are heuristic/text-derived and unvalidated. Shelf capacity is only
+  populated when reliably stated; many effective shelves show "capacity
+  unknown".
+- SEC text parsing is deterministic keyword/context based; unusual filings,
+  exhibits, foreign issuers, multi-class shares, fiscal calendars and amended
+  documents may require review and appear as uncertainty/missing flags.
+- DoltHub coverage/timing can be stale or unavailable; missing prices/history
+  are flagged and can make a candidate ineligible for display rather than
+  imputed.
+- Production promotion is not warranted. After accumulating forward snapshots
+  on `catalyst-data`, evaluate predictive (pre-announcement) candidates
+  separately from already-announced detections: offering hit rates at 7/14/30
+  days, lead time, size-to-market-cap, and descriptive 1/3/5-day stock returns,
+  eventually with a proper event study; do not infer options expectancy from
+  stock returns alone.
 
 Documentation accuracy
 
