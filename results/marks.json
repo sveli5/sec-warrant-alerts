@@ -1,4 +1,12 @@
 {
+ "0001104659-22-113967": {
+  "complete": false,
+  "execution_mode": "eod_proxy",
+  "quote_source": "eod_close",
+  "status": "missing entry",
+  "strategy_version": "v2_daily_7_45",
+  "tries": 1
+ },
  "0001564590-22-004009": {
   "cap": 2450249219.0,
   "complete": false,
