@@ -9,6 +9,7 @@ on:
 jobs:
   run-scanner:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -16,8 +17,78 @@ jobs:
           python-version: '3.11'
       - name: Install libraries
         run: pip install requests beautifulsoup4 lxml google-genai
+      - name: Restore dilution watchlist state
+        uses: actions/cache/restore@v4
+        with:
+          path: .catalyst-state
+          key: dilution-watchlist-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: dilution-watchlist-v1-
       - name: Run SEC Scanner
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          DILUTION_WATCHLIST_FILE: .catalyst-state/dilution_watchlist.json
         run: python scanner.py
+      - name: Save dilution watchlist state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .catalyst-state
+          key: dilution-watchlist-v1-${{ github.run_id }}-${{ github.run_attempt }}
+
+  archive-watchlist:
+    needs: run-scanner
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Restore dilution watchlist state
+        uses: actions/cache/restore@v4
+        with:
+          path: .catalyst-state
+          key: dilution-watchlist-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: dilution-watchlist-v1-
+      - name: Prepare separate research branch
+        run: |
+          if git ls-remote --exit-code origin refs/heads/catalyst-data; then
+            git fetch --depth=1 origin refs/heads/catalyst-data
+            git worktree add --detach ledger FETCH_HEAD
+          else
+            git worktree add --detach ledger HEAD
+            git -C ledger switch --orphan catalyst-data
+          fi
+      - name: Export point-in-time watchlist research
+        env:
+          DILUTION_WATCHLIST_FILE: .catalyst-state/dilution_watchlist.json
+        run: |
+          test -f "$DILUTION_WATCHLIST_FILE" || exit 0
+          python dilution_watchlist.py --store "$DILUTION_WATCHLIST_FILE" \
+            --export ledger/research/dilution_watchlist --export-only
+      - name: Persist research only
+        if: always()
+        run: |
+          test -d ledger/research/dilution_watchlist || exit 0
+          cd ledger
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config user.name 'github-actions[bot]'
+          git add -- research/dilution_watchlist
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive dilution watchlist snapshots and outcomes"
+            for attempt in 1 2 3; do
+              if git push origin HEAD:refs/heads/catalyst-data; then
+                break
+              fi
+              if [ "$attempt" = "3" ]; then
+                exit 1
+              fi
+              git fetch --depth=1 origin refs/heads/catalyst-data
+              git rebase FETCH_HEAD
+            done
+          fi

@@ -14,6 +14,7 @@ TARGET_FORMS = ["424B5", "EFFECT", "S-1", "S-3"]
 
 client = genai.Client(api_key=GEMINI_API_KEY)
 
+
 def get_recent_filings():
     url = "https://sec.gov"
     resp = requests.get(url, headers=SEC_HEADERS, timeout=15)
@@ -27,6 +28,7 @@ def get_recent_filings():
                 filings.append({"form": form, "title": title, "index_url": link})
                 break
     return filings
+
 
 def get_filing_text(index_url):
     time.sleep(0.2) # Respect SEC 10 req/sec limit
@@ -42,6 +44,7 @@ def get_filing_text(index_url):
             text = BeautifulSoup(doc_resp.text, "html.parser").get_text(" ", strip=True)
             return text[:25000] # First ~25k chars covers cover page & summary
     return ""
+
 
 def analyze_with_ai(form, title, text):
     prompt = f"""
@@ -60,11 +63,33 @@ def analyze_with_ai(form, title, text):
     )
     return response.text.strip()
 
-def send_discord(message):
-    if message:
-        requests.post(DISCORD_WEBHOOK, json={"content": message[:1900]}, timeout=10)
 
-if __name__ == "__main__":
+def send_discord(message, embeds=None):
+    if not message and not embeds:
+        return None
+    payload = {"content": (message or "")[:1900]}
+    if embeds:
+        payload["embeds"] = embeds
+    response = requests.post(DISCORD_WEBHOOK, json=payload, timeout=10)
+    # If Discord rejects the appended watchlist embed, never let it suppress
+    # the existing live alert content.
+    if embeds and getattr(response, "status_code", 200) >= 400:
+        return requests.post(DISCORD_WEBHOOK, json={"content": payload["content"]}, timeout=10)
+    return response
+
+
+def watchlist_embeds_safe(now=None):
+    """Build the watchlist embed; any failure returns [] and never blocks alerts."""
+    try:
+        import dilution_watchlist
+        result = dilution_watchlist.run_watchlist(now=now)
+        return result.get("payload", {}).get("embeds", [])
+    except Exception as exc:
+        print(f"Watchlist skipped: {type(exc).__name__}")
+        return []
+
+
+def main():
     filings = get_recent_filings()
     alerts = []
     for f in filings[:20]: # Scans the 20 most recent matching filings
@@ -79,6 +104,13 @@ if __name__ == "__main__":
             print(f"Error on {f['title']}: {e}")
 
     if alerts:
-        send_discord("**🚨 PRE-MARKET SEC WARRANT & DILUTION HEADLINES:**\n\n" + "\n\n".join(alerts))
+        message = "**🚨 PRE-MARKET SEC WARRANT & DILUTION HEADLINES:**\n\n" + "\n\n".join(alerts)
     else:
-        send_discord("✅ **Pre-Market SEC Scan Complete:** No major warrant or EFFECT filings in the latest batch.")
+        message = "✅ **Pre-Market SEC Scan Complete:** No major warrant or EFFECT filings in the latest batch."
+    embeds = watchlist_embeds_safe()
+    send_discord(message, embeds=embeds)
+    return message, embeds
+
+
+if __name__ == "__main__":
+    main()
