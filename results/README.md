@@ -1,7 +1,7 @@
 # Historical SEC study
 
-400 / 10,000 sampled filings attempted.
-ambiguous 1 · intraday 1 · missing entry 1 · no direction 394 · observed 1 · read 400 · unmapped 2
+500 / 10,000 sampled filings attempted.
+ambiguous 1 · intraday 1 · missing entry 1 · no direction 493 · observed 1 · read 500 · unmapped 3
 
 Daily snapshots only. Primary test = three-session ATM return after spread and modeled fees.
 Stock results are directional and include stocks without option quotes. No live ranking changes.
