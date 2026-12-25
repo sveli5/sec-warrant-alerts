@@ -91,6 +91,19 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1784930/000106299326006662/0001062993-26-006662-index.htm",
   "version": 1
  },
+ "0b6d7aa5b149908a3b75e7ddc9e17cc5dc13e7bd4d1e39257fc298b54ae20641": {
+  "delivered": {},
+  "filtered": true,
+  "form": "10-Q",
+  "observed": "2026-12-24T18:00:22.005967+00:00",
+  "published": "2026-12-23T22:09:05+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "AIAI",
+  "url": "https://www.sec.gov/Archives/edgar/data/2096362/000149315226058213/0001493152-26-058213-index.htm",
+  "version": 1
+ },
  "0c15ad1de191a912a38c312d6e1611869ed4490b20daf438df652e42772580c3": {
   "delivered": {
    "material-events": "2026-12-23T03:27:56.152650+00:00"
@@ -167,6 +180,23 @@
   "threshold": 70,
   "ticker": "FEDU",
   "url": "https://www.sec.gov/Archives/edgar/data/1709819/999999999526003913/9999999995-26-003913-index.htm",
+  "version": 1
+ },
+ "131610e7eab5d69e5f85ca6f37d1aed61928eaef4700ca8ba0958bb9424340ec": {
+  "delivered": {},
+  "form": "8-K",
+  "issuer": "2060316",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-24T18:00:41.412195+00:00",
+  "published": "2026-12-23T22:23:14+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "",
+  "url": "https://www.sec.gov/Archives/edgar/data/2060316/000119312526508834/0001193125-26-508834-index.htm",
   "version": 1
  },
  "147f59753fc9515792630f25fd5fe9463eae4fa8aa3bd9e2984daa11528ed536": {
@@ -639,7 +669,9 @@
       "2026-12-28",
       "2026-12-30"
      ],
-     "fee": 1.3
+     "fee": 1.3,
+     "opening": 1.87,
+     "spot": 1.75
     },
     "event_date": "2026-12-21",
     "evidence": "Pursuant to the Initial Notice, the Company has until January 8, 2027 to submit a plan (the \u201cPlan of Compliance\u201d or \u201cPlan\u201d) to the Exchange",
@@ -1102,6 +1134,23 @@
   "url": "https://www.sec.gov/Archives/edgar/data/783412/000143774926040702/0001437749-26-040702-index.htm",
   "version": 1
  },
+ "5aa67de9767aee0f7f7de6c13fa318f79b0f5bffcabd534febb76120ed0d422d": {
+  "delivered": {},
+  "form": "424B3",
+  "issuer": "2064314",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-24T18:00:34.719534+00:00",
+  "published": "2026-12-23T22:13:30+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "TDOG",
+  "url": "https://www.sec.gov/Archives/edgar/data/2064314/000121390026132602/0001213900-26-132602-index.htm",
+  "version": 1
+ },
  "60ceb130ccd43b0e13994d2d17cd19744d14b014695182c190ded3791665bbac": {
   "delivered": {},
   "filtered": true,
@@ -1128,6 +1177,19 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126049274/0001140361-26-049274-index.htm",
   "version": 1
  },
+ "6566fb23f9943dc8c806ee57fc3c94f7a9f8491fee11916cb8812663b0346141": {
+  "delivered": {},
+  "filtered": true,
+  "form": "6-K",
+  "observed": "2026-12-24T18:00:20.742662+00:00",
+  "published": "2026-12-23T22:16:48+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "IPX",
+  "url": "https://www.sec.gov/Archives/edgar/data/1898601/000114036126049472/0001140361-26-049472-index.htm",
+  "version": 1
+ },
  "6a1db288c25ae0e488397573a8b889c0e9fa04252e5be7492823a7641640ea9d": {
   "delivered": {},
   "filtered": true,
@@ -1139,6 +1201,60 @@
   "source": "SEC",
   "ticker": "CEG",
   "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000134/0001868275-26-000134-index.htm",
+  "version": 1
+ },
+ "6aeaba323767607264d4b3aee4423a7003bd8a46b2b7536d382490723d4a2297": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2026-12-24T18:00:26.900806+00:00",
+  "published": "2026-12-23T22:16:14+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "ZVIA",
+  "url": "https://www.sec.gov/Archives/edgar/data/1854139/000143774926040700/0001437749-26-040700-index.htm",
+  "version": 1
+ },
+ "6c0ff0e4a958017277b15fb95ea94b6634744f13588e238ff3e175da11c614c5": {
+  "delivered": {
+   "material-events": "2026-12-24T18:00:35.411013+00:00"
+  },
+  "form": "424B5",
+  "issuer": "1591890",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-24T18:00:34.734269+00:00",
+  "published": "2026-12-23T21:45:27+00:00",
+  "rejected": 1,
+  "rows": [
+   {
+    "analysis": "Expansion of manufactured housing portfolio through five acquisitions totaling $13.8 million and a $1.4 million loan on Mars Hill MHC.",
+    "bias": "bullish",
+    "channel": "material-events",
+    "event_date": "2026-12-17",
+    "evidence": "between October 8, 2026 and December 17, 2026, the Company has allocated capital to complete the acquisition of five MHCs with an aggregate purchase price of $13.8 million.",
+    "features": {
+     "evidence_score": 15,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": true
+    },
+    "headline": "FG Communities Closes Multiple MHC Acquisitions and Borrowings",
+    "risk": "Integration risks and execution of property management agreements.",
+    "score": 70,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [
+   "material-events"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "FGC/FGCPP",
+  "url": "https://www.sec.gov/Archives/edgar/data/1591890/000149315226058183/0001493152-26-058183-index.htm",
   "version": 1
  },
  "6d0e59e6c11bf217db1c9a4c2aa69ac96842162e8b796e6a6040ef9e17c3a8fc": {
@@ -1228,6 +1344,62 @@
   "url": "https://www.sec.gov/Archives/edgar/data/831001/000095010326019712/0000950103-26-019712-index.htm",
   "version": 1
  },
+ "73a78efd1c9f79df46028745f6715dc87996f361aae5f65404a94d6fa9c9e96f": {
+  "delivered": {},
+  "form": "S-1",
+  "issuer": "1853070",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-24T18:00:34.704420+00:00",
+  "published": "2026-12-23T21:45:52+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Details financing terms including the Fifth Tranche Note and purchase agreements with DFU for committed equity financing.",
+    "bias": "neutral",
+    "channel": "financing-alerts",
+    "event_date": "2026-12-23",
+    "evidence": "At the Merger Closing, we issued a convertible note (the \u201cFifth Tranche Note\u201d) convertible into 75,000,000 shares of our common stock at a conversion price of $0.10.",
+    "features": {
+     "evidence_score": 45,
+     "freshness": 30,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": false
+    },
+    "headline": "SOAR AI Reports Fifth Tranche Note and Committed Equity Financing",
+    "risk": "Low share price, delisting risk from NYSE American, and dilution from large convertible notes.",
+    "score": 65,
+    "status": "no unique SEC ticker"
+   },
+   {
+    "analysis": "Registration statement covers resale of 250M ELOC shares and mentions a pre-funded landlord warrant for 48.3M shares pending approvals.",
+    "bias": "neutral",
+    "channel": "warrant-alerts",
+    "event_date": "2026-12-23",
+    "evidence": "Under the lease for our Ohio campus, we agreed to issue the landlord a pre-funded warrant for approximately 48,341,123 shares of our common stock",
+    "features": {
+     "evidence_score": 20,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": false
+    },
+    "headline": "SOAR AI Files S-1 for ELOC and Pre-Funded Landlord Warrants",
+    "risk": "Potential dilution and need for shareholder approval for share issuance and reverse stock splits.",
+    "score": 60,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "SOAR/SOARW",
+  "url": "https://www.sec.gov/Archives/edgar/data/1853070/000149315226058184/0001493152-26-058184-index.htm",
+  "version": 1
+ },
  "7476b0a7acd7b6fe33d0a9cdcad3d8dda398323561047038e0abf9fc488b32cb": {
   "delivered": {},
   "form": "424B3",
@@ -1289,6 +1461,19 @@
   "source": "SEC",
   "ticker": "SUIG",
   "url": "https://www.sec.gov/Archives/edgar/data/1425355/000114036126049475/0001140361-26-049475-index.htm",
+  "version": 1
+ },
+ "77b56f89552a33cff0e4a2b644dda1590999e40bead2abca86b1e5b60537fb8e": {
+  "delivered": {},
+  "filtered": true,
+  "form": "6-K",
+  "observed": "2026-12-24T18:00:25.791381+00:00",
+  "published": "2026-12-23T22:16:36+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "ACB",
+  "url": "https://www.sec.gov/Archives/edgar/data/1683541/000110465926140675/0001104659-26-140675-index.htm",
   "version": 1
  },
  "796684382874669abf8a9eb64f77b2e1b7ab5792b53351f15856659080efa3d3": {
@@ -1367,7 +1552,9 @@
       "2026-12-28",
       "2026-12-30"
      ],
-     "fee": 1.3
+     "fee": 1.3,
+     "opening": 7.08,
+     "spot": 8.14
     },
     "event_date": "2026-12-23",
     "evidence": "In light of tightening credit markets and evolving regulatory requirements, we expect Cloud Services total contracted value to be materially below previously disclosed amounts.",
@@ -1570,6 +1757,23 @@
   "source": "SEC",
   "ticker": "CLEV",
   "url": "https://www.sec.gov/Archives/edgar/data/1414382/000147793226007705/0001477932-26-007705-index.htm",
+  "version": 1
+ },
+ "8f2d7f087b24e840a0b052a00b8598823bbcac540f6b87160943907635cef0c6": {
+  "delivered": {},
+  "form": "",
+  "issuer": "",
+  "metrics": [],
+  "model": "Federal Register",
+  "observed": "2026-12-24T22:34:30.724779+00:00",
+  "published": "2026-12-22T00:00:00+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "Federal Register",
+  "threshold": 70,
+  "ticker": "",
+  "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26073/dpas-directive-allocation-order-and-additional-requirements-for-recoverable-critical-minerals-and",
   "version": 1
  },
  "92e7e1d800d39e48ad6a36923fa186d9fae4d17256c8940b1e25455e4db868dc": {
@@ -1878,7 +2082,9 @@
       "2026-12-28",
       "2026-12-30"
      ],
-     "fee": 1.3
+     "fee": 1.3,
+     "opening": 0.4955,
+     "spot": 0.4846
     },
     "event_date": "2026-12-23",
     "evidence": "Net loss applicable to common stockholders was $48.2 million, or $(1.98) per share, in fiscal 2026",
@@ -1903,6 +2109,92 @@
   "threshold": 70,
   "ticker": "CTXR",
   "url": "https://www.sec.gov/Archives/edgar/data/1506251/000121390026132618/0001213900-26-132618-index.htm",
+  "version": 1
+ },
+ "bd78b1c54ff0e3c9527f97b65347fd87aef2263c95b57d3873ffa0b4f3bada2d": {
+  "delivered": {},
+  "form": "424B3",
+  "issuer": "1638287",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-24T18:00:41.024046+00:00",
+  "published": "2026-12-23T22:12:34+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "MetaVia filed a 424B3 prospectus covering the resale of up to 20,119,518 shares, including pre-funded warrants, common warrants, and placement agent warrants issued in a private placement.",
+    "bias": "neutral",
+    "channel": "warrant-alerts",
+    "event_date": "2026-12-23",
+    "evidence": "PROSPECTUS 20,119,518 Shares of Common Stock Offered by the Selling Securityholders",
+    "features": {
+     "evidence_score": 20,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": false
+    },
+    "headline": "MetaVia Files Resale Prospectus for 20.1M Shares and Warrants",
+    "risk": "Potential dilution from the exercise of warrants and subsequent resale of underlying shares by selling securityholders.",
+    "score": 40,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "MTVA",
+  "url": "https://www.sec.gov/Archives/edgar/data/1638287/000110465926140671/0001104659-26-140671-index.htm",
+  "version": 1
+ },
+ "c465e761bf09062c9640ef4f0ece9a7745a7f3713afc4497c09d36c1e49b6fb8": {
+  "delivered": {
+   "material-events": "2026-12-24T18:00:41.379481+00:00"
+  },
+  "form": "8-K",
+  "issuer": "874015",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-24T18:00:41.040892+00:00",
+  "published": "2026-12-23T22:27:01+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Following Akcea's opt-out, the amendment sets terms including $374M in payments, revised royalties, and up to $575M in sales milestones, with AstraZeneca assuming full responsibility.",
+    "bias": "bullish",
+    "channel": "material-events",
+    "daily": {
+     "days": [
+      "2026-12-28",
+      "2026-12-29",
+      "2026-12-31"
+     ],
+     "fee": 1.3
+    },
+    "event_date": "2026-12-23",
+    "evidence": "AstraZeneca will pay Akcea an aggregate amount of $374 million in two installments of $187 million each",
+    "features": {
+     "evidence_score": 20,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": false
+    },
+    "headline": "Ionis and AstraZeneca Amend Collaboration for Eplontersen",
+    "risk": "Reliance on clinical and regulatory success for eplontersen milestones and commercial uptake.",
+    "score": 85,
+    "status": "eligible"
+   }
+  ],
+  "sent": [
+   "material-events"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "IONS",
+  "url": "https://www.sec.gov/Archives/edgar/data/874015/000114036126049478/0001140361-26-049478-index.htm",
   "version": 1
  },
  "c52c85cf3c289bb869122f53539ae6769c53f58252d55092d390799a3e11044b": {
@@ -1988,6 +2280,23 @@
   "threshold": 70,
   "ticker": "FUSE/FUSEW",
   "url": "https://www.sec.gov/Archives/edgar/data/2033383/000149315226057894/0001493152-26-057894-index.htm",
+  "version": 1
+ },
+ "ccd8e1959ee6ac48f06b3decc00a0ae848a9fdc130588c1ea71c88b08487d1d4": {
+  "delivered": {},
+  "form": "8-K",
+  "issuer": "1626450",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-24T18:00:41.394379+00:00",
+  "published": "2026-12-23T22:22:51+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "CMRC",
+  "url": "https://www.sec.gov/Archives/edgar/data/1626450/000119312526508832/0001193125-26-508832-index.htm",
   "version": 1
  },
  "d10d8569d86815a49ce360fd4cacbb43b3a0cb4e32b7a949ff95e1e429aa9075": {
@@ -2284,6 +2593,23 @@
   ],
   "source": "legacy",
   "ticker": "DMRA",
+  "version": 1
+ },
+ "e8236664ae7f7d99dca6391fc07572855ea5b30940b5ccbe6579aa8e601aa2da": {
+  "delivered": {},
+  "form": "S-3",
+  "issuer": "1374339",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-24T18:00:35.426003+00:00",
+  "published": "2026-12-23T21:18:19+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "PMN",
+  "url": "https://www.sec.gov/Archives/edgar/data/1374339/000110465926140615/0001104659-26-140615-index.htm",
   "version": 1
  },
  "e99d4b17ff6f2094f743538ac1dae4557e845eb7c559998853fe7a927beaefeb": {
