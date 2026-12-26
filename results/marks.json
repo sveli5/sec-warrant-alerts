@@ -5,7 +5,7 @@
   "quote_source": "eod_close",
   "status": "missing entry",
   "strategy_version": "v2_daily_7_45",
-  "tries": 2
+  "tries": 3
  },
  "0001564590-22-004009": {
   "cap": 2450249219.0,
