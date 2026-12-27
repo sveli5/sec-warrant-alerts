@@ -1,4 +1,16 @@
 {
+ "0000950170-23-039107": {
+  "days": {
+   "-1": "2023-08-07",
+   "0": "2023-08-08",
+   "1": "2023-08-09",
+   "3": "2023-08-11",
+   "5": "2023-08-15"
+  },
+  "group": "guidance_text bullish",
+  "period": "discovery",
+  "reason": "eligible"
+ },
  "0001037868-22-000042": {
   "reason": "intraday"
  },
@@ -72,5 +84,17 @@
   "group": "guidance bullish",
   "period": "discovery",
   "reason": "unmapped"
+ },
+ "0001928446-23-000033": {
+  "days": {
+   "-1": "2023-08-10",
+   "0": "2023-08-11",
+   "1": "2023-08-14",
+   "3": "2023-08-16",
+   "5": "2023-08-18"
+  },
+  "group": "shares bearish",
+  "period": "discovery",
+  "reason": "eligible"
  }
 }
