@@ -14,7 +14,7 @@
   "stock3": -0.02177650429799416,
   "stock5": -0.045845272206303744,
   "strategy_version": "v2_daily_7_45",
-  "tries": 1
+  "tries": 2
  },
  "0001104659-22-113967": {
   "complete": false,
@@ -57,6 +57,6 @@
   "stock3": 0.060225846925972326,
   "stock5": 0.01505646173149311,
   "strategy_version": "v2_daily_7_45",
-  "tries": 1
+  "tries": 2
  }
 }
