@@ -50,6 +50,43 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1558569/000121390026132611/0001213900-26-132611-index.htm",
   "version": 1
  },
+ "085ec936339af190952fd81f9f80696f91aa451478512cd5fe70f5adffa97ffa": {
+  "delivered": {},
+  "form": "S-1",
+  "issuer": "2166689",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-28T21:46:29.045802+00:00",
+  "published": "2026-12-28T20:09:41+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Lavenzia Corporation filed an initial public offering registration statement on Form S-1 seeking up to $252,000 in gross proceeds.",
+    "bias": "neutral",
+    "channel": "financing-alerts",
+    "event_date": "",
+    "evidence": "We are registering for sale a total of 4,500,000 shares of common stock at a fixed price of $0.056 per share in a best-efforts offering.",
+    "features": {
+     "evidence_score": 20,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": false
+    },
+    "headline": "Lavenzia Corporation Files Form S-1 for $252K IPO",
+    "risk": "Best-efforts offering with no minimum requirement and penny stock status with lack of existing public market liquidity.",
+    "score": 45,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "",
+  "url": "https://www.sec.gov/Archives/edgar/data/2166689/000216668926000003/0002166689-26-000003-index.htm",
+  "version": 1
+ },
  "088a29a9cbffb9b079d878692d4067ec10eee6e90bd18feee23037172e42ef7e": {
   "delivered": {
    "financing-alerts": "2026-12-23T03:27:56.681160+00:00"
@@ -89,6 +126,23 @@
   "threshold": 70,
   "ticker": "MAKO",
   "url": "https://www.sec.gov/Archives/edgar/data/1784930/000106299326006662/0001062993-26-006662-index.htm",
+  "version": 1
+ },
+ "0a78f7e9e7bf25f958143ce50e5de011ea69051d778b397003fee5c894d1937f": {
+  "delivered": {},
+  "form": "8-K",
+  "issuer": "64463",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-28T21:46:29.027122+00:00",
+  "published": "2026-12-28T21:30:31+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "SLNH/SLNHP",
+  "url": "https://www.sec.gov/Archives/edgar/data/64463/000149315226058446/0001493152-26-058446-index.htm",
   "version": 1
  },
  "0b6d7aa5b149908a3b75e7ddc9e17cc5dc13e7bd4d1e39257fc298b54ae20641": {
@@ -180,6 +234,19 @@
   "threshold": 70,
   "ticker": "FEDU",
   "url": "https://www.sec.gov/Archives/edgar/data/1709819/999999999526003913/9999999995-26-003913-index.htm",
+  "version": 1
+ },
+ "0cf5096574f244bcc50e898d200e9f1cd21bcf569552e1ba85693b6f0190ecef": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2026-12-28T21:46:21.940289+00:00",
+  "published": "2026-12-28T21:30:22+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "DSAC/DSACU/DSACW",
+  "url": "https://www.sec.gov/Archives/edgar/data/2082149/000121390026133121/0001213900-26-133121-index.htm",
   "version": 1
  },
  "131610e7eab5d69e5f85ca6f37d1aed61928eaef4700ca8ba0958bb9424340ec": {
@@ -275,6 +342,23 @@
   "threshold": 70,
   "ticker": "SVAQ/SVAQU/SVAQW",
   "url": "https://www.sec.gov/Archives/edgar/data/2085659/000121390026131785/0001213900-26-131785-index.htm",
+  "version": 1
+ },
+ "1a7e07bddd11642511eb38df2741e043df6070078ba781ec6939a0a023fbc24e": {
+  "delivered": {},
+  "form": "424B5",
+  "issuer": "1928340",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-28T21:46:28.988640+00:00",
+  "published": "2026-12-28T21:30:45+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "GDHG",
+  "url": "https://www.sec.gov/Archives/edgar/data/1928340/000121390026133125/0001213900-26-133125-index.htm",
   "version": 1
  },
  "1ac1d52b090e63bca5a7ffaafdd42a8089dcf1e29f22fb2b858a29e2dbb0a2d6": {
@@ -455,6 +539,43 @@
   "url": "https://www.sec.gov/Archives/edgar/data/2152813/000110465926140070/0001104659-26-140070-index.htm",
   "version": 1
  },
+ "24f3612372d7a561c1b6c1a4a5a2d4f834518e762322f7c92c9d6b34635fee0e": {
+  "delivered": {},
+  "form": "",
+  "issuer": "",
+  "metrics": [],
+  "model": "Federal Register",
+  "observed": "2026-12-28T21:46:34.736533+00:00",
+  "published": "2026-12-28T00:00:00+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Commerce issued preliminary results of antidumping duty administrative review for aluminum lithographic printing plates from China.",
+    "bias": "bearish",
+    "channel": "regulatory-alerts",
+    "event_date": "2026-12-28",
+    "evidence": "The U.S. Department of Commerce (Commerce) preliminarily determines that Fujifilm Printing Plate (China) Co., Ltd. (Fujifilm) made sales of subject merchandise at less than normal value",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Aluminum Lithographic Printing Plates From China: Preliminary Results",
+    "risk": "Potential imposition of definitive antidumping duties following final review results.",
+    "score": 65,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [],
+  "source": "Federal Register",
+  "threshold": 70,
+  "ticker": "",
+  "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26352/aluminum-lithographic-printing-plates-from-the-peoples-republic-of-china-preliminary-results-of",
+  "version": 1
+ },
  "2760c9a2121918821387bac1c151b0957c1be86c39ac599b65376238621e5431": {
   "delivered": {},
   "observed": "2026-12-17T01:39:16.430739+00:00",
@@ -484,6 +605,19 @@
   ],
   "source": "legacy",
   "ticker": "CTSO",
+  "version": 1
+ },
+ "28ee091ee45c5bc5a466b01cca1e6a03169c9f07b97ef4c14edb5b88764e8b1e": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2026-12-29T04:03:57.031872+00:00",
+  "published": "2026-12-28T22:24:21+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "DWSN",
+  "url": "https://www.sec.gov/Archives/edgar/data/799165/000110465926141045/0001104659-26-141045-index.htm",
   "version": 1
  },
  "297d1d9d69a8d6cb788558476f29fbffba4853cabee431b636e849a61ba300d7": {
@@ -671,7 +805,8 @@
      ],
      "fee": 1.3,
      "opening": 1.87,
-     "spot": 1.75
+     "spot": 1.75,
+     "stock1": -0.051429
     },
     "event_date": "2026-12-21",
     "evidence": "Pursuant to the Initial Notice, the Company has until January 8, 2027 to submit a plan (the \u201cPlan of Compliance\u201d or \u201cPlan\u201d) to the Exchange",
@@ -822,6 +957,55 @@
   "url": "https://www.sec.gov/Archives/edgar/data/2140859/000119312526506235/0001193125-26-506235-index.htm",
   "version": 1
  },
+ "3f043f64e39523ba3907d1db2b2502c7a023e0496769d4d9f581d84f986a3e30": {
+  "delivered": {
+   "financing-alerts": "2026-12-28T21:46:35.238281+00:00"
+  },
+  "form": "8-K",
+  "issuer": "1227654",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-28T21:46:34.756150+00:00",
+  "published": "2026-12-28T21:30:35+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Company amended its credit agreement to extend the $325 million revolving credit facility maturity to 2032 and improve pricing margins.",
+    "bias": "bullish",
+    "channel": "financing-alerts",
+    "daily": {
+     "days": [
+      "2026-12-29",
+      "2026-12-30",
+      "2027-01-04"
+     ],
+     "fee": 1.3
+    },
+    "event_date": "2026-12-23",
+    "evidence": "The 2026 A&R Agreement for the Company\u2019s $325 million revolving credit facility provides for a well-laddered maturity schedule with an extension until 2032",
+    "features": {
+     "evidence_score": 15,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": true
+    },
+    "headline": "Compass Minerals Enters 2026 A&R Credit Agreement Extending Revolver",
+    "risk": "Springing maturity applies if 8.000% Senior Notes due 2030 remain outstanding 91 days prior to maturity.",
+    "score": 75,
+    "status": "eligible"
+   }
+  ],
+  "sent": [
+   "financing-alerts"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "CMP",
+  "url": "https://www.sec.gov/Archives/edgar/data/1227654/000122765426000110/0001227654-26-000110-index.htm",
+  "version": 1
+ },
  "3f1938878d094931e012c5eb61e670978c6e32bb85c3431b2cc0d3aede72e033": {
   "delivered": {},
   "filtered": true,
@@ -870,6 +1054,55 @@
   "threshold": 70,
   "ticker": "IMC",
   "url": "https://www.sec.gov/Archives/edgar/data/2098395/999999999526003923/9999999995-26-003923-index.htm",
+  "version": 1
+ },
+ "48304b6574c933341027180e71f786210889fc6614e32c5f3679325df55fdaf7": {
+  "delivered": {
+   "financing-alerts": "2026-12-28T21:46:35.588479+00:00"
+  },
+  "form": "8-K",
+  "issuer": "1747777",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-28T21:46:35.280682+00:00",
+  "published": "2026-12-28T21:30:14+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Athena Funding IV LLC executed an amendment to increase total credit commitments by $100 million through a new term loan.",
+    "bias": "bullish",
+    "channel": "financing-alerts",
+    "daily": {
+     "days": [
+      "2026-12-29",
+      "2026-12-30",
+      "2027-01-04"
+     ],
+     "fee": 1.3
+    },
+    "event_date": "2026-12-22",
+    "evidence": "the Amendment increases the total commitment from $250,000,000 to $350,000,000, consisting of an increase of the total term loan commitment from $0 to $100,000,000.",
+    "features": {
+     "evidence_score": 15,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": true
+    },
+    "headline": "Blue Owl Technology Finance Subsidiary Increases Credit Facility to $350M",
+    "risk": "Credit facility terms and lender restrictions dependent on ongoing compliance.",
+    "score": 72,
+    "status": "eligible"
+   }
+  ],
+  "sent": [
+   "financing-alerts"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "OTF",
+  "url": "https://www.sec.gov/Archives/edgar/data/1747777/000119312526510789/0001193125-26-510789-index.htm",
   "version": 1
  },
  "4b085d96386689f430eb9f29934dd9391afa3bb67f84013e676fd5115ee9eb3d": {
@@ -1121,6 +1354,19 @@
   "ticker": "EGHT",
   "version": 1
  },
+ "586cc75cebc432f063f27fa1844ed05ff53de06cbd3a498fc4acca20fa809edf": {
+  "delivered": {},
+  "filtered": true,
+  "form": "6-K",
+  "observed": "2026-12-28T21:46:24.911714+00:00",
+  "published": "2026-12-28T21:30:17+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "YDKG",
+  "url": "https://www.sec.gov/Archives/edgar/data/1413745/000121390026133122/0001213900-26-133122-index.htm",
+  "version": 1
+ },
  "5a19c0e730a4ad07e7f57b3ce6bb2df1163757715177e2f8bf145250fe95a953": {
   "delivered": {},
   "filtered": true,
@@ -1177,6 +1423,55 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126049274/0001140361-26-049274-index.htm",
   "version": 1
  },
+ "621f7a9407fd2da5aeb434644fd46973b4c0899ecb94182ff66309edc522508e": {
+  "delivered": {
+   "government-contracts": "2026-12-29T04:04:05.255063+00:00"
+  },
+  "form": "8-K",
+  "issuer": "1719406",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-29T04:04:04.998608+00:00",
+  "published": "2026-12-28T22:27:58+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Secured non-dilutive government funding of $11.25 million to evaluate oral drug NRX-101 combined with TMS for depression.",
+    "bias": "bullish",
+    "channel": "government-contracts",
+    "daily": {
+     "days": [
+      "2026-12-29",
+      "2026-12-30",
+      "2027-01-04"
+     ],
+     "fee": 1.3
+    },
+    "event_date": "2026-12-28",
+    "evidence": "In October 2026 the Defense Advanced Research Projects Agency awarded an $11.25 million contract to NRx to conduct a phase 3 trial",
+    "features": {
+     "evidence_score": 45,
+     "freshness": 30,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": false
+    },
+    "headline": "DARPA Awarded $11.25 Million Contract for NRX-101 Phase 3 Trial",
+    "risk": "Execution risks associated with clinical trial milestones and contract compliance.",
+    "score": 80,
+    "status": "eligible"
+   }
+  ],
+  "sent": [
+   "government-contracts"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "NRXP",
+  "url": "https://www.sec.gov/Archives/edgar/data/1719406/000143774926040778/0001437749-26-040778-index.htm",
+  "version": 1
+ },
  "6566fb23f9943dc8c806ee57fc3c94f7a9f8491fee11916cb8812663b0346141": {
   "delivered": {},
   "filtered": true,
@@ -1188,6 +1483,23 @@
   "source": "SEC",
   "ticker": "IPX",
   "url": "https://www.sec.gov/Archives/edgar/data/1898601/000114036126049472/0001140361-26-049472-index.htm",
+  "version": 1
+ },
+ "67784d5244e6a59db7af770cb87f1075e7c575dc5ba05479c33587f49a2f948c": {
+  "delivered": {},
+  "form": "EFFECT",
+  "issuer": "1435771",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-28T21:46:29.008005+00:00",
+  "published": "2026-12-28T05:15:20+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "GRBMF/BMBOY",
+  "url": "https://www.sec.gov/Archives/edgar/data/1435771/999999999526003937/9999999995-26-003937-index.htm",
   "version": 1
  },
  "6a1db288c25ae0e488397573a8b889c0e9fa04252e5be7492823a7641640ea9d": {
@@ -1400,6 +1712,19 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1853070/000149315226058184/0001493152-26-058184-index.htm",
   "version": 1
  },
+ "7414c5ae8283bfaa7a127337c3f546d33a7e86291c9bad3ef39c7aa3ce0ce8c9": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2026-12-28T21:46:20.821984+00:00",
+  "published": "2026-12-28T21:30:27+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "TRMK",
+  "url": "https://www.sec.gov/Archives/edgar/data/36146/000114036126049651/0001140361-26-049651-index.htm",
+  "version": 1
+ },
  "7476b0a7acd7b6fe33d0a9cdcad3d8dda398323561047038e0abf9fc488b32cb": {
   "delivered": {},
   "form": "424B3",
@@ -1461,6 +1786,74 @@
   "source": "SEC",
   "ticker": "SUIG",
   "url": "https://www.sec.gov/Archives/edgar/data/1425355/000114036126049475/0001140361-26-049475-index.htm",
+  "version": 1
+ },
+ "75eb7eebdcb8d666a68c04f35eaebcb029956c3c969af7a2addbf82b8db51708": {
+  "delivered": {
+   "fda-catalysts": "2026-12-29T04:04:04.672110+00:00"
+  },
+  "form": "424B3",
+  "issuer": "1787297",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-29T04:04:04.175272+00:00",
+  "published": "2026-12-28T22:22:11+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "FDA indicated ORR as sole primary endpoint with DCR secondary endpoint is acceptable for single arm study, paving path toward NDA.",
+    "bias": "bullish",
+    "channel": "fda-catalysts",
+    "daily": {
+     "days": [
+      "2026-12-29",
+      "2026-12-30",
+      "2027-01-04"
+     ],
+     "fee": 1.3
+    },
+    "event_date": "2026-12-28",
+    "evidence": "We are seeking to use the Phase 2 portion of the ARIA study of REM\u2011422 in ACC as a single arm study for registrational purposes.",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Phase 2 ARIA Study of REM-422 in ACC Potentially Registrational",
+    "risk": "Clinical trial failure, regulatory rejection, or inability to achieve expected clinical endpoints.",
+    "score": 75,
+    "status": "eligible"
+   },
+   {
+    "analysis": "Prospectus details pre-funded warrant issuance and resale shares following completion of the business combination and concurrent financing.",
+    "bias": "neutral",
+    "channel": "warrant-alerts",
+    "event_date": "2026-12-28",
+    "evidence": "Primary Offering of 4,118,234 Shares of Common Stock Issuable Upon Exercise of Pre-Funded Warrants Secondary Offering of 6,473,785 Shares Common Stock",
+    "features": {
+     "evidence_score": 20,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": false
+    },
+    "headline": "Primary and Secondary Offering of Common Stock and Pre-Funded Warrants",
+    "risk": "Dilution from warrant exercises and significant resales by selling securityholders.",
+    "score": 65,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [
+   "fda-catalysts"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "RMTX",
+  "url": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526510906/0001193125-26-510906-index.htm",
   "version": 1
  },
  "77b56f89552a33cff0e4a2b644dda1590999e40bead2abca86b1e5b60537fb8e": {
@@ -1554,7 +1947,8 @@
      ],
      "fee": 1.3,
      "opening": 7.08,
-     "spot": 8.14
+     "spot": 8.14,
+     "stock1": 0.050369
     },
     "event_date": "2026-12-23",
     "evidence": "In light of tightening credit markets and evolving regulatory requirements, we expect Cloud Services total contracted value to be materially below previously disclosed amounts.",
@@ -1592,6 +1986,47 @@
   "source": "SEC",
   "ticker": "LGVT",
   "url": "https://www.sec.gov/Archives/edgar/data/787496/000182912626013768/0001829126-26-013768-index.htm",
+  "version": 1
+ },
+ "871d0ce686c1a49b4444774dd19b7c57af395a21709e8f87e499b449c7ccc698": {
+  "delivered": {
+   "financing-alerts": "2026-12-29T04:04:04.977112+00:00"
+  },
+  "form": "424B5",
+  "issuer": "1775194",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-29T04:04:04.689528+00:00",
+  "published": "2026-12-28T22:02:01+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Offering raises noncash consideration of approximately $16.4 million via pre-funded warrants priced at $0.4968 per warrant.",
+    "bias": "mixed",
+    "channel": "financing-alerts",
+    "event_date": "2026-12-28",
+    "evidence": "Upexi, Inc. (the \u201cCompany\u201d) is offering, in a registered direct offering (the \u201cOffering\u201d) to a single purchaser, pre-funded warrants to purchase up to 33,049,854 shares",
+    "features": {
+     "evidence_score": 20,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": false
+    },
+    "headline": "Registered Direct Offering of Pre-Funded Warrants for $16.4 Million",
+    "risk": "Substantial dilution to existing shareholders and potential downward pressure from future warrant exercises.",
+    "score": 70,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [
+   "financing-alerts"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "UPXI",
+  "url": "https://www.sec.gov/Archives/edgar/data/1775194/000147793226007773/0001477932-26-007773-index.htm",
   "version": 1
  },
  "880e3117644682f6b19d50d0221a16d7a32257b2c10b1597c300cb8f550c0e9e": {
@@ -2084,7 +2519,8 @@
      ],
      "fee": 1.3,
      "opening": 0.4955,
-     "spot": 0.4846
+     "spot": 0.4846,
+     "stock1": -0.01073
     },
     "event_date": "2026-12-23",
     "evidence": "Net loss applicable to common stockholders was $48.2 million, or $(1.98) per share, in fiscal 2026",
@@ -2148,6 +2584,19 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1638287/000110465926140671/0001104659-26-140671-index.htm",
   "version": 1
  },
+ "c1c980e7c449f24d17051db7da916c870ad11efb8925f93aa50853ccafaa2318": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2026-12-28T21:46:03.902841+00:00",
+  "published": "2026-12-28T21:35:33+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "CCOI",
+  "url": "https://www.sec.gov/Archives/edgar/data/1158324/000110465926141023/0001104659-26-141023-index.htm",
+  "version": 1
+ },
  "c465e761bf09062c9640ef4f0ece9a7745a7f3713afc4497c09d36c1e49b6fb8": {
   "delivered": {
    "material-events": "2026-12-24T18:00:41.379481+00:00"
@@ -2170,7 +2619,9 @@
       "2026-12-29",
       "2026-12-31"
      ],
-     "fee": 1.3
+     "fee": 1.3,
+     "opening": 26.81,
+     "spot": 26.85
     },
     "event_date": "2026-12-23",
     "evidence": "AstraZeneca will pay Akcea an aggregate amount of $374 million in two installments of $187 million each",
@@ -2208,6 +2659,19 @@
   "source": "SEC",
   "ticker": "ITP",
   "url": "https://www.sec.gov/Archives/edgar/data/1358190/000121390026131941/0001213900-26-131941-index.htm",
+  "version": 1
+ },
+ "c64664fbbdf25f499a5ad84ab17554b87c8ceb1730860515dcb34ee50ef78802": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2026-12-28T21:46:18.263495+00:00",
+  "published": "2026-12-28T21:30:31+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "PGAC/PGACR/PGACU",
+  "url": "https://www.sec.gov/Archives/edgar/data/2030829/000121390026133123/0001213900-26-133123-index.htm",
   "version": 1
  },
  "c6f05095bc5c38328a556375a0e825b5a6c975692fff920e18977287d626ed6e": {
@@ -2442,6 +2906,19 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1553788/000173112226001541/0001731122-26-001541-index.htm",
   "version": 1
  },
+ "defe488e88c6a9bfec3083b0242a41666c7c37f3acfc7994e2cd014050e7397f": {
+  "delivered": {},
+  "filtered": true,
+  "form": "6-K",
+  "observed": "2026-12-29T04:03:46.763581+00:00",
+  "published": "2026-12-28T22:25:17+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "AVAL",
+  "url": "https://www.sec.gov/Archives/edgar/data/1504764/000095010326019877/0000950103-26-019877-index.htm",
+  "version": 1
+ },
  "deffe20ceab9c2f46959fb35afc4cfeed45bba5470568cd70750e0d2c115f7c9": {
   "delivered": {
    "regulatory-alerts": "2026-12-23T03:27:56.422692+00:00"
@@ -2649,6 +3126,49 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1946563/999999999526003915/9999999995-26-003915-index.htm",
   "version": 1
  },
+ "ea5d825cb460c7a5f1ae8cde4062e953c4c9681f299d0be31b2e5e6783f9b906": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2026-12-28T21:46:14.106163+00:00",
+  "published": "2026-12-28T21:35:11+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "BMTM",
+  "url": "https://www.sec.gov/Archives/edgar/data/1568385/000149315226058449/0001493152-26-058449-index.htm",
+  "version": 1
+ },
+ "ed169038c70634fc193300e8f83dbcf91b7994426db383c75b7fe165cabea051": {
+  "delivered": {},
+  "filtered": true,
+  "form": "10-Q",
+  "observed": "2026-12-29T04:03:45.942923+00:00",
+  "published": "2026-12-28T22:25:23+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "",
+  "url": "https://www.sec.gov/Archives/edgar/data/2134082/000121390026133170/0001213900-26-133170-index.htm",
+  "version": 1
+ },
+ "ed6c678b7b23371e24aeb1d43f6572d410a9a1af0c4cf3e1d00b9bd3abecb4e3": {
+  "delivered": {},
+  "form": "8-K",
+  "issuer": "1865248",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-28T21:46:35.258092+00:00",
+  "published": "2026-12-28T21:30:33+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "CMCAF/CMCUF/CMCWF",
+  "url": "https://www.sec.gov/Archives/edgar/data/1865248/000147793226007769/0001477932-26-007769-index.htm",
+  "version": 1
+ },
  "ee31e88ab76a378a453f30889f75b9432d66864e7e9f1dc5bf76aadf6fd66314": {
   "delivered": {},
   "form": "424B5",
@@ -2718,6 +3238,43 @@
   "threshold": 70,
   "ticker": "OBAI",
   "url": "https://www.sec.gov/Archives/edgar/data/1756064/999999999526003914/9999999995-26-003914-index.htm",
+  "version": 1
+ },
+ "f554271ed729b70591a2f3c8926f1a7ed18ad993aa2558a39cfae0ec9651b089": {
+  "delivered": {},
+  "form": "EFFECT",
+  "issuer": "1296484",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-29T04:04:05.273679+00:00",
+  "published": "2026-12-28T05:15:19+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "SEC issued a notice of effectiveness for Top Ships Inc.'s registration statement on Form F-3.",
+    "bias": "neutral",
+    "channel": "regulatory-alerts",
+    "event_date": "2026-12-23",
+    "evidence": "Effectiveness Date: December 23, 2026 12:00 P.M. Form: F-3 CIK: 0001296484 Company Name: TOP SHIPS INC.",
+    "features": {
+     "evidence_score": 0,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": true
+    },
+    "headline": "Notice of Effectiveness for Top Ships Inc. Form F-3",
+    "risk": "Shelf registration allows future securities offerings that may dilute current shareholders.",
+    "score": 40,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "TOPS",
+  "url": "https://www.sec.gov/Archives/edgar/data/1296484/999999999526003936/9999999995-26-003936-index.htm",
   "version": 1
  },
  "f6596b5b6c5f54aec762b4f5d92bead1323bbd85c1c0c5a5b283365ddc905e4c": {
