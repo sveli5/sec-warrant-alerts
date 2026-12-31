@@ -33,6 +33,43 @@
   "url": "https://www.sec.gov/Archives/edgar/data/2030617/000143774926040408/0001437749-26-040408-index.htm",
   "version": 1
  },
+ "0309dd060e9bbf503589af51e3ab95d712bdf3c1760d9b3e8ea728e2ed5781a2": {
+  "delivered": {},
+  "form": "8-K",
+  "issuer": "1772918",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-30T18:49:39.664656+00:00",
+  "published": "2026-12-30T17:19:00+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "The fund disclosed the sale of common shares raising $0.13 million in December, alongside regular monthly and special distributions totaling $0.25 per share.",
+    "bias": "neutral",
+    "channel": "financing-alerts",
+    "event_date": "2026-12-23",
+    "evidence": "The Company has announced the declaration of a regular monthly distribution and a special distribution for December 2026 for its Class I Shares in the amounts per Share set forth below",
+    "features": {
+     "evidence_score": 0,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": true
+    },
+    "headline": "Adams Street Credit Solutions Announces Monthly and Special Distributions",
+    "risk": "NAV volatility and dependence on underlying private credit portfolio performance.",
+    "score": 45,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "",
+  "url": "https://www.sec.gov/Archives/edgar/data/1772918/000119312526514519/0001193125-26-514519-index.htm",
+  "version": 1
+ },
  "031f0f61a331b84c43eaf9d048a80d6c0d2309c501d9b5c9269b572629d08e54": {
   "delivered": {},
   "form": "8-K",
@@ -243,6 +280,43 @@
   "source": "SEC",
   "ticker": "AIAI",
   "url": "https://www.sec.gov/Archives/edgar/data/2096362/000149315226058213/0001493152-26-058213-index.htm",
+  "version": 1
+ },
+ "0b9ea71f0bff074ff26b15b82805f99aa99440cc11a05c82c412c32da5d6bf71": {
+  "delivered": {},
+  "form": "8-K",
+  "issuer": "1840780",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-30T18:49:36.699561+00:00",
+  "published": "2026-12-29T22:30:14+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Local Bounti reported moving to trade on the OTCQB Venture Market during its appeal process regarding NYSE delisting proceedings.",
+    "bias": "bearish",
+    "channel": "regulatory-alerts",
+    "event_date": "2026-12-30",
+    "evidence": "During the appeal process, the Company expects to be quoted on the OTCQB Venture Market under the symbol \u201cLOCL\u201d beginning as early as December 30, 2026.",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Local Bounti Expects Trading on OTCQB Venture Market Following Delisting",
+    "risk": "Transition to OTC trading can impair stock liquidity and trigger covenant issues under existing debt agreements.",
+    "score": 65,
+    "status": "intraday"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "LOCL",
+  "url": "https://www.sec.gov/Archives/edgar/data/1840780/000162828026081436/0001628280-26-081436-index.htm",
   "version": 1
  },
  "0c15ad1de191a912a38c312d6e1611869ed4490b20daf438df652e42772580c3": {
@@ -489,6 +563,43 @@
   "url": "https://www.sec.gov/Archives/edgar/data/2085659/000121390026131785/0001213900-26-131785-index.htm",
   "version": 1
  },
+ "1911ef3577c6d39d17a9ad8233e73335240a5dc235efe8f3f2fdf90a256cb8f3": {
+  "delivered": {},
+  "form": "EFFECT",
+  "issuer": "1728117",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-30T18:49:36.652376+00:00",
+  "published": "2026-12-30T05:15:14+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "The SEC issued a notice of effectiveness for Gossamer Bio's Form S-3 registration statement.",
+    "bias": "neutral",
+    "channel": "regulatory-alerts",
+    "event_date": "2026-12-29",
+    "evidence": "Notice of Effectiveness Effectiveness Date: December 29, 2026 4:00 P.M. Form: S-3",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Gossamer Bio Receives SEC Notice of Effectiveness for Form S-3",
+    "risk": "Effectiveness does not indicate immediate share issuance or selling activity, but registers securities for potential future offerings.",
+    "score": 40,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "GOSS",
+  "url": "https://www.sec.gov/Archives/edgar/data/1728117/999999999526003969/9999999995-26-003969-index.htm",
+  "version": 1
+ },
  "1a7e07bddd11642511eb38df2741e043df6070078ba781ec6939a0a023fbc24e": {
   "delivered": {},
   "form": "424B5",
@@ -554,6 +665,19 @@
   "threshold": 70,
   "ticker": "",
   "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26077/notice-of-ofac-sanctions-action",
+  "version": 1
+ },
+ "1c4be0afc12ca1b81a8d38f47a2191c21efb3fd4c1a6682293479fab99b82296": {
+  "delivered": {},
+  "filtered": true,
+  "form": "6-K",
+  "observed": "2026-12-31T00:13:40.071224+00:00",
+  "published": "2026-12-30T22:26:12+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "SRL",
+  "url": "https://www.sec.gov/Archives/edgar/data/16859/000110465926141740/0001104659-26-141740-index.htm",
   "version": 1
  },
  "1f2cc749ef150a11b3552befdec52c0816d47e047592f25c87c3ac4567062f51": {
@@ -721,6 +845,43 @@
   "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26352/aluminum-lithographic-printing-plates-from-the-peoples-republic-of-china-preliminary-results-of",
   "version": 1
  },
+ "260ebd0926b5b5bc1d74a8b433e4b144b7c7d0ad352908bbbd376c2707f0501f": {
+  "delivered": {},
+  "form": "6-K",
+  "issuer": "1071438",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-31T00:14:01.348967+00:00",
+  "published": "2026-12-30T22:19:43+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Braskem and Petrobras extended their commercial credit limit increase agreement (from R$ 350 million to R$ 2.35 billion) until March 31, 2027.",
+    "bias": "neutral",
+    "channel": "financing-alerts",
+    "event_date": "2026-12-30",
+    "evidence": "Execution of an amendment to extend the term of the Credit Limit Increase Agreement between Braskem and Petrobras, disclosed on August 26, 2026, extending its term until March 31, 2027.",
+    "features": {
+     "evidence_score": 30,
+     "freshness": 30,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Braskem Extends Petrobras Credit Limit Increase Agreement to March 2027",
+    "risk": "Reliance on related-party credit facilities and feedstock availability under fiduciary guarantees and risk mitigation mechanisms.",
+    "score": 65,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "BAK",
+  "url": "https://www.sec.gov/Archives/edgar/data/1071438/000129281426005680/0001292814-26-005680-index.htm",
+  "version": 1
+ },
  "2760c9a2121918821387bac1c151b0957c1be86c39ac599b65376238621e5431": {
   "delivered": {},
   "observed": "2026-12-17T01:39:16.430739+00:00",
@@ -750,6 +911,43 @@
   ],
   "source": "legacy",
   "ticker": "CTSO",
+  "version": 1
+ },
+ "2858c1f374e3e1224b021a910a8e607ca156a7c6abaf22ef75c6e9b9a248be22": {
+  "delivered": {},
+  "form": "",
+  "issuer": "",
+  "metrics": [],
+  "model": "Federal Register",
+  "observed": "2026-12-30T18:49:36.669758+00:00",
+  "published": "2026-12-30T00:00:00+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "The Department of Commerce published preliminary results in the antidumping duty administrative review on welded line pipe from South Korea.",
+    "bias": "mixed",
+    "channel": "regulatory-alerts",
+    "event_date": "2026-12-30",
+    "evidence": "The U.S. Department of Commerce (Commerce) preliminarily determines that producers/exporters subject to this review made sales of subject merchandise at less than normal value",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Commerce Department Issues Preliminary Results on Welded Line Pipe From Korea",
+    "risk": "Preliminary determinations are subject to change before final administrative review conclusions are reached.",
+    "score": 50,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [],
+  "source": "Federal Register",
+  "threshold": 70,
+  "ticker": "",
+  "url": "https://www.federalregister.gov/documents/2026/12/30/2026-26505/welded-line-pipe-from-the-republic-of-korea-preliminary-results-and-rescission-in-part-of",
   "version": 1
  },
  "28ee091ee45c5bc5a466b01cca1e6a03169c9f07b97ef4c14edb5b88764e8b1e": {
@@ -813,6 +1011,43 @@
   "threshold": 70,
   "ticker": "MRVL",
   "url": "https://www.sec.gov/Archives/edgar/data/1835632/999999999526003922/9999999995-26-003922-index.htm",
+  "version": 1
+ },
+ "2c876ede636ad06bc844cb45ff51ecbc74b88fc437fef048299ec2cc8306e02b": {
+  "delivered": {},
+  "form": "424B5",
+  "issuer": "1864055",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-31T00:13:56.113756+00:00",
+  "published": "2026-12-30T21:15:23+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "ABTS filed a prospectus supplement for an at-the-market offering of up to $8.6M in ordinary shares to repay indebtedness and fund working capital.",
+    "bias": "mixed",
+    "channel": "financing-alerts",
+    "event_date": "2026-12-29",
+    "evidence": "We have entered into an ATM Sales Agreement, dated December 29, 2026, or the Sales Agreement, with Dawson James Securities, Inc.",
+    "features": {
+     "evidence_score": 0,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": true
+    },
+    "headline": "Abits Group Enters Into $8.6M ATM Sales Agreement With Dawson James",
+    "risk": "Subject to Form F-3 General Instruction I.B.5 one-third public float limitation; severe dilution risk for existing shareholders.",
+    "score": 65,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "ABTS",
+  "url": "https://www.sec.gov/Archives/edgar/data/1864055/000149315226058860/0001493152-26-058860-index.htm",
   "version": 1
  },
  "2e65ca0cd40ae7b86c9f349c8b1528b478b5c2a61d21324e632774bdcf932ab9": {
@@ -988,7 +1223,8 @@
      "fee": 1.3,
      "opening": 1.87,
      "spot": 1.75,
-     "stock1": -0.051429
+     "stock1": -0.051429,
+     "stock3": -0.102857
     },
     "event_date": "2026-12-21",
     "evidence": "Pursuant to the Initial Notice, the Company has until January 8, 2027 to submit a plan (the \u201cPlan of Compliance\u201d or \u201cPlan\u201d) to the Exchange",
@@ -1102,6 +1338,19 @@
   "url": "https://www.federalregister.gov/documents/2026/12/21/2026-25960/certain-freight-rail-couplers-and-parts-thereof-from-mexico-preliminary-results-and-rescission-in",
   "version": 1
  },
+ "3d276f140271f2b18c8c62980f3c36e444567912564672613ecf449dd636c773": {
+  "delivered": {},
+  "filtered": true,
+  "form": "6-K",
+  "observed": "2026-12-30T18:49:27.872164+00:00",
+  "published": "2026-12-30T18:13:08+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "HSBC/HBCYF",
+  "url": "https://www.sec.gov/Archives/edgar/data/1089113/000165495426010889/0001654954-26-010889-index.htm",
+  "version": 1
+ },
  "3ec35a29ad5fdb8a1f3c1b277999d203a1b298043d16cfedea93631d84d8d878": {
   "delivered": {},
   "form": "S-1",
@@ -1163,7 +1412,8 @@
      ],
      "fee": 1.3,
      "opening": 20.06,
-     "spot": 19.9
+     "spot": 19.9,
+     "stock1": -0.039698
     },
     "event_date": "2026-12-23",
     "evidence": "The 2026 A&R Agreement for the Company\u2019s $325 million revolving credit facility provides for a well-laddered maturity schedule with an extension until 2032",
@@ -1264,7 +1514,8 @@
      ],
      "fee": 1.3,
      "opening": 8.71,
-     "spot": 8.79
+     "spot": 8.79,
+     "stock1": -0.028441
     },
     "event_date": "2026-12-22",
     "evidence": "the Amendment increases the total commitment from $250,000,000 to $350,000,000, consisting of an increase of the total term loan commitment from $0 to $100,000,000.",
@@ -1289,6 +1540,19 @@
   "threshold": 70,
   "ticker": "OTF",
   "url": "https://www.sec.gov/Archives/edgar/data/1747777/000119312526510789/0001193125-26-510789-index.htm",
+  "version": 1
+ },
+ "49307ec5c0162363803c6d19f81200c9bb70e8c3845af6c8e2a2b747b3a3651e": {
+  "delivered": {},
+  "filtered": true,
+  "form": "10-Q",
+  "observed": "2026-12-31T00:13:40.512149+00:00",
+  "published": "2026-12-30T22:10:36+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "WAST",
+  "url": "https://www.sec.gov/Archives/edgar/data/1515139/000149315226058906/0001493152-26-058906-index.htm",
   "version": 1
  },
  "4b085d96386689f430eb9f29934dd9391afa3bb67f84013e676fd5115ee9eb3d": {
@@ -1459,6 +1723,19 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1806904/000121390026132267/0001213900-26-132267-index.htm",
   "version": 1
  },
+ "4ff0fdd1f9958294b501d9b933ff1bb32f60ebf9b9f1ba6dbdf91ccc3fb89e5b": {
+  "delivered": {},
+  "filtered": true,
+  "form": "6-K",
+  "observed": "2026-12-30T18:49:20.695583+00:00",
+  "published": "2026-12-30T18:38:48+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "MMTIF",
+  "url": "https://www.sec.gov/Archives/edgar/data/1085921/000106299326006710/0001062993-26-006710-index.htm",
+  "version": 1
+ },
  "51819d3c26c4451e5ac673e515ab5af6d04ebe027ccc74c24d9b3f11c80ab142": {
   "delivered": {},
   "form": "S-1",
@@ -1507,6 +1784,23 @@
   "source": "SEC",
   "ticker": "MGNX",
   "url": "https://www.sec.gov/Archives/edgar/data/1125345/000112534526000083/0001125345-26-000083-index.htm",
+  "version": 1
+ },
+ "5477d1344942778a0aa3a381a37c595fce2137d6af8d810aaf0a6c92537b4fbc": {
+  "delivered": {},
+  "form": "S-3",
+  "issuer": "1173204",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-31T00:13:56.149370+00:00",
+  "published": "2026-12-30T21:45:35+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "CNVS",
+  "url": "https://www.sec.gov/Archives/edgar/data/1173204/000119312526515385/0001193125-26-515385-index.htm",
   "version": 1
  },
  "551a8e3eaf3155ce49d98a2bc925682422f6d787ceea437b54ad8df6257f696f": {
@@ -1566,6 +1860,23 @@
   "url": "https://www.sec.gov/Archives/edgar/data/783412/000143774926040702/0001437749-26-040702-index.htm",
   "version": 1
  },
+ "5a4380a87186de4d6de52e6e46c60787a2aee95f0cd4af95400874568e89115a": {
+  "delivered": {},
+  "form": "8-K",
+  "issuer": "1971387",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-31T00:13:56.176691+00:00",
+  "published": "2026-12-30T22:26:58+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "LIMN/LIMNW",
+  "url": "https://www.sec.gov/Archives/edgar/data/1971387/000110465926141741/0001104659-26-141741-index.htm",
+  "version": 1
+ },
  "5aa67de9767aee0f7f7de6c13fa318f79b0f5bffcabd534febb76120ed0d422d": {
   "delivered": {},
   "form": "424B3",
@@ -1594,6 +1905,43 @@
   "source": "SEC",
   "ticker": "OPTT",
   "url": "https://www.sec.gov/Archives/edgar/data/1378140/000149315226058232/0001493152-26-058232-index.htm",
+  "version": 1
+ },
+ "617834dd59eeb1adc75c479b4bdf4fa9fc52398dc1a59efea1867b6d1606fbec": {
+  "delivered": {},
+  "form": "6-K",
+  "issuer": "1930419",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-30T18:49:39.614476+00:00",
+  "published": "2026-12-30T17:30:22+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "The company disclosed interim financial statements highlighting substantial operating losses, accumulated deficits, and reliance on related party credit lines to maintain operations.",
+    "bias": "bearish",
+    "channel": "financing-alerts",
+    "event_date": "2026-06-30",
+    "evidence": "Management has obtained short-term financing from related parties through line of credit facilities with available borrowing in principal up to SGD$4,700,000 ($3,631,220).",
+    "features": {
+     "evidence_score": 15,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": true
+    },
+    "headline": "ALR Technologies Reports Short-Term Related Party Financing and Going Concern",
+    "risk": "Reported event is older than 14 days; freshness and market pricing unknown. Risk of cessation of operations if additional financing or creditor support cannot be secured.",
+    "score": 65,
+    "status": "intraday"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "ALRTF",
+  "url": "https://www.sec.gov/Archives/edgar/data/1930419/000190359626000466/0001903596-26-000466-index.htm",
   "version": 1
  },
  "6204254e264f2e70fcb5edbeb5e1d77c5af57df3a9a71b08907a32ac53b97e38": {
@@ -1633,7 +1981,8 @@
      ],
      "fee": 1.3,
      "opening": 2.57,
-     "spot": 2.47
+     "spot": 2.47,
+     "stock1": -0.024291
     },
     "event_date": "2026-12-28",
     "evidence": "In October 2026 the Defense Advanced Research Projects Agency awarded an $11.25 million contract to NRx to conduct a phase 3 trial",
@@ -2017,7 +2366,8 @@
      ],
      "fee": 1.3,
      "opening": 35.0,
-     "spot": 30.21
+     "spot": 30.21,
+     "stock1": 0.174115
     },
     "event_date": "2026-12-28",
     "evidence": "We are seeking to use the Phase 2 portion of the ARIA study of REM\u2011422 in ACC as a single arm study for registrational purposes.",
@@ -2192,7 +2542,8 @@
      "fee": 1.3,
      "opening": 7.08,
      "spot": 8.14,
-     "stock1": 0.050369
+     "stock1": 0.050369,
+     "stock3": 0.186732
     },
     "event_date": "2026-12-23",
     "evidence": "In light of tightening credit markets and evolving regulatory requirements, we expect Cloud Services total contracted value to be materially below previously disclosed amounts.",
@@ -2472,6 +2823,93 @@
   "url": "https://www.sec.gov/Archives/edgar/data/866787/000117184326008203/0001171843-26-008203-index.htm",
   "version": 1
  },
+ "93526e927faecdf5bb5e46fcdb6a597f11a51f8d686ff04f4c14e85c3207e053": {
+  "delivered": {},
+  "form": "EFFECT",
+  "issuer": "1588489",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-31T00:13:59.814411+00:00",
+  "published": "2026-12-30T05:15:13+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "SEC declared Form S-3 effective for Grayscale Bitcoin Trust ETF. This marks registration capacity, not actual share or warrant issuance.",
+    "bias": "neutral",
+    "channel": "warrant-alerts",
+    "event_date": "2026-12-29",
+    "evidence": "Effectiveness Date: December 29, 2026 4:30 P.M. Form: S-3 CIK: 0001588489 Company Name: Grayscale Bitcoin Trust ETF File Number: 333-300717",
+    "features": {
+     "evidence_score": 0,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": true
+    },
+    "headline": "Grayscale Bitcoin Trust ETF Form S-3 Notice of Effectiveness",
+    "risk": "Registration effectiveness does not guarantee immediate offering size, market absorption, or specific capital raise outcomes.",
+    "score": 30,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "GBTC",
+  "url": "https://www.sec.gov/Archives/edgar/data/1588489/999999999526003968/9999999995-26-003968-index.htm",
+  "version": 1
+ },
+ "943ac88a84699e63edfd2ff2126a5ac92bb8fb28ba0a8e6f46d99d5955ba15a4": {
+  "delivered": {},
+  "filtered": true,
+  "form": "6-K",
+  "observed": "2026-12-30T18:49:29.229968+00:00",
+  "published": "2026-12-30T18:06:14+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "PHOS/FRSPF",
+  "url": "https://www.sec.gov/Archives/edgar/data/1490078/000175392626002544/0001753926-26-002544-index.htm",
+  "version": 1
+ },
+ "9769f31ee721522605b1f02af699b5b4c7467cced92a239a0b6491b3e2a77b5b": {
+  "delivered": {},
+  "form": "",
+  "issuer": "",
+  "metrics": [],
+  "model": "Federal Register",
+  "observed": "2026-12-31T00:13:59.831407+00:00",
+  "published": "2026-12-30T00:00:00+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Department of Commerce formally rescinded specific antidumping and countervailing duty administrative reviews following review request withdrawals.",
+    "bias": "neutral",
+    "channel": "regulatory-alerts",
+    "event_date": "2026-12-30",
+    "evidence": "Based upon the timely withdrawal of all review requests, the U.S. Department of Commerce (Commerce) is rescinding the administrative reviews",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Rescission of Antidumping and Countervailing Duty Administrative Reviews",
+    "risk": "Uncertainty regarding potential future review reinstatements or alternative trade enforcement actions by the Department of Commerce.",
+    "score": 40,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [],
+  "source": "Federal Register",
+  "threshold": 70,
+  "ticker": "",
+  "url": "https://www.federalregister.gov/documents/2026/12/30/2026-26503/rescission-of-antidumping-and-countervailing-duty-administrative-reviews",
+  "version": 1
+ },
  "9815651640be284bca51e87bc94a72e3e1ff898cad094e532c9369f26bcae0f8": {
   "delivered": {},
   "filtered": true,
@@ -2483,6 +2921,19 @@
   "source": "SEC",
   "ticker": "RAKR",
   "url": "https://www.sec.gov/Archives/edgar/data/1872292/000149315226057698/0001493152-26-057698-index.htm",
+  "version": 1
+ },
+ "9b237d1299701d060b2f701ab5ff46d35b467176a0c541f26832e6b762b0998e": {
+  "delivered": {},
+  "filtered": true,
+  "form": "6-K",
+  "observed": "2026-12-30T18:49:26.898017+00:00",
+  "published": "2026-12-30T18:38:09+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "HXHX",
+  "url": "https://www.sec.gov/Archives/edgar/data/1936817/000121390026133948/0001213900-26-133948-index.htm",
   "version": 1
  },
  "9b301cc2e2e99ce4fc375329bfe2773f5d090e6b0cca36b68c02a0390e44e5fa": {
@@ -2581,7 +3032,9 @@
       "2026-12-31",
       "2027-01-05"
      ],
-     "fee": 1.3
+     "fee": 1.3,
+     "opening": 1.43,
+     "spot": 1.4
     },
     "event_date": "2026-12-29",
     "evidence": "This prospectus relates to the offer and resale by Tumim Stone Capital, LLC (\u201cTumim\u201d or the \u201cSelling Stockholder\u201d) of up to an aggregate of 25,000,000 additional shares",
@@ -2634,6 +3087,47 @@
   "threshold": 70,
   "ticker": "RWAX",
   "url": "https://www.sec.gov/Archives/edgar/data/1119190/000149315226057930/0001493152-26-057930-index.htm",
+  "version": 1
+ },
+ "a69b281b0a1615d2beedd1cd2b998da31d3568329d2d0062623bdb90b1009291": {
+  "delivered": {
+   "material-events": "2026-12-31T00:14:01.331856+00:00"
+  },
+  "form": "8-K",
+  "issuer": "1840317",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-31T00:13:59.851738+00:00",
+  "published": "2026-12-30T22:22:39+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Veea amended its share exchange agreement with NovaGen, modified closing funding conditions, added Milestone Shares, and established a CVR agreement.",
+    "bias": "mixed",
+    "channel": "material-events",
+    "event_date": "2026-12-23",
+    "evidence": "On December 23, 2026, the Company entered into the SEA Amendment with NovaGen, the Sellers and the Agent.",
+    "features": {
+     "evidence_score": 0,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": true
+    },
+    "headline": "Veea Inc. Enters SEA Amendment and CVR Agreement with NovaGen",
+    "risk": "Execution risk regarding target acquisition in Serbia, future capital raises, and potential dilution from preferred stock and CVRs.",
+    "score": 85,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [
+   "material-events"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "VEEA/VEEAW",
+  "url": "https://www.sec.gov/Archives/edgar/data/1840317/000121390026134145/0001213900-26-134145-index.htm",
   "version": 1
  },
  "a842a7256433ae450a2823e58d34080ebf088348d199fbd27a4c2cf417f252c1": {
@@ -2834,6 +3328,56 @@
   "url": "https://www.sec.gov/Archives/edgar/data/2001249/000121390026131781/0001213900-26-131781-index.htm",
   "version": 1
  },
+ "b49111ae94add621acf67deaf404c9be2c99f60ab52465cbb5b0e092dc3c72f2": {
+  "delivered": {},
+  "form": "6-K",
+  "issuer": "1841675",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-30T18:49:39.630746+00:00",
+  "published": "2026-12-29T22:30:03+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Interim results for the six months ended June 30, 2026, outline ongoing dependence on majority shareholder Growler following the late 2025 debt-to-equity restructuring plan.",
+    "bias": "neutral",
+    "channel": "financing-alerts",
+    "event_date": "2026-06-30",
+    "evidence": "The Group is reliant on continued funding from its majority shareholder, Growler Mining Tuscaloosa, LLC (\u201cGrowler\u201d).",
+    "features": {
+     "evidence_score": 0,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": true
+    },
+    "headline": "Argo Blockchain Reports Interim Financials and Growler Reliance",
+    "risk": "Reported event is older than 14 days; freshness and market pricing unknown. Vulnerability to fluctuations in Bitcoin mining economics and dependency on single shareholder support.",
+    "score": 60,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "ARBK",
+  "url": "https://www.sec.gov/Archives/edgar/data/1841675/000119312526513670/0001193125-26-513670-index.htm",
+  "version": 1
+ },
+ "b7547c21014e54408e5cfa027fad95febbfa7545b9b4cf1a2ea2f1cb194771b4": {
+  "delivered": {},
+  "filtered": true,
+  "form": "6-K",
+  "observed": "2026-12-31T00:13:52.251553+00:00",
+  "published": "2026-12-30T22:20:01+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "ZBAO",
+  "url": "https://www.sec.gov/Archives/edgar/data/1966750/000121390026134143/0001213900-26-134143-index.htm",
+  "version": 1
+ },
  "b8115a61c2e01ba147789afd488763d1859315ee9eb451b99a98bae57669129e": {
   "delivered": {
    "earnings-guidance": "2026-12-24T03:32:38.631315+00:00"
@@ -2859,7 +3403,8 @@
      "fee": 1.3,
      "opening": 0.4955,
      "spot": 0.4846,
-     "stock1": -0.01073
+     "stock1": -0.01073,
+     "stock3": -0.013413
     },
     "event_date": "2026-12-23",
     "evidence": "Net loss applicable to common stockholders was $48.2 million, or $(1.98) per share, in fiscal 2026",
@@ -3166,6 +3711,56 @@
   "url": "https://www.sec.gov/Archives/edgar/data/2168252/000153949726003422/0001539497-26-003422-index.htm",
   "version": 1
  },
+ "ce4a7b40c6e773394ff11daaedcf044deffe32d3f13c4fe8c8c02a3a8561b730": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2026-12-31T00:13:38.926238+00:00",
+  "published": "2026-12-30T22:29:53+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "BNAI/BNAIW",
+  "url": "https://www.sec.gov/Archives/edgar/data/1838163/000149315226058915/0001493152-26-058915-index.htm",
+  "version": 1
+ },
+ "d0a2eda38a1f122532121a2416b19e44659ede05900000bf6612a6ca21344e01": {
+  "delivered": {},
+  "form": "6-K",
+  "issuer": "1924064",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-30T18:49:39.645246+00:00",
+  "published": "2026-12-29T22:25:38+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "RoyaLand furnished revised unaudited consolidated management accounts for fiscal year ended June 30, 2026, highlighting recurring losses, deficits, and private placement funding needs.",
+    "bias": "bearish",
+    "channel": "financing-alerts",
+    "event_date": "2026-06-30",
+    "evidence": "Current conditions and events indicate a material uncertainty related to the Company\u2019s ability to continue as a going concern due to historical losses and the need for additional financing.",
+    "features": {
+     "evidence_score": 0,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": true
+    },
+    "headline": "RoyaLand Co Furnishes Amended Management Accounts and Going Concern Warning",
+    "risk": "Reported event is older than 14 days; freshness and market pricing unknown. High dilution risk and potential inability to sustain operations without continuous private placements.",
+    "score": 60,
+    "status": "intraday"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "RLNDF",
+  "url": "https://www.sec.gov/Archives/edgar/data/1924064/000121390026133631/0001213900-26-133631-index.htm",
+  "version": 1
+ },
  "d10d8569d86815a49ce360fd4cacbb43b3a0cb4e32b7a949ff95e1e429aa9075": {
   "delivered": {},
   "observed": "2026-12-17T21:24:06.984272+00:00",
@@ -3195,6 +3790,56 @@
   ],
   "source": "legacy",
   "ticker": "LAES",
+  "version": 1
+ },
+ "d1679a0776cbe85864aac96987db4e6e2e53e03b58032fe2ed22cacb624a28af": {
+  "delivered": {},
+  "filtered": true,
+  "form": "10-Q",
+  "observed": "2026-12-30T18:49:21.154431+00:00",
+  "published": "2026-12-30T18:24:57+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "QGAI",
+  "url": "https://www.sec.gov/Archives/edgar/data/1663038/000147793226007826/0001477932-26-007826-index.htm",
+  "version": 1
+ },
+ "d21cf50ef63f1a99dbf2058b5f0ef45c9ea68ed71f4fbf278ce69d01a01c01cf": {
+  "delivered": {},
+  "form": "6-K",
+  "issuer": "1514860",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-30T18:49:36.685036+00:00",
+  "published": "2026-12-30T17:38:35+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Gunnison Copper submitted a routine Form 6-K report detailing general operational considerations and forward-looking risk factors.",
+    "bias": "neutral",
+    "channel": "financing-alerts",
+    "event_date": "2026-12-30",
+    "evidence": "REPORT OF FOREIGN PRIVATE ISSUER PURSUANT TO RULE 13a-16 OR 15d-16",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Gunnison Copper Files Foreign Private Issuer Report with SEC",
+    "risk": "Contains standard operating and financing risk disclosures without immediate material credit events.",
+    "score": 20,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "GUNN/GCUMF",
+  "url": "https://www.sec.gov/Archives/edgar/data/1514860/000149315226058799/0001493152-26-058799-index.htm",
   "version": 1
  },
  "d59d0357bb042d659806047f0965f681310e72755d7055391ded08a967536ca7": {
@@ -3840,6 +4485,43 @@
   "threshold": 70,
   "ticker": "ESLA/ESLAW",
   "url": "https://www.sec.gov/Archives/edgar/data/1844417/000121390026131998/0001213900-26-131998-index.htm",
+  "version": 1
+ },
+ "fd697ebf327aeebfa9aec1b43fbd8eb6e57cf0b0a6acc3a33c53d37739abf37d": {
+  "delivered": {},
+  "form": "S-1",
+  "issuer": "2169250",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-31T00:13:56.130899+00:00",
+  "published": "2026-12-30T22:08:03+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Baigu Yan filed an S-1 registration statement covering the resale of 10,150,202 common shares issued in a September 30, 2026 Regulation S private placement.",
+    "bias": "neutral",
+    "channel": "material-events",
+    "event_date": "2026-12-30",
+    "evidence": "This prospectus covers the resale by 55 selling stockholders of up to 10,150,202 outstanding common shares",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Baigu Yan Files S-1 Resale Prospectus for 10.15M Shares",
+    "risk": "Company notes limited operating history and going concern warnings with minimal revenue from inception through October 31, 2026.",
+    "score": 40,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "",
+  "url": "https://www.sec.gov/Archives/edgar/data/2169250/000152013826000605/0001520138-26-000605-index.htm",
   "version": 1
  },
  "fdd922f6ca48b8bb5482da05ad0224abfba1c5398ed03a3cfc78812d310529a2": {
