@@ -1,7 +1,7 @@
 {
-  "exported_at": "2026-12-31T20:37:44.014298Z",
+  "exported_at": "2027-01-01T20:57:13.542395Z",
   "note": "Forward research watchlist; separate from historical-data. Not merged with marks.json.",
-  "outcome_records": 80,
-  "snapshot_count": 101,
+  "outcome_records": 101,
+  "snapshot_count": 121,
   "version": 1
 }
