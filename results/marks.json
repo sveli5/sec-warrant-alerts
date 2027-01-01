@@ -16,6 +16,14 @@
   "strategy_version": "v2_daily_7_45",
   "tries": 3
  },
+ "0000950170-24-123418": {
+  "complete": false,
+  "execution_mode": "eod_proxy",
+  "quote_source": "eod_close",
+  "status": "missing entry",
+  "strategy_version": "v2_daily_7_45",
+  "tries": 1
+ },
  "0001104659-22-113967": {
   "complete": false,
   "execution_mode": "eod_proxy",
@@ -23,6 +31,23 @@
   "status": "missing entry",
   "strategy_version": "v2_daily_7_45",
   "tries": 3
+ },
+ "0001558370-24-013100": {
+  "cap": 1116628061.86,
+  "complete": false,
+  "entry": 11.555,
+  "execution_mode": "eod_proxy",
+  "market1": -0.03635853995646943,
+  "market3": -0.032574632662243586,
+  "market5": 0.027041205882602948,
+  "option_rows": {},
+  "quote_source": "eod_close",
+  "status": "observed",
+  "stock1": -0.03678061445261793,
+  "stock3": -0.04024231934227607,
+  "stock5": 0.01903937689311974,
+  "strategy_version": "v2_daily_7_45",
+  "tries": 1
  },
  "0001564590-22-004009": {
   "cap": 2450249219.0,
@@ -40,6 +65,21 @@
   "stock1": -0.04998853473973863,
   "stock3": -0.01972024764962166,
   "stock5": 0.015822059160742863,
+  "tries": 1
+ },
+ "0001773751-24-000337": {
+  "complete": true,
+  "entry": 20.64,
+  "execution_mode": "eod_proxy",
+  "market1": 0.10982430777626795,
+  "market3": 0.09694168437635664,
+  "market5": 0.25809327797963033,
+  "quote_source": "eod_close",
+  "status": "unknown cap",
+  "stock1": 0.13468992248062017,
+  "stock3": 0.13420542635658905,
+  "stock5": 0.29312015503875966,
+  "strategy_version": "v2_daily_7_45",
   "tries": 1
  },
  "0001928446-23-000033": {

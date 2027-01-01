@@ -11,6 +11,18 @@
   "period": "discovery",
   "reason": "eligible"
  },
+ "0000950170-24-123418": {
+  "days": {
+   "-1": "2024-11-07",
+   "0": "2024-11-08",
+   "1": "2024-11-11",
+   "3": "2024-11-13",
+   "5": "2024-11-15"
+  },
+  "group": "guidance_text bullish",
+  "period": "discovery",
+  "reason": "eligible"
+ },
  "0001037868-22-000042": {
   "reason": "intraday"
  },
@@ -61,6 +73,18 @@
   "period": "discovery",
   "reason": "duplicate"
  },
+ "0001104659-24-131385": {
+  "days": {
+   "-1": "2024-12-23",
+   "0": "2024-12-24",
+   "1": "2024-12-26",
+   "3": "2024-12-30",
+   "5": "2025-01-02"
+  },
+  "group": "shares bearish",
+  "period": "discovery",
+  "reason": "period boundary"
+ },
  "0001213900-23-025560": {
   "days": {
    "-1": "2023-03-31",
@@ -72,6 +96,18 @@
   "group": "shares bearish",
   "period": "discovery",
   "reason": "unmapped"
+ },
+ "0001558370-24-013100": {
+  "days": {
+   "-1": "2024-09-30",
+   "0": "2024-10-01",
+   "1": "2024-10-02",
+   "3": "2024-10-04",
+   "5": "2024-10-08"
+  },
+  "group": "shares bearish",
+  "period": "discovery",
+  "reason": "eligible"
  },
  "0001564590-22-004009": {
   "days": {
@@ -108,6 +144,18 @@
   "group": "guidance bullish",
   "period": "discovery",
   "reason": "unmapped"
+ },
+ "0001773751-24-000337": {
+  "days": {
+   "-1": "2024-11-04",
+   "0": "2024-11-05",
+   "1": "2024-11-06",
+   "3": "2024-11-08",
+   "5": "2024-11-12"
+  },
+  "group": "guidance_text bullish",
+  "period": "discovery",
+  "reason": "eligible"
  },
  "0001928446-23-000033": {
   "days": {
