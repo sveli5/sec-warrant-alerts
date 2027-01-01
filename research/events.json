@@ -319,6 +319,23 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1840780/000162828026081436/0001628280-26-081436-index.htm",
   "version": 1
  },
+ "0be9d33ac60ceb745ab58f82b78997052a123c8e755e0a06823efa1687c99ef8": {
+  "delivered": {},
+  "form": "8-K",
+  "issuer": "1098146",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2027-01-01T00:51:20.517162+00:00",
+  "published": "2026-12-31T22:25:47+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "PNBK",
+  "url": "https://www.sec.gov/Archives/edgar/data/1098146/000143774926040994/0001437749-26-040994-index.htm",
+  "version": 1
+ },
  "0c15ad1de191a912a38c312d6e1611869ed4490b20daf438df652e42772580c3": {
   "delivered": {
    "material-events": "2026-12-23T03:27:56.152650+00:00"
@@ -483,6 +500,19 @@
   "threshold": 70,
   "ticker": "",
   "url": "https://www.sec.gov/Archives/edgar/data/2060316/000119312526508834/0001193125-26-508834-index.htm",
+  "version": 1
+ },
+ "133faaada931628abf6f63e3ca16a8eea4ac0501fc5ba0368eb5c57c0a714247": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2026-12-31T19:12:10.186887+00:00",
+  "published": "2026-12-31T17:50:13+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "COLB",
+  "url": "https://www.sec.gov/Archives/edgar/data/887343/000088734326000197/0000887343-26-000197-index.htm",
   "version": 1
  },
  "147f59753fc9515792630f25fd5fe9463eae4fa8aa3bd9e2984daa11528ed536": {
@@ -1288,6 +1318,43 @@
   "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26207/circular-welded-non-alloy-steel-pipe-from-the-republic-of-korea-preliminary-results-and-rescission",
   "version": 1
  },
+ "35a5896a047b47631b35aacf2ebdcb4393c1317af31b779e6fa090ce59310ef4": {
+  "delivered": {},
+  "form": "S-1",
+  "issuer": "2088805",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2027-01-01T00:51:20.528724+00:00",
+  "published": "2026-12-31T22:26:50+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Elroy Air, Inc. submitted financial and operational disclosures via Form S-1.",
+    "bias": "neutral",
+    "channel": "regulatory-alerts",
+    "event_date": "2026-12-31",
+    "evidence": "elry-20260930 0002088805 2026-07-01",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Elroy Air Files Registration Statement S-1",
+    "risk": "Filing is subject to SEC review and potential amendments prior to becoming effective.",
+    "score": 30,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "ELRY/ELRYW",
+  "url": "https://www.sec.gov/Archives/edgar/data/2088805/000121390026134665/0001213900-26-134665-index.htm",
+  "version": 1
+ },
  "39c26de8e7e21e88f2e8ff2092a6c9c4b27d689021854ed74ab4f4e9ac43cdf4": {
   "delivered": {},
   "filtered": true,
@@ -1336,6 +1403,43 @@
   "threshold": 70,
   "ticker": "",
   "url": "https://www.federalregister.gov/documents/2026/12/21/2026-25960/certain-freight-rail-couplers-and-parts-thereof-from-mexico-preliminary-results-and-rescission-in",
+  "version": 1
+ },
+ "3ad509812af99de4d2773d8da1592653035e0350fffc5aa646f21b7f5d070d2e": {
+  "delivered": {},
+  "form": "8-K",
+  "issuer": "2084227",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-31T19:12:24.081942+00:00",
+  "published": "2026-12-31T16:35:59+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Advasa Holdings implemented a 1-for-100 reverse stock split of its common stock, reducing issued shares while keeping authorized shares and par value unchanged.",
+    "bias": "neutral",
+    "channel": "material-events",
+    "event_date": "2026-12-28",
+    "evidence": "filed with the Secretary of State of the State of Delaware a Certificate of Amendment to the Certificate of Incorporation of Advasa Holdings, Inc. to effect a 1-for-100 reverse stock split",
+    "features": {
+     "evidence_score": 0,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": true
+    },
+    "headline": "Advasa Holdings Effects 1-for-100 Reverse Stock Split",
+    "risk": "Reverse stock splits can sometimes fail to sustain compliance with exchange minimum bid price rules.",
+    "score": 55,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "ADBT",
+  "url": "https://www.sec.gov/Archives/edgar/data/2084227/000149315226058982/0001493152-26-058982-index.htm",
   "version": 1
  },
  "3d276f140271f2b18c8c62980f3c36e444567912564672613ecf449dd636c773": {
@@ -1453,6 +1557,47 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1828316/000182831626000057/0001828316-26-000057-index.htm",
   "version": 1
  },
+ "4368494b8290a38b6f89dc0a2bb07e569ca7f73e0aa0912db6305e547a4c200b": {
+  "delivered": {
+   "material-events": "2026-12-31T19:12:21.396369+00:00"
+  },
+  "form": "8-K",
+  "issuer": "1767837",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-31T19:12:21.098134+00:00",
+  "published": "2026-12-31T17:00:28+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Richmond Mutual Bancorporation reported a large credit loss provision and charge-off following borrower deterioration from tariff disruptions and interest rates.",
+    "bias": "bearish",
+    "channel": "material-events",
+    "event_date": "2026-12-29",
+    "evidence": "The Company expects to record a provision for credit losses related to this relationship of approximately $9.9 million before tax, or approximately $7.5 million after tax and $0.46 per share, for the quarter ending December 31, 2026.",
+    "features": {
+     "evidence_score": 15,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": true
+    },
+    "headline": "Richmond Mutual Bancorporation Expects $9.9M Pre-Tax Provision",
+    "risk": "Potential for further credit deterioration or unexpected collections costs related to the commercial loan relationship.",
+    "score": 85,
+    "status": "intraday"
+   }
+  ],
+  "sent": [
+   "material-events"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "RMBI",
+  "url": "https://www.sec.gov/Archives/edgar/data/1767837/000162828026081545/0001628280-26-081545-index.htm",
+  "version": 1
+ },
  "438d15d42ccac024cc0c9c5068ee82fa454f585066126f4e4bef43ccffce0e34": {
   "delivered": {},
   "form": "EFFECT",
@@ -1488,6 +1633,19 @@
   "threshold": 70,
   "ticker": "IMC",
   "url": "https://www.sec.gov/Archives/edgar/data/2098395/999999999526003923/9999999995-26-003923-index.htm",
+  "version": 1
+ },
+ "43f11fc140c749ff2622672b32234d9b36069e0dc699a8899c593aca75dd90c3": {
+  "delivered": {},
+  "filtered": true,
+  "form": "6-K",
+  "observed": "2026-12-31T19:12:01.429751+00:00",
+  "published": "2026-12-31T16:57:31+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "MT/AMSYF/ARCXF",
+  "url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342926000138/0001243429-26-000138-index.htm",
   "version": 1
  },
  "48304b6574c933341027180e71f786210889fc6614e32c5f3679325df55fdaf7": {
@@ -1734,6 +1892,19 @@
   "source": "SEC",
   "ticker": "MMTIF",
   "url": "https://www.sec.gov/Archives/edgar/data/1085921/000106299326006710/0001062993-26-006710-index.htm",
+  "version": 1
+ },
+ "50804a3a0a72b21db3ae3e90386fa7b8c980e2a602835b523b09e237ec5b906a": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2026-12-31T19:11:58.913314+00:00",
+  "published": "2026-12-31T19:07:42+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "",
+  "url": "https://www.sec.gov/Archives/edgar/data/1976927/000197692726000100/0001976927-26-000100-index.htm",
   "version": 1
  },
  "51819d3c26c4451e5ac673e515ab5af6d04ebe027ccc74c24d9b3f11c80ab142": {
@@ -2160,6 +2331,47 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1807687/000121390026133301/0001213900-26-133301-index.htm",
   "version": 1
  },
+ "6f5bc911fb5c88f6f7fdbe3701f8600e3120e5b16de1748059d424ba13eb5499": {
+  "delivered": {
+   "financing-alerts": "2026-12-31T19:12:24.061646+00:00"
+  },
+  "form": "6-K",
+  "issuer": "2009233",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-31T19:12:23.679477+00:00",
+  "published": "2026-12-30T22:20:38+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Agroz Inc. disclosed substantial doubt regarding its ability to continue as a going concern alongside financial constraints and a prior 1-for-20 reverse stock split.",
+    "bias": "bearish",
+    "channel": "financing-alerts",
+    "event_date": "2026-08-27",
+    "evidence": "we have concluded that there is substantial doubt about our ability to continue as a going concern",
+    "features": {
+     "evidence_score": 0,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": true
+    },
+    "headline": "Agroz Inc. Reports Going Concern Doubt and Reverse Stock Split",
+    "risk": "Reported event is older than 14 days; freshness and market pricing unknown. Severe risk of insolvency if additional equity or debt financing cannot be secured.",
+    "score": 80,
+    "status": "intraday"
+   }
+  ],
+  "sent": [
+   "financing-alerts"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "AGRZ",
+  "url": "https://www.sec.gov/Archives/edgar/data/2009233/000121390026134144/0001213900-26-134144-index.htm",
+  "version": 1
+ },
  "6fc8d786c6063c8f0d4112fbe50d563b4cd8dde9804b63373c2d5aa10fb9c80c": {
   "delivered": {},
   "filtered": true,
@@ -2171,6 +2383,19 @@
   "source": "SEC",
   "ticker": "EXK",
   "url": "https://www.sec.gov/Archives/edgar/data/1277866/000106299326006661/0001062993-26-006661-index.htm",
+  "version": 1
+ },
+ "70dfaf4fd110883b45eeb3dcff1c5611c6fcb14300e94bd973c3c7bf4559e814": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2026-12-31T19:12:07.163336+00:00",
+  "published": "2026-12-31T19:04:26+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "PVIT",
+  "url": "https://www.sec.gov/Archives/edgar/data/2010982/000168316826009839/0001683168-26-009839-index.htm",
   "version": 1
  },
  "728e25123c07e570abd85d5234f0b50fa1e7584da234c8c743991f1e6e64e19b": {
@@ -2208,6 +2433,23 @@
   "threshold": 70,
   "ticker": "C/C-PN/C-PR/DWTS/UWTU",
   "url": "https://www.sec.gov/Archives/edgar/data/831001/000095010326019712/0000950103-26-019712-index.htm",
+  "version": 1
+ },
+ "7349209f682903b27bb0e65f8b8d540c1ec6033fb44a9ad6df97cfb4ec2a7ce4": {
+  "delivered": {},
+  "form": "8-K",
+  "issuer": "2022416",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2027-01-01T00:51:20.501201+00:00",
+  "published": "2026-12-31T22:25:42+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "SLXN/SLXNW",
+  "url": "https://www.sec.gov/Archives/edgar/data/2022416/000117891326005965/0001178913-26-005965-index.htm",
   "version": 1
  },
  "73a78efd1c9f79df46028745f6715dc87996f361aae5f65404a94d6fa9c9e96f": {
@@ -2413,6 +2655,61 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526510906/0001193125-26-510906-index.htm",
   "version": 1
  },
+ "76846116f1111b6d10ed781677de3f20dc6a20c849da8d19dc915093ff45f4da": {
+  "delivered": {
+   "financing-alerts": "2026-12-31T19:12:21.059732+00:00"
+  },
+  "form": "424B5",
+  "issuer": "1786471",
+  "metrics": [
+   {
+    "base": {
+     "accession": "0001493152-26-051733",
+     "end": "2026-11-12",
+     "filed": "2026-11-13",
+     "tag": "EntityCommonStockSharesOutstanding",
+     "value": 33110940.0
+    },
+    "evidence": "We have sold 97,727 shares of Class B common stock",
+    "kind": "shares",
+    "pct": 0.295,
+    "value": 97727.0
+   }
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-31T19:12:20.405978+00:00",
+  "published": "2026-12-31T14:02:46+00:00",
+  "rejected": 1,
+  "rows": [
+   {
+    "analysis": "Aptera is raising gross proceeds through a public offering and private placement at $1.14 per share alongside warrant repricing to $1.25 for existing holders.",
+    "bias": "mixed",
+    "channel": "financing-alerts",
+    "event_date": "2026-12-31",
+    "evidence": "We are offering 2,982,456 shares of our Class B common stock, par value $0.0001 per share (the \u201cClass B common stock\u201d), at a public offering price of $1.14 per share. In a concurrent private placement, we are also selling 5,789,474 shares of our Class B common stock at a purchase price of $1.14 per share to an accredited investor",
+    "features": {
+     "evidence_score": 20,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": false
+    },
+    "headline": "Aptera Motors Announces $3.4M Offering and Warrant Repricing",
+    "risk": "Dilution from concurrent equity issuances and potential overhang from repriced warrants subject to stockholder approval.",
+    "score": 75,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [
+   "financing-alerts"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "SEV",
+  "url": "https://www.sec.gov/Archives/edgar/data/1786471/000149315226058973/0001493152-26-058973-index.htm",
+  "version": 1
+ },
  "77b56f89552a33cff0e4a2b644dda1590999e40bead2abca86b1e5b60537fb8e": {
   "delivered": {},
   "filtered": true,
@@ -2478,6 +2775,23 @@
   "source": "SEC",
   "ticker": "EXK",
   "url": "https://www.sec.gov/Archives/edgar/data/1277866/000117184326008233/0001171843-26-008233-index.htm",
+  "version": 1
+ },
+ "7ba09c0188072ac752d77d001bd6702e1b7550c76fece5bb5b7b518db05af5a5": {
+  "delivered": {},
+  "form": "8-K",
+  "issuer": "1574235",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2027-01-01T00:51:18.062049+00:00",
+  "published": "2026-12-31T22:28:55+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "MTXL/PULM",
+  "url": "https://www.sec.gov/Archives/edgar/data/1574235/000149315226059136/0001493152-26-059136-index.htm",
   "version": 1
  },
  "7e9d4643870323a90cd4ba4cf27f71714e34658ecf14477a4daee1b7665049cb": {
@@ -2923,6 +3237,56 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1872292/000149315226057698/0001493152-26-057698-index.htm",
   "version": 1
  },
+ "98d4e89bf880a153272c6a1948e1ebeeabab8c3b9fa41f5df2cf7109556c04c4": {
+  "delivered": {},
+  "form": "S-1",
+  "issuer": "1022899",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-31T19:12:21.079291+00:00",
+  "published": "2026-12-31T16:39:17+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Registration statement filed for the resale of up to 7,721,304 shares including common stock and warrant shares issued in a November private placement.",
+    "bias": "neutral",
+    "channel": "warrant-alerts",
+    "event_date": "2026-12-30",
+    "evidence": "The selling stockholders named in this prospectus may use this prospectus to offer and resell from time to time up to 7,721,304 shares of our common stock, par value $0.0001 per share",
+    "features": {
+     "evidence_score": 15,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": true
+    },
+    "headline": "Protagenic Therapeutics Files Resale Prospectus for Shares and Warrants",
+    "risk": "Potential future selling pressure from resale of registered shares and warrants by selling stockholders.",
+    "score": 60,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "PTIX",
+  "url": "https://www.sec.gov/Archives/edgar/data/1022899/000149315226058854/0001493152-26-058854-index.htm",
+  "version": 1
+ },
+ "99a6851af44d5205b57b8d9594b2400f2fac8ef031455c8f88f24a0e5a2b3ac3": {
+  "delivered": {},
+  "filtered": true,
+  "form": "10-Q",
+  "observed": "2027-01-01T00:51:06.001317+00:00",
+  "published": "2026-12-31T22:15:25+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "PRPH",
+  "url": "https://www.sec.gov/Archives/edgar/data/868278/000149315226059128/0001493152-26-059128-index.htm",
+  "version": 1
+ },
  "9b237d1299701d060b2f701ab5ff46d35b467176a0c541f26832e6b762b0998e": {
   "delivered": {},
   "filtered": true,
@@ -2986,6 +3350,43 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1168165/000186827526000134/0001868275-26-000134-index.htm",
   "version": 1
  },
+ "9b8bb574ab7d1dd53d893be4eebfb1d83da4253a11b397c2df98e37ada73a82a": {
+  "delivered": {},
+  "form": "8-K",
+  "issuer": "1342916",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-31T19:12:23.653543+00:00",
+  "published": "2026-12-31T16:41:53+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "HNO International extended the maturity dates of two promissory notes with HNO Green Fuels from December 31, 2026, to December 31, 2027.",
+    "bias": "neutral",
+    "channel": "financing-alerts",
+    "event_date": "2026-12-29",
+    "evidence": "The 1 st Extension amends the Promissory Note issued on December 1, 2021, extending the Maturity Date of December 31, 2026 to December 31, 2027.",
+    "features": {
+     "evidence_score": 0,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": true
+    },
+    "headline": "HNO International Extends Promissory Notes Maturity to December 2027",
+    "risk": "Company continues to rely on debt extensions, indicating potential liquidity constraints.",
+    "score": 60,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "HNOI",
+  "url": "https://www.sec.gov/Archives/edgar/data/1342916/000134291626000077/0001342916-26-000077-index.htm",
+  "version": 1
+ },
  "9c1bb6c7dd940664f3ff2b0bc147549a4f20eeba991a533caca709fa6fc8c141": {
   "delivered": {},
   "filtered": true,
@@ -3034,7 +3435,8 @@
      ],
      "fee": 1.3,
      "opening": 1.43,
-     "spot": 1.4
+     "spot": 1.4,
+     "stock1": -0.078571
     },
     "event_date": "2026-12-29",
     "evidence": "This prospectus relates to the offer and resale by Tumim Stone Capital, LLC (\u201cTumim\u201d or the \u201cSelling Stockholder\u201d) of up to an aggregate of 25,000,000 additional shares",
@@ -3315,6 +3717,19 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1411690/000141169026000072/0001411690-26-000072-index.htm",
   "version": 1
  },
+ "b01ac95f51d7a65a10dd8f3276bc8b9e648ab01088688fd361050f7659dc0670": {
+  "delivered": {},
+  "filtered": true,
+  "form": "10-Q",
+  "observed": "2026-12-31T19:12:03.107839+00:00",
+  "published": "2026-12-31T16:12:54+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "GSMT",
+  "url": "https://www.sec.gov/Archives/edgar/data/1940243/000194024326000028/0001940243-26-000028-index.htm",
+  "version": 1
+ },
  "b03fb361b2ae52fa9a44448123c44c41744a10c290d0f02a74165f9fd697ec71": {
   "delivered": {},
   "filtered": true,
@@ -3363,6 +3778,19 @@
   "threshold": 70,
   "ticker": "ARBK",
   "url": "https://www.sec.gov/Archives/edgar/data/1841675/000119312526513670/0001193125-26-513670-index.htm",
+  "version": 1
+ },
+ "b6a4ba8e71ab89dabdfea67366737e3d57b2d13e006b12eb2b0f8f93b6eeaa84": {
+  "delivered": {},
+  "filtered": true,
+  "form": "6-K",
+  "observed": "2027-01-01T00:51:05.385220+00:00",
+  "published": "2026-12-31T22:25:54+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "GFL",
+  "url": "https://www.sec.gov/Archives/edgar/data/1780232/000110465926142028/0001104659-26-142028-index.htm",
   "version": 1
  },
  "b7547c21014e54408e5cfa027fad95febbfa7545b9b4cf1a2ea2f1cb194771b4": {
@@ -3518,6 +3946,43 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1638287/000110465926140671/0001104659-26-140671-index.htm",
   "version": 1
  },
+ "c1af22871a0ebbaf881ae89f809a80b0663d7447a8d3cb319870f52296bd3b63": {
+  "delivered": {},
+  "form": "EFFECT",
+  "issuer": "1787518",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2026-12-31T19:12:21.416623+00:00",
+  "published": "2026-12-31T05:15:39+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "The SEC issued a notice of effectiveness for T3 Defense Inc.'s Form S-1 registration statement.",
+    "bias": "neutral",
+    "channel": "regulatory-alerts",
+    "event_date": "2026-12-30",
+    "evidence": "Effectiveness Date: December 30, 2026 4:30 P.M. Form: S-1 CIK: 0001787518 Company Name: T3 Defense Inc. File Number: 333-300816",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "T3 Defense Inc. Receives Notice of Effectiveness for Form S-1",
+    "risk": "Effectiveness of registration statement allows secondary sales which may introduce market volatility.",
+    "score": 50,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "DFNS/DFNSW",
+  "url": "https://www.sec.gov/Archives/edgar/data/1787518/999999999526003998/9999999995-26-003998-index.htm",
+  "version": 1
+ },
  "c1c980e7c449f24d17051db7da916c870ad11efb8925f93aa50853ccafaa2318": {
   "delivered": {},
   "filtered": true,
@@ -3556,7 +4021,8 @@
      "fee": 1.3,
      "opening": 26.81,
      "spot": 26.85,
-     "stock1": -0.005959
+     "stock1": -0.005959,
+     "stock3": 0.003724
     },
     "event_date": "2026-12-23",
     "evidence": "AstraZeneca will pay Akcea an aggregate amount of $374 million in two installments of $187 million each",
@@ -3581,6 +4047,23 @@
   "threshold": 70,
   "ticker": "IONS",
   "url": "https://www.sec.gov/Archives/edgar/data/874015/000114036126049478/0001140361-26-049478-index.htm",
+  "version": 1
+ },
+ "c47f23901b50deae8a69856ff5e3e733e454a10e719347313ebe0d73e4db4091": {
+  "delivered": {},
+  "form": "",
+  "issuer": "",
+  "metrics": [],
+  "model": "Federal Register",
+  "observed": "2026-12-31T19:12:23.632273+00:00",
+  "published": "2026-12-31T00:00:00+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "Federal Register",
+  "threshold": 70,
+  "ticker": "",
+  "url": "https://www.federalregister.gov/documents/2026/12/31/2026-26658/strontium-chromate-from-france-preliminary-results-of-antidumping-duty-administrative-review",
   "version": 1
  },
  "c52c85cf3c289bb869122f53539ae6769c53f58252d55092d390799a3e11044b": {
@@ -4008,6 +4491,23 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1787306/000162828026080962/0001628280-26-080962-index.htm",
   "version": 1
  },
+ "e44ece2960ac1201f068d4cd137c09a5bf7a872528f06747593ea10e0b8cd38c": {
+  "delivered": {},
+  "form": "S-3",
+  "issuer": "1959023",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2027-01-01T00:51:17.251342+00:00",
+  "published": "2026-12-31T22:11:34+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "RENX",
+  "url": "https://www.sec.gov/Archives/edgar/data/1959023/000121390026134656/0001213900-26-134656-index.htm",
+  "version": 1
+ },
  "e521918f74d8f8df6f970501c5254295562fd78c4d2cc93095b1665c8e6074c6": {
   "delivered": {},
   "observed": "2026-12-17T01:39:16.430739+00:00",
@@ -4037,6 +4537,43 @@
   ],
   "source": "legacy",
   "ticker": "ORKA",
+  "version": 1
+ },
+ "e52bcb6fead6910245bdc58eb338b27a568fdc8d2b1a1233584201e4d138db88": {
+  "delivered": {},
+  "form": "EFFECT",
+  "issuer": "1759186",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2027-01-01T00:51:20.488912+00:00",
+  "published": "2026-12-31T05:15:38+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "SEC issued a notice of effectiveness for Z Squared Inc.'s Form S-1 registration statement, enabling registered capacity.",
+    "bias": "neutral",
+    "channel": "regulatory-alerts",
+    "event_date": "2026-12-30",
+    "evidence": "Notice of Effectiveness Effectiveness Date: December 30, 2026 10:00 A.M. Form: S-1 CIK: 0001759186 Company Name: Z Squared Inc. File Number: 333-300809",
+    "features": {
+     "evidence_score": 0,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": true
+    },
+    "headline": "Z Squared Inc. Form S-1 Effectiveness Notice",
+    "risk": "Registration effectiveness does not guarantee immediate share issuance or selling activity.",
+    "score": 40,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "ZSQR",
+  "url": "https://www.sec.gov/Archives/edgar/data/1759186/999999999526003997/9999999995-26-003997-index.htm",
   "version": 1
  },
  "e5ee9bb3cf5e8807ef912b42dcf1696b60d0cee65affb1b9fff10d050a0e5f29": {
@@ -4301,6 +4838,19 @@
   "url": "https://www.sec.gov/Archives/edgar/data/2134082/000121390026133170/0001213900-26-133170-index.htm",
   "version": 1
  },
+ "ed2c610e5e528ba50739cd8e26e2d5d95d4ad5def35cf01edfe817e8497277a8": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2026-12-31T19:12:08.423797+00:00",
+  "published": "2026-12-31T18:56:02+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "ZSTK",
+  "url": "https://www.sec.gov/Archives/edgar/data/1790169/000106299326006718/0001062993-26-006718-index.htm",
+  "version": 1
+ },
  "ed6c678b7b23371e24aeb1d43f6572d410a9a1af0c4cf3e1d00b9bd3abecb4e3": {
   "delivered": {},
   "form": "8-K",
@@ -4316,6 +4866,47 @@
   "threshold": 70,
   "ticker": "CMCAF/CMCUF/CMCWF",
   "url": "https://www.sec.gov/Archives/edgar/data/1865248/000147793226007769/0001477932-26-007769-index.htm",
+  "version": 1
+ },
+ "ed999439d525e4f50d947df91db87dd1c33eed81e7893314e6ea34a413a57d2d": {
+  "delivered": {
+   "financing-alerts": "2027-01-01T00:51:18.045812+00:00"
+  },
+  "form": "424B5",
+  "issuer": "1854368",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2027-01-01T00:51:17.262346+00:00",
+  "published": "2026-12-31T21:09:38+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Digi Power X filed a supplement for an at-the-market offering of up to $95 million in subordinate voting shares, expanding on prior $175 million offerings.",
+    "bias": "mixed",
+    "channel": "financing-alerts",
+    "event_date": "2026-12-31",
+    "evidence": "We are filing this prospectus supplement to cover the offer and sale of up to an additional $95,000,000 of our subordinate voting shares under the sales agreement.",
+    "features": {
+     "evidence_score": 20,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": false
+    },
+    "headline": "Digi Power X Files Prospectus Supplement for $95M ATM Offering",
+    "risk": "Continuous share sales under the ATM facility will dilute current shareholders and exert downward pressure on market prices.",
+    "score": 75,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [
+   "financing-alerts"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "DGXX",
+  "url": "https://www.sec.gov/Archives/edgar/data/1854368/000121390026134599/0001213900-26-134599-index.htm",
   "version": 1
  },
  "edbcf385c69672354e1fe094dbdf2d3348165905b099eeee04d295f367f7f64a": {
@@ -4346,6 +4937,43 @@
   "threshold": 70,
   "ticker": "NIVF/NIVFW",
   "url": "https://www.sec.gov/Archives/edgar/data/1981662/000121390026132634/0001213900-26-132634-index.htm",
+  "version": 1
+ },
+ "ef1a4123c3b019dabbbd27b00dae13e51e0b1beb105230e8f723c48c70a22de7": {
+  "delivered": {},
+  "form": "424B3",
+  "issuer": "1987189",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2027-01-01T00:51:17.239153+00:00",
+  "published": "2026-12-31T22:28:23+00:00",
+  "rejected": 1,
+  "rows": [
+   {
+    "analysis": "Company received a compliance extension from Nasdaq until April 26, 2027, to cure the minimum bid price deficiency, potentially requiring a reverse split.",
+    "bias": "neutral",
+    "channel": "regulatory-alerts",
+    "event_date": "2026-10-29",
+    "evidence": "On October 29, 2026, the Company received written notice from Nasdaq granting the Company an additional 180-calendar-day period, until April 26, 2027, to regain compliance with the Minimum Bid Price Rule.",
+    "features": {
+     "evidence_score": 0,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": true
+    },
+    "headline": "Nasdaq Grants Smart Logistics Additional 180-Day Period to Meet Bid Price",
+    "risk": "Reported event is older than 14 days; freshness and market pricing unknown. Failure to regain compliance by April 2027 could result in delisting proceedings from the Nasdaq Capital Market.",
+    "score": 50,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "SLGB",
+  "url": "https://www.sec.gov/Archives/edgar/data/1987189/000121390026134670/0001213900-26-134670-index.htm",
   "version": 1
  },
  "f121d39351d9ef0cea5cc6020128fa1f4f46aee8e2b75013801d308d291c37d8": {
