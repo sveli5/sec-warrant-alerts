@@ -22,7 +22,7 @@
   "quote_source": "eod_close",
   "status": "missing entry",
   "strategy_version": "v2_daily_7_45",
-  "tries": 1
+  "tries": 2
  },
  "0001104659-22-113967": {
   "complete": false,
@@ -47,7 +47,7 @@
   "stock3": -0.04024231934227607,
   "stock5": 0.01903937689311974,
   "strategy_version": "v2_daily_7_45",
-  "tries": 1
+  "tries": 2
  },
  "0001564590-22-004009": {
   "cap": 2450249219.0,
