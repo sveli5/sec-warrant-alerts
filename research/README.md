@@ -1,9 +1,9 @@
 # Catalyst study · daily observations
 
-196 archived events · 0 data errors or deferred batches
+210 archived events · 0 data errors or deferred batches
 Overnight SEC signals only. Daily snapshots, not 9:45 ET fills. Option returns include a modeled $1.30 round trip. Missing quotes excluded.
 
-below cutoff: 62 · eligible: 9 · intraday: 9 · legacy events excluded: 11 · no unique SEC ticker: 31 · no valid signal: 32 · non-directional or indirect: 38 · pending / no quotes: 9 · prefilter: 68 · sent: 25
+below cutoff: 65 · eligible: 10 · intraday: 9 · legacy events excluded: 11 · no unique SEC ticker: 34 · no valid signal: 39 · non-directional or indirect: 39 · pending / no quotes: 10 · prefilter: 70 · sent: 27
 
 | Group | Horizon | Stock n / directional mean | Options n | Positive | Mean | Median |
 |---|---|---|---|---|---|---|

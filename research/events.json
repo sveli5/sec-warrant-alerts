@@ -174,6 +174,19 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1961592/000110465926141408/0001104659-26-141408-index.htm",
   "version": 1
  },
+ "07bcc56a0af7c7b4a671de3123caa0464a37b7bea1b7b53e107844f591980d7e": {
+  "delivered": {},
+  "filtered": true,
+  "form": "8-K",
+  "observed": "2027-01-01T19:11:35.677785+00:00",
+  "published": "2026-12-31T22:11:32+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "GTE",
+  "url": "https://www.sec.gov/Archives/edgar/data/1273441/000119312526516450/0001193125-26-516450-index.htm",
+  "version": 1
+ },
  "085ec936339af190952fd81f9f80696f91aa451478512cd5fe70f5adffa97ffa": {
   "delivered": {},
   "form": "S-1",
@@ -660,6 +673,43 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1839530/000110465926139732/0001104659-26-139732-index.htm",
   "version": 1
  },
+ "1aca344312f383440d3f7992c89e730141002de191dbf7645400a02e11217a24": {
+  "delivered": {},
+  "form": "424B5",
+  "issuer": "2079109",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2027-01-01T19:11:42.485186+00:00",
+  "published": "2026-12-31T21:06:08+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Registration of shares underlying public and private warrants at an exercise price of US$11.50 per share following business combination.",
+    "bias": "neutral",
+    "channel": "warrant-alerts",
+    "event_date": "2026-12-31",
+    "evidence": "This prospectus relates to the issuance by Veraxa Biotech AG of up to 19,436,739 Ordinary Shares, par value CHF 1/113.25, including (i) 12,650,000 Ordinary Shares issuable upon the exercise of the Public Warrants",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Veraxa Biotech Files Prospectus for Up to 19.4M Warrant Shares",
+    "risk": "Potential dilution from the exercise of public and private warrants and secondary sales by selling securityholders.",
+    "score": 60,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "VRXA/VRXAW",
+  "url": "https://www.sec.gov/Archives/edgar/data/2079109/000182912626014038/0001829126-26-014038-index.htm",
+  "version": 1
+ },
  "1b8c3ed47311012edeb39f8e04405a7b4b2ffaa0db7bc9894c331fc5f03627a1": {
   "delivered": {},
   "form": "",
@@ -708,6 +758,36 @@
   "source": "SEC",
   "ticker": "SRL",
   "url": "https://www.sec.gov/Archives/edgar/data/16859/000110465926141740/0001104659-26-141740-index.htm",
+  "version": 1
+ },
+ "1cb208b4b1063ba2ff56cae4a4b995a8c0fcb5a4e61fcc6c865d7d456aa18e6c": {
+  "delivered": {},
+  "filtered": true,
+  "form": "10-Q",
+  "observed": "2027-01-01T19:11:26.073255+00:00",
+  "published": "2026-12-31T21:06:39+00:00",
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "ticker": "RAPH",
+  "url": "https://www.sec.gov/Archives/edgar/data/1415397/000141539726000012/0001415397-26-000012-index.htm",
+  "version": 1
+ },
+ "1ecd0e2204802d104f8c8eb69d478fb1d5ca1d1208fc904956856f1fab2e6898": {
+  "delivered": {},
+  "form": "8-K",
+  "issuer": "1673481",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2027-01-01T19:11:44.640986+00:00",
+  "published": "2026-12-31T22:25:16+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "SEGG",
+  "url": "https://www.sec.gov/Archives/edgar/data/1673481/000149315226059134/0001493152-26-059134-index.htm",
   "version": 1
  },
  "1f2cc749ef150a11b3552befdec52c0816d47e047592f25c87c3ac4567062f51": {
@@ -823,6 +903,23 @@
   "threshold": 70,
   "ticker": "OMSW/OMH",
   "url": "https://www.sec.gov/Archives/edgar/data/1944902/000121390026131671/0001213900-26-131671-index.htm",
+  "version": 1
+ },
+ "2465e5b64c317460b12d1b5c4084231b69c5d04177687cbdc195038e8b7ea933": {
+  "delivered": {},
+  "form": "",
+  "issuer": "",
+  "metrics": [],
+  "model": "Federal Register",
+  "observed": "2027-01-02T00:51:21.006750+00:00",
+  "published": "2026-12-31T00:00:00+00:00",
+  "rejected": 0,
+  "rows": [],
+  "sent": [],
+  "source": "Federal Register",
+  "threshold": 70,
+  "ticker": "",
+  "url": "https://www.federalregister.gov/documents/2026/12/31/2026-26644/formations-of-acquisitions-by-and-mergers-of-bank-holding-companies",
   "version": 1
  },
  "24cad003c8e3f61efc994d1bea7c5c6d5d6088a59f1059e16a0c6a90d14e7c97": {
@@ -1455,6 +1552,23 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1089113/000165495426010889/0001654954-26-010889-index.htm",
   "version": 1
  },
+ "3e66b7f4d521300e0427504f8743ca2b18d3b5f75d6b5345f7d020efbba4f7c6": {
+  "delivered": {},
+  "form": "8-K",
+  "issuer": "1832161",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2027-01-01T19:11:44.590846+00:00",
+  "published": "2026-12-31T22:15:41+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "VIPZ",
+  "url": "https://www.sec.gov/Archives/edgar/data/1832161/000149315226059130/0001493152-26-059130-index.htm",
+  "version": 1
+ },
  "3ec35a29ad5fdb8a1f3c1b277999d203a1b298043d16cfedea93631d84d8d878": {
   "delivered": {},
   "form": "S-1",
@@ -2065,6 +2179,43 @@
   "url": "https://www.sec.gov/Archives/edgar/data/2064314/000121390026132602/0001213900-26-132602-index.htm",
   "version": 1
  },
+ "6079ae1117ff1047b921affb1a56b487b86ff1330b27a78854b5b23540d525b3": {
+  "delivered": {},
+  "form": "S-1",
+  "issuer": "2163666",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2027-01-01T19:11:42.499503+00:00",
+  "published": "2026-12-31T22:26:08+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Cortex Acquisition Corp filed an S-1 registration statement for an initial public offering of units consisting of Class A ordinary shares and rights.",
+    "bias": "neutral",
+    "channel": "material-events",
+    "event_date": "2026-12-31",
+    "evidence": "This is an initial public offering of our securities. Each unit has an offering price of $10.00",
+    "features": {
+     "evidence_score": 20,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 15,
+     "stale": false
+    },
+    "headline": "Cortex Acquisition Corp Files Initial Public Offering Registration",
+    "risk": "No specific business combination target selected yet and operations are subject to blind pool risks.",
+    "score": 50,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "",
+  "url": "https://www.sec.gov/Archives/edgar/data/2163666/000149315226059135/0001493152-26-059135-index.htm",
+  "version": 1
+ },
  "60ceb130ccd43b0e13994d2d17cd19744d14b014695182c190ded3791665bbac": {
   "delivered": {},
   "filtered": true,
@@ -2178,6 +2329,23 @@
   "threshold": 70,
   "ticker": "NRXP",
   "url": "https://www.sec.gov/Archives/edgar/data/1719406/000143774926040778/0001437749-26-040778-index.htm",
+  "version": 1
+ },
+ "62a823ea82db0a04ad890c9d7f97d55e2a8d74cca34ba91e8e6d3f1647b2129f": {
+  "delivered": {},
+  "form": "",
+  "issuer": "",
+  "metrics": [],
+  "model": "Federal Register",
+  "observed": "2027-01-02T00:51:20.986690+00:00",
+  "published": "2026-12-31T00:00:00+00:00",
+  "rejected": 0,
+  "rows": [],
+  "sent": [],
+  "source": "Federal Register",
+  "threshold": 70,
+  "ticker": "",
+  "url": "https://www.federalregister.gov/documents/2026/12/31/2026-26639/agency-information-collection-activities-proposed-ecollection-ecomments-requested-extension-without",
   "version": 1
  },
  "6566fb23f9943dc8c806ee57fc3c94f7a9f8491fee11916cb8812663b0346141": {
@@ -2396,6 +2564,47 @@
   "source": "SEC",
   "ticker": "PVIT",
   "url": "https://www.sec.gov/Archives/edgar/data/2010982/000168316826009839/0001683168-26-009839-index.htm",
+  "version": 1
+ },
+ "7197c77202bc30269ab1fbad24600a2f0e3cecf4fefad7c6d5961a82a3b0900e": {
+  "delivered": {
+   "material-events": "2027-01-01T19:11:42.469502+00:00"
+  },
+  "form": "S-3",
+  "issuer": "797542",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2027-01-01T19:11:42.076987+00:00",
+  "published": "2026-12-31T21:06:07+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Quantum X Labs entered an agreement to sell 19.99% of Gix Media in stages and granted an option to sell the remaining 80.01% interest for $228,600 total consideration.",
+    "bias": "neutral",
+    "channel": "material-events",
+    "event_date": "2026-12-07",
+    "evidence": "On December 7, 2026, the Company entered into a Share Purchase and Option Agreement (the \u201cGix Agreement\u201d)",
+    "features": {
+     "evidence_score": 0,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": true
+    },
+    "headline": "Quantum X Labs Enters Share Purchase Agreement to Sell Gix Media",
+    "risk": "Reported event is older than 14 days; freshness and market pricing unknown. Subject to receipt of required third-party consents and major customer approval, alongside going concern warnings.",
+    "score": 75,
+    "status": "non-directional or indirect"
+   }
+  ],
+  "sent": [
+   "material-events"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "QXL",
+  "url": "https://www.sec.gov/Archives/edgar/data/797542/000149315226059054/0001493152-26-059054-index.htm",
   "version": 1
  },
  "728e25123c07e570abd85d5234f0b50fa1e7584da234c8c743991f1e6e64e19b": {
@@ -3090,6 +3299,43 @@
   "url": "https://www.sec.gov/Archives/edgar/data/934563/999999999526003921/9999999995-26-003921-index.htm",
   "version": 1
  },
+ "8da8482845511488634c376547a301ef32b05a1eff5d25bf6e9f23d7b18ebd68": {
+  "delivered": {},
+  "form": "",
+  "issuer": "",
+  "metrics": [],
+  "model": "Federal Register",
+  "observed": "2027-01-02T00:51:20.944724+00:00",
+  "published": "2026-12-31T00:00:00+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "The USITC has instituted an investigation regarding alleged patent infringements on semiconductor devices following a complaint by Tower Semiconductor.",
+    "bias": "neutral",
+    "channel": "regulatory-alerts",
+    "event_date": "2026-11-24",
+    "evidence": "Notice is hereby given that a complaint was filed with the U.S. International Trade Commission on November 24, 2026",
+    "features": {
+     "evidence_score": 0,
+     "freshness": 0,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": true
+    },
+    "headline": "USITC Institutes Section 337 Investigation on Certain Semiconductor Devices",
+    "risk": "Reported event is older than 14 days; freshness and market pricing unknown. Potential limited exclusion and cease and desist orders if infringement is found.",
+    "score": 65,
+    "status": "no unique SEC ticker"
+   }
+  ],
+  "sent": [],
+  "source": "Federal Register",
+  "threshold": 70,
+  "ticker": "",
+  "url": "https://www.federalregister.gov/documents/2026/12/31/2026-26608/certain-semiconductor-devices-products-containing-same-and-components-thereof-ii-notice-of",
+  "version": 1
+ },
  "8eec735adef31ef9c25c883b28157437ca831674abdadf177b723e46134c2f83": {
   "delivered": {},
   "filtered": true,
@@ -3474,6 +3720,55 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1836754/000149315226058236/0001493152-26-058236-index.htm",
   "version": 1
  },
+ "a2ad0c3a46396ef458db3b5415cd614f82e93902adee855646c67b13221afbc2": {
+  "delivered": {
+   "material-events": "2027-01-01T19:11:42.061254+00:00"
+  },
+  "form": "8-K",
+  "issuer": "1279620",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2027-01-01T19:11:41.446567+00:00",
+  "published": "2026-12-31T22:23:29+00:00",
+  "rejected": 0,
+  "rows": [
+   {
+    "analysis": "Zoned Properties completed its merger with Rellaire Inc., issuing 82,472,293 common shares as merger consideration, representing approximately 85.3% of common stock.",
+    "bias": "bullish",
+    "channel": "material-events",
+    "daily": {
+     "days": [
+      "2027-01-04",
+      "2027-01-05",
+      "2027-01-07"
+     ],
+     "fee": 1.3
+    },
+    "event_date": "2026-12-31",
+    "evidence": "The Merger (as hereinafter defined) closed on December 31, 2026.",
+    "features": {
+     "evidence_score": 5,
+     "freshness": 5,
+     "repeat": false,
+     "revision_pct": null,
+     "size": 0,
+     "stale": false
+    },
+    "headline": "Zoned Properties Completes Acquisition of Rellaire Inc.",
+    "risk": "Substantial doubt regarding the company's ability to continue as a going concern due to historical losses and working capital deficits.",
+    "score": 85,
+    "status": "eligible"
+   }
+  ],
+  "sent": [
+   "material-events"
+  ],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "ZDPY",
+  "url": "https://www.sec.gov/Archives/edgar/data/1279620/000121390026134660/0001213900-26-134660-index.htm",
+  "version": 1
+ },
  "a3ff63b77e8a86c392662e467be4b48f218930f0f93fd73b17fdc1ea81577378": {
   "delivered": {},
   "form": "8-K",
@@ -3791,6 +4086,23 @@
   "source": "SEC",
   "ticker": "GFL",
   "url": "https://www.sec.gov/Archives/edgar/data/1780232/000110465926142028/0001104659-26-142028-index.htm",
+  "version": 1
+ },
+ "b6b18554325a4fdcaa3eeca41d4c47652c5d7b12dc41ea5aae50d06b54c94963": {
+  "delivered": {},
+  "form": "424B3",
+  "issuer": "1075880",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2027-01-01T19:11:44.612762+00:00",
+  "published": "2026-12-31T22:18:23+00:00",
+  "rejected": 0,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "KZIA",
+  "url": "https://www.sec.gov/Archives/edgar/data/1075880/000119312526516458/0001193125-26-516458-index.htm",
   "version": 1
  },
  "b7547c21014e54408e5cfa027fad95febbfa7545b9b4cf1a2ea2f1cb194771b4": {
@@ -4366,6 +4678,23 @@
   "url": "https://www.sec.gov/Archives/edgar/data/1861795/000119312526505713/0001193125-26-505713-index.htm",
   "version": 1
  },
+ "d62ef8ff176e45809d11b1d8865d0bfa5d12bcd5b6dcab8c9ba6ff6e00a49702": {
+  "delivered": {},
+  "form": "",
+  "issuer": "",
+  "metrics": [],
+  "model": "Federal Register",
+  "observed": "2027-01-02T00:51:20.966397+00:00",
+  "published": "2026-12-31T00:00:00+00:00",
+  "rejected": 0,
+  "rows": [],
+  "sent": [],
+  "source": "Federal Register",
+  "threshold": 70,
+  "ticker": "",
+  "url": "https://www.federalregister.gov/documents/2026/12/31/2026-26653/granting-of-requests-for-early-termination-of-the-waiting-period-under-the-premerger-notification",
+  "version": 1
+ },
  "da1bc15f7d5232581351d52f88733c6c638aaafec04528c4c35f3feb9d029a74": {
   "delivered": {},
   "form": "424B5",
@@ -4489,6 +4818,23 @@
   "threshold": 70,
   "ticker": "ARQT",
   "url": "https://www.sec.gov/Archives/edgar/data/1787306/000162828026080962/0001628280-26-080962-index.htm",
+  "version": 1
+ },
+ "e20ba321933444e677da7e71b92278a53aa1064b1fc742c81409d21d4250a8a7": {
+  "delivered": {},
+  "form": "8-K",
+  "issuer": "1921865",
+  "metrics": [],
+  "model": "gemini-3.5-flash-lite",
+  "observed": "2027-01-01T19:11:44.627074+00:00",
+  "published": "2026-12-31T22:22:09+00:00",
+  "rejected": 1,
+  "rows": [],
+  "sent": [],
+  "source": "SEC",
+  "threshold": 70,
+  "ticker": "ASPI",
+  "url": "https://www.sec.gov/Archives/edgar/data/1921865/000147793226007858/0001477932-26-007858-index.htm",
   "version": 1
  },
  "e44ece2960ac1201f068d4cd137c09a5bf7a872528f06747593ea10e0b8cd38c": {
